@@ -1,1 +1,252 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MPPSC Prelims 2027 (Paper-II CSAT) - Test 7</title>
+<style>
+  :root {
+    --primary: #1a365d;
+    --secondary: #2b6cb0;
+    --accent: #d69e2e;
+    --bg: #f0f4f8;
+    --card: #ffffff;
+    --text: #1a202c;
+    --muted: #4a5568;
+    --border: #cbd5e0;
+    --success: #2f855a;
+    --danger: #c53030;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; overflow-x: hidden; }
+  body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+  header { width: 100%; background: linear-gradient(135deg, var(--primary), var(--secondary)); color: #fff; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
+  .brand h1 { font-size: 1.25rem; font-weight: 700; letter-spacing: 0.3px; }
+  .brand p { font-size: 0.85rem; opacity: 0.9; }
+  .controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .timer-box { background: rgba(255,255,255,0.18); padding: 6px 14px; border-radius: 6px; font-weight: 700; font-size: 1.05rem; border: 1px solid rgba(255,255,255,0.3); }
+  button { cursor: pointer; border: none; border-radius: 6px; padding: 8px 14px; font-weight: 600; font-size: 0.9rem; transition: all 0.2s; }
+  .btn-submit { background: #38a169; color: #fff; }
+  .btn-submit:hover { background: #2f855a; }
+  .btn-reset { background: #e53e3e; color: #fff; }
+  .btn-reset:hover { background: #c53030; }
+  .btn-print { background: #edf2f7; color: var(--primary); }
+  .btn-print:hover { background: #e2e8f0; }
+  .container { width: 100%; max-width: 100%; margin: 0; padding: 16px 20px; display: grid; grid-template-columns: 1fr 310px; gap: 18px; align-items: start; }
+  @media (max-width: 960px) { .container { grid-template-columns: 1fr; padding: 12px; } .sidebar { position: static !important; } }
+  .scorecard { display: none; background: var(--card); border-radius: 10px; padding: 20px; margin-bottom: 18px; border-left: 6px solid var(--secondary); box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+  .scorecard.active { display: block; }
+  .score-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-top: 14px; }
+  .stat-box { background: #f7fafc; padding: 12px; border-radius: 8px; border: 1px solid var(--border); text-align: center; }
+  .stat-box span { display: block; font-size: 0.82rem; color: var(--muted); }
+  .stat-box strong { font-size: 1.3rem; color: var(--primary); }
+  .q-card { background: var(--card); border-radius: 10px; padding: 20px; margin-bottom: 16px; border: 1px solid var(--border); box-shadow: 0 2px 5px rgba(0,0,0,0.04); }
+  .q-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; border-bottom: 1px solid #edf2f7; padding-bottom: 8px; }
+  .q-num { font-weight: 700; color: var(--secondary); font-size: 1rem; }
+  .btn-clear { background: #edf2f7; color: var(--muted); font-size: 0.8rem; padding: 4px 10px; }
+  .btn-clear:hover { background: #e2e8f0; color: var(--text); }
+  .q-text { font-size: 1.05rem; font-weight: 600; margin-bottom: 14px; white-space: pre-line; }
+  .options { display: flex; flex-direction: column; gap: 10px; }
+  .opt-label { display: flex; align-items: flex-start; gap: 10px; padding: 10px 14px; border: 1.5px solid var(--border); border-radius: 8px; cursor: pointer; transition: 0.15s; }
+  .opt-label:hover { background: #f7fafc; border-color: var(--secondary); }
+  .opt-label input { margin-top: 4px; accent-color: var(--secondary); }
+  .opt-label.correct { background: #f0fff4; border-color: var(--success); color: #22543d; font-weight: 600; }
+  .opt-label.wrong { background: #fff5f5; border-color: var(--danger); color: #742a2a; }
+  .explanation { display: none; margin-top: 14px; padding: 14px; background: #ebf8ff; border-left: 4px solid var(--secondary); border-radius: 6px; font-size: 0.95rem; color: #2c5282; }
+  .explanation.show { display: block; }
+  .sidebar { background: var(--card); border-radius: 10px; padding: 18px; border: 1px solid var(--border); position: sticky; top: 82px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+  .sidebar h3 { font-size: 1.05rem; color: var(--primary); margin-bottom: 10px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+  .legend { display: flex; gap: 10px; font-size: 0.78rem; margin-bottom: 12px; flex-wrap: wrap; }
+  .legend span { display: flex; align-items: center; gap: 4px; }
+  .dot { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+  .palette { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+  .p-btn { padding: 8px 0; text-align: center; border-radius: 6px; font-weight: 600; font-size: 0.85rem; background: #edf2f7; color: var(--text); border: 1px solid var(--border); }
+  .p-btn.answered { background: var(--secondary); color: #fff; border-color: var(--secondary); }
+  .p-btn.p-correct { background: var(--success); color: #fff; }
+  .p-btn.p-wrong { background: var(--danger); color: #fff; }
+  @media print {
+    header .controls, .sidebar, .btn-clear { display: none !important; }
+    .container { display: block; padding: 0; }
+    .explanation { display: block !important; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <h1>MPPSC Prelims 2027 (नवीन पाठ्यक्रम) — Paper-II (CSAT)</h1>
+    <p>सामान्य अभिरुचि परीक्षण (20-टेस्ट सीरीज) | Test-7 | कुल प्रश्न: 50 | अंकन: +2.00 / -0.66 (1/3 ऋणात्मक)</p>
+  </div>
+  <div class="controls">
+    <div class="timer-box" id="timer">60:00</div>
+    <button class="btn-submit" id="submitBtn" onclick="submitTest()">Submit Test</button>
+    <button class="btn-reset" onclick="resetTest()">Reset</button>
+    <button class="btn-print" onclick="window.print()">Print / PDF</button>
+  </div>
+</header>
 
+<div class="container">
+  <main>
+    <div class="scorecard" id="scorecard">
+      <h2 style="color: var(--primary);">परीक्षा परिणाम एवं स्कोरकार्ड (CSAT Test-7)</h2>
+      <div class="score-grid">
+        <div class="stat-box"><span>शुद्ध प्राप्तांक (Net Score)</span><strong id="sc-net">0.00</strong></div>
+        <div class="stat-box"><span>सही उत्तर (+2.00)</span><strong id="sc-correct" style="color:var(--success)">0</strong></div>
+        <div class="stat-box"><span>गलत उत्तर (-0.66)</span><strong id="sc-wrong" style="color:var(--danger)">0</strong></div>
+        <div class="stat-box"><span>अनुत्तरित (Skipped)</span><strong id="sc-skip">50</strong></div>
+        <div class="stat-box"><span>सटीकता (Accuracy)</span><strong id="sc-acc">0%</strong></div>
+      </div>
+    </div>
+    <div id="questions-container"></div>
+  </main>
+
+  <aside class="sidebar">
+    <h3>प्रश्न पैलेट (Question Palette)</h3>
+    <div class="legend">
+      <span><i class="dot" style="background:#edf2f7;border:1px solid #cbd5e0;"></i> अनुत्तरित</span>
+      <span><i class="dot" style="background:#2b6cb0;"></i> उत्तरित</span>
+      <span><i class="dot" style="background:#2f855a;"></i> सही</span>
+      <span><i class="dot" style="background:#c53030;"></i> गलत</span>
+    </div>
+    <div class="palette" id="palette"></div>
+  </aside>
+</div>
+
+<script>
+const questions = [{"q": "एक निश्चित कूट भाषा में 'ORCHHA' को 'NQBGGZ' लिखा जाता है। इसी कूट भाषा में 'KHAJURAHO' को क्या लिखा जाएगा?", "options": ["JGZITQZGN", "JGZITQAGN", "JGZHSQZGN", "JGZITQZGM"], "ans": 0, "exp": "यहाँ प्रत्येक अक्षर को अंग्रेजी वर्णमाला क्रम में -1 स्थान पीछे किया गया है (चक्रीय क्रम में A-1=Z): O(-1)=N, R(-1)=Q, C(-1)=B, H(-1)=G, H(-1)=G, A(-1)=Z। इसी प्रकार KHAJURAHO में: K(-1)=J, H(-1)=G, A(-1)=Z, J(-1)=I, U(-1)=T, R(-1)=Q, A(-1)=Z, H(-1)=G, O(-1)=N ⇒ 'JGZITQZGN'।"}, {"q": "निम्नलिखित संख्या श्रेणी में प्रश्नवाचक चिह्न (?) के स्थान पर क्या आएगा? 3, 7, 16, 35, 74, ?", "options": ["151", "155", "153", "149"], "ans": 2, "exp": "इस श्रेणी में प्रत्येक पद को 2 से गुणा करके क्रमशः 1, 2, 3, 4, 5 जोड़ा जा रहा है: (3×2)+1 = 7, (7×2)+2 = 16, (16×2)+3 = 35, (35×2)+4 = 74। अतः अगला पद = (74×2)+5 = 148 + 5 = 153 होगा।"}, {"q": "कथन: (1) कुछ नदियाँ झीलें हैं। (2) कुछ झीलें महासागर हैं। निष्कर्ष: (I) कुछ नदियाँ महासागर हैं। (II) कोई भी नदी महासागर नहीं है।", "options": ["केवल निष्कर्ष I अनुसरण करता है", "केवल निष्कर्ष II अनुसरण करता है", "न तो I और न ही II अनुसरण करता है", "या तो निष्कर्ष I या II अनुसरण करता है"], "ans": 3, "exp": "नदी और महासागर के बीच कोई निश्चित संबंध नहीं दिया गया है, इसलिए अकेले न तो निष्कर्ष I सत्य है और न ही II। परंतु दोनों निष्कर्ष समान कर्ता-विधेय के साथ पूरक युग्म (कुछ + कोई नहीं) बनाते हैं। अतः 'या तो निष्कर्ष I या II अनुसरण करता है'।"}, {"q": "यदि उत्तर-पश्चिम दिशा को 'दक्षिण' कहा जाए, दक्षिण-पश्चिम दिशा को 'पूर्व' कहा जाए और इसी प्रकार दिशाओं को बदला जाए, तो 'उत्तर' दिशा को क्या कहा जाएगा?", "options": ["दक्षिण-पूर्व", "दक्षिण-पश्चिम", "उत्तर-पूर्व", "उत्तर-पश्चिम"], "ans": 0, "exp": "उत्तर-पश्चिम से घड़ी की विपरीत दिशा (Anti-clockwise) में 135° घूमने पर 'दक्षिण' आता है, तथा दक्षिण-पश्चिम से 135° घड़ी की विपरीत दिशा में घूमने पर 'पूर्व' आता है। इसी क्रम में 'उत्तर' से 135° घड़ी की विपरीत दिशा में घूमने पर 'दक्षिण-पूर्व' प्राप्त होगा।"}, {"q": "एक महिला की ओर संकेत करते हुए रवि ने कहा, 'वह मेरे दादा के इकलौते पुत्र की पुत्री है।' उस महिला का रवि से क्या संबंध है?", "options": ["बहन", "माता", "बुआ", "चचेरी बहन"], "ans": 0, "exp": "रवि के दादा के इकलौते पुत्र स्वयं रवि के पिता हैं। रवि के पिता की पुत्री अर्थात् वह महिला रवि की 'बहन' है।"}, {"q": "यदि महीने का तीसरा दिन सोमवार है, तो उसी महीने की 21 तारीख के पाँच दिन बाद सप्ताह का कौन-सा दिन होगा?", "options": ["मंगलवार", "बुधवार", "गुरुवार", "शुक्रवार"], "ans": 1, "exp": "3 तारीख को सोमवार है। 21 तारीख के 5 दिन बाद की तारीख = 21 + 5 = 26 तारीख। 3 से 26 तारीख के बीच दिनों का अंतर = 26 - 3 = 23 दिन। 23 को 7 से भाग देने पर शेषफल = 2 विषम दिन। सोमवार + 2 दिन = बुधवार।"}, {"q": "एक घड़ी में 10 बजकर 10 मिनट पर घंटे और मिनट की सुइयों के बीच बनने वाला न्यून कोण (Acute Angle) कितने डिग्री का होगा?", "options": ["120°", "115°", "110°", "125°"], "ans": 1, "exp": "कोण का सूत्र = |30H - (11/2)M|। यहाँ H = 10 और M = 10 रखने पर: |30×10 - (11/2)×10| = |300 - 55| = 245° (वृहत् कोण)। चूँकि प्रश्न में न्यून कोण पूछा है, अतः 360° - 245° = 115°।"}, {"q": "एक पंक्ति में 40 विद्यार्थी उत्तर की ओर मुख करके खड़े हैं। मोहन बाएँ छोर से 11वाँ है और सोहन दाएँ छोर से 15वाँ है। मोहन और सोहन के ठीक बीच में कितने विद्यार्थी खड़े हैं?", "options": ["14", "15", "13", "16"], "ans": 0, "exp": "चूँकि बाएँ से स्थान + दाएँ से स्थान = 11 + 15 = 26, जो कुल विद्यार्थियों (40) से कम है (अतिव्यापन नहीं है)। अतः दोनों के बीच विद्यार्थियों की संख्या = 40 - (11 + 15) = 40 - 26 = 14।"}, {"q": "एक घन की सभी सतहों को पीले रंग से रंगने के बाद उसे 216 बराबर छोटे घनों में काटा जाता है। ऐसे कितने छोटे घन होंगे जिनकी तीन सतहें रंगी हुई हैं?", "options": ["6", "12", "24", "8"], "ans": 3, "exp": "किसी भी घन को कितने भी बराबर छोटे घनों में काटा जाए, उसकी तीन सतह रंगी हुई केवल कोनों (Corners) पर स्थित घनों की होती है। चूँकि घन में सदैव 8 कोने होते हैं, अतः तीन सतह रंगीन घनों की संख्या सदैव 8 होती है।"}, {"q": "निम्नलिखित में से कौन-सा शब्द 'ENVIRONMENT' शब्द के अक्षरों से नहीं बनाया जा सकता?", "options": ["MENTOR", "ENTER", "MOVEMENT", "RIVER"], "ans": 2, "exp": "'MOVEMENT' शब्द में अक्षर 'M' का प्रयोग दो बार हुआ है, जबकि मूल शब्द 'ENVIRONMENT' में अक्षर 'M' केवल एक ही बार आया है। अतः 'MOVEMENT' नहीं बनाया जा सकता।"}, {"q": "निम्नलिखित में से बेमेल (विषम) युग्म का चयन कीजिए:", "options": ["मधुबनी चित्रकला : बिहार", "वारली चित्रकला : महाराष्ट्र", "पट्टचित्र : ओडिशा", "कलमकारी : राजस्थान"], "ans": 3, "exp": "मधुबनी (बिहार), वारली (महाराष्ट्र) और पट्टचित्र (ओडिशा) सही लोक चित्रकला युग्म हैं, जबकि 'कलमकारी' आंध्रप्रदेश और तेलंगाना की प्रसिद्ध पारंपरिक चित्रकला है (राजस्थान की फड़ चित्रकला प्रसिद्ध है)।"}, {"q": "यदि '+' का अर्थ '×', '-' का अर्थ '÷', '×' का अर्थ '-' और '÷' का अर्थ '+' हो, तो 80 - 16 ÷ 12 + 3 × 9 का मान क्या होगा?", "options": ["32", "30", "34", "28"], "ans": 0, "exp": "चिह्न बदलने पर समीकरण: 80 ÷ 16 + 12 × 3 - 9। BODMAS नियम से: (80 ÷ 16) + (12 × 3) - 9 = 5 + 36 - 9 = 41 - 9 = 32।"}, {"q": "कथन: क्या सरकारी कर्मचारियों के लिए सेवानिवृत्ति की आयु बढ़ाकर 65 वर्ष कर दी जानी चाहिए? तर्क: (I) नहीं, इससे लाखों शिक्षित बेरोजगार युवाओं के लिए सरकारी नौकरी के अवसर और कम हो जाएंगे। (II) हाँ, इससे अन्य देशों की तुलना में भारत की जनसंख्या तेजी से घटेगी।", "options": ["केवल तर्क I प्रबल है", "केवल तर्क II प्रबल है", "दोनों तर्क I और II प्रबल हैं", "न तो तर्क I और न ही II प्रबल है"], "ans": 0, "exp": "तर्क I रोजगार बाजार और युवा बेरोजगारी के प्रत्यक्ष एवं तार्किक प्रभाव को दर्शाता है, इसलिए प्रबल है। तर्क II का सेवानिवृत्ति आयु से कोई तार्किक संबंध नहीं है, अतः वह निर्बल है।"}, {"q": "वह सबसे बड़ी संख्या कौन-सी है जिससे 43, 91 और 183 को विभाजित करने पर प्रत्येक स्थिति में समान शेषफल बचे?", "options": ["7", "4", "9", "13"], "ans": 1, "exp": "समान शेषफल बचाने वाली सबसे बड़ी संख्या = HCF(|91 - 43|, |183 - 91|, |183 - 43|) = HCF(48, 92, 140)। इन तीनों संख्याओं का महत्तम समापवर्तक (HCF) = 4 है।"}, {"q": "एक वस्तु को ₹840 में बेचने पर 16% की हानि होती है। 16% का लाभ कमाने के लिए वस्तु को किस मूल्य पर बेचा जाना चाहिए?", "options": ["₹1,140", "₹1,180", "₹1,150", "₹1,160"], "ans": 3, "exp": "16% हानि पर विक्रय मूल्य = 84% = ₹840 ⇒ 1% = 840 / 84 = ₹10। अतः 16% लाभ कमाने के लिए विक्रय मूल्य (116%) = 116 × 10 = ₹1,160।"}, {"q": "कितने वर्षों में ₹2,500 की राशि 8% वार्षिक साधारण ब्याज की दर से ₹3,300 हो जाएगी?", "options": ["4 वर्ष", "3 वर्ष", "5 वर्ष", "6 वर्ष"], "ans": 0, "exp": "साधारण ब्याज (SI) = 3300 - 2500 = ₹800। समय = (SI × 100) / (मूलधन × दर) = (800 × 100) / (2500 × 8) = 80000 / 20000 = 4 वर्ष।"}, {"q": "एक टंकी को भरने के लिए दो पाइप A और B लगे हैं जो उसे क्रमशः 20 मिनट और 30 मिनट में भर सकते हैं। यदि दोनों पाइप एक साथ खोल दिए जाएँ, तो टंकी कितने मिनट में भर जाएगी?", "options": ["15 मिनट", "10 मिनट", "12 मिनट", "14 मिनट"], "ans": 2, "exp": "टंकी की कुल धारिता = LCM(20, 30) = 60 इकाई। A की क्षमता = 3 इकाई/मिनट, B की क्षमता = 2 इकाई/मिनट। दोनों की संयुक्त क्षमता = 3 + 2 = 5 इकाई/मिनट। कुल समय = 60 / 5 = 12 मिनट।"}, {"q": "एक व्यक्ति 10 किमी/घंटा की चाल से चलने के बजाय 14 किमी/घंटा की चाल से चलता है, तो वह उतने ही समय में 20 किमी अधिक दूरी तय कर लेता है। उसके द्वारा तय की गई वास्तविक दूरी कितनी थी?", "options": ["60 किमी", "50 किमी", "70 किमी", "40 किमी"], "ans": 1, "exp": "चाल में वृद्धि = 14 - 10 = 4 किमी/घंटा। 4 किमी/घंटा की अतिरिक्त चाल से 20 किमी अधिक दूरी तय करने में लगा समय = 20 / 4 = 5 घंटे। अतः वास्तविक दूरी (10 किमी/घंटा की चाल से) = 10 × 5 = 50 किमी।"}, {"q": "5 क्रमागत विषम संख्याओं का औसत 27 है। उनमें से सबसे बड़ी संख्या कौन-सी है?", "options": ["29", "33", "25", "31"], "ans": 3, "exp": "क्रमागत विषम संख्याओं का औसत सदैव ठीक बीच वाली (तीसरी) संख्या होती है। अतः बीच की संख्या = 27। पाँचों संख्याएँ क्रमशः 23, 25, 27, 29, 31 हैं। सबसे बड़ी संख्या = 31।"}, {"q": "दो संख्याएँ 3 : 5 के अनुपात में हैं। यदि प्रत्येक संख्या में 9 घटा दिया जाए, तो नया अनुपात 12 : 23 हो जाता है। छोटी संख्या क्या है?", "options": ["33", "55", "27", "45"], "ans": 0, "exp": "माना संख्याएँ 3x और 5x हैं। प्रश्नानुसार: (3x - 9) / (5x - 9) = 12 / 23 ⇒ 23(3x - 9) = 12(5x - 9) ⇒ 69x - 207 = 60x - 108 ⇒ 9x = 99 ⇒ x = 11। अतः छोटी संख्या = 3 × 11 = 33।"}, {"q": "एक वृत्त का क्षेत्रफल 154 वर्ग सेमी है। उस वृत्त की त्रिज्या (सेमी में) क्या होगी? (π = 22/7 लें)", "options": ["14 सेमी", "3.5 सेमी", "7 सेमी", "10.5 सेमी"], "ans": 2, "exp": "वृत्त का क्षेत्रफल = πr² = 154 ⇒ (22/7) × r² = 154 ⇒ r² = (154 × 7) / 22 = 7 × 7 = 49 ⇒ त्रिज्या r = 7 सेमी।"}, {"q": "एक सामान्य वर्ष (365 दिन) में 53 रविवार होने की प्रायिकता क्या है?", "options": ["2/7", "1/7", "3/7", "1/53"], "ans": 1, "exp": "एक सामान्य वर्ष में 365 दिन = 52 पूर्ण सप्ताह + 1 अतिरिक्त दिन होता है। 52 सप्ताह में 52 रविवार तो निश्चित हैं। 53वाँ रविवार होने के लिए उस 1 अतिरिक्त दिन का रविवार होना आवश्यक है, जिसकी संभावित 7 दिनों (सोम से रवि) में से प्रायिकता = 1 / 7 है।"}, {"q": "यदि a - b = 4 तथा ab = 21 हो, तो a³ - b³ का मान क्या होगा?", "options": ["252", "188", "300", "316"], "ans": 3, "exp": "सूत्र: a³ - b³ = (a - b)³ + 3ab(a - b)। मान रखने पर: (4)³ + 3(21)(4) = 64 + 252 = 316।"}, {"q": "एक विद्यार्थी ने किसी संख्या को 5/3 के स्थान पर 3/5 से गुणा कर दिया। इस गणना में कितने प्रतिशत की त्रुटि हुई?", "options": ["64%", "44%", "54%", "36%"], "ans": 0, "exp": "माना संख्या = LCM(3, 5) = 15। सही परिणाम = 15 × (5/3) = 25; गलत परिणाम = 15 × (3/5) = 9। त्रुटि = 25 - 9 = 16। प्रतिशत त्रुटि = (16 / 25) × 100 = 64%।"}, {"q": "संचार के 'लेन-देन मॉडल' (Transactional Model of Communication) की सबसे प्रमुख विशेषता क्या है?", "options": ["प्रेषक और प्राप्तकर्ता दोनों एक साथ (Simultaneously) संदेश भेजने और प्राप्त करने वाले की भूमिका निभाते हैं", "संदेश केवल एक ही दिशा में प्रवाहित होता है", "इसमें शोर (Noise) का कोई प्रभाव नहीं पड़ता", "यह केवल लिखित पत्रों पर लागू होता है"], "ans": 0, "exp": "बार्नलंड के लेन-देन मॉडल (Transactional Model) के अनुसार संचार एक गतिशील और निरंतर चलने वाली द्वि-दिशात्मक प्रक्रिया है, जिसमें दोनों पक्ष एक ही समय में संकेतीकरण (Encoding) और विसंकेतीकरण (Decoding) करते हैं।"}, {"q": "अशाब्दिक संचार में 'आर्टिफैक्ट्स' (Artifacts) के अंतर्गत निम्नलिखित में से क्या शामिल किया जाता है?", "options": ["बोलने की गति और विराम", "व्यक्ति के वस्त्र, आभूषण, घड़ी, चश्मा और कार्यालय की सजावट जो उसकी पहचान व स्थिति दर्शाते हैं", "आँखों की पुतलियों का फैलना", "हाथ मिलाने की मजबूती"], "ans": 1, "exp": "'आर्टिफैक्ट्स' (Artifacts) उन भौतिक वस्तुओं और व्यक्तिगत अलंकरणों (जैसे पोशाक, पदक, बैज, वाहन, कार्यालय कक्ष की व्यवस्था) को संदर्भित करता है जो बिना शब्दों के व्यक्ति की सामाजिक स्थिति, पेशे और व्यक्तित्व का संदेश देते हैं।"}, {"q": "संचार प्रक्रिया में 'चयनात्मक अवबोधन' (Selective Perception) नामक बाधा किससे संबंधित है?", "options": ["प्राप्तकर्ता द्वारा अपनी रुचियों, आवश्यकताओं, अनुभवों और अपेक्षाओं के आधार पर संदेश के केवल चुनिंदा भागों को ही देखना या सुनना", "टेलीफोन लाइन में खराबी आना", "संदेश को गुप्त भाषा में लिखना", "कमरे का तापमान अत्यधिक होना"], "ans": 0, "exp": "'चयनात्मक अवबोधन' (Selective Perception) एक मनोवैज्ञानिक अवरोध है, जिसमें प्राप्तकर्ता अपनी पूर्व-धारणाओं और मानसिकता के अनुसार संदेश की व्याख्या करता है और असुविधाजनक हिस्सों को अनदेखा कर देता है।"}, {"q": "प्रभावी पारस्परिक संचार में 'स्व-प्रकटीकरण' (Self-Disclosure) का क्या महत्व है?", "options": ["अपनी गोपनीय सरकारी फाइलें सार्वजनिक करना", "दूसरों की निजी बातें सभी को बताना", "अपनी बहस जीतने के लिए क्रोध करना", "संबंधों में विश्वास और पारदर्शिता बनाने के लिए स्वेच्छा से अपने विचार, भावनाएँ और अनुभव साझा करना"], "ans": 3, "exp": "'स्व-प्रकटीकरण' (Self-Disclosure) पारस्परिक संबंधों को गहरा करने की प्रक्रिया है, जिसमें व्यक्ति ईमानदारी और उचित सीमाओं के भीतर अपने वास्तविक विचारों व भावनाओं को दूसरे के साथ साझा करता है।"}, {"q": "संवाद के दौरान 'रक्षात्मक संचार' (Defensive Communication) को कम करने के लिए जैक गिब (Jack Gibb) ने किस व्यवहार का सुझाव दिया है?", "options": ["मूल्यांकन और दोषारोपण के स्थान पर 'वर्णन' (Description) और 'समानुभूति' (Empathy) अपनाना", "अत्यधिक नियंत्रण और श्रेष्ठता का प्रदर्शन करना", "तटस्थता और उदासीनता दिखाना", "दूसरों के विचारों पर व्यंग्य करना"], "ans": 0, "exp": "जैक गिब के रक्षात्मक बनाम सहायक संचार सिद्धांत के अनुसार, जब वक्ता निर्णय या आलोचना (Evaluation) के बजाय तथ्यात्मक वर्णन (Description) और समानुभूति का प्रयोग करता है, तो श्रोता रक्षात्मक नहीं होता।"}, {"q": "भावनात्मक बुद्धिमत्ता में 'आत्म-नियमन' (Self-Regulation) का सटीक अर्थ क्या है?", "options": ["अपनी भावनाओं को हमेशा दबाकर रखना", "दूसरों के व्यवहार को नियंत्रित करना", "विघटनकारी आवेगों और नकारात्मक भावनाओं को नियंत्रित करना तथा सोच-समझकर प्रतिक्रिया देना", "किसी भी परिस्थिति में कोई भावना महसूस न करना"], "ans": 2, "exp": "'आत्म-नियमन' (Self-Regulation) का अर्थ क्रोध, घबराहट या आवेग में तुरंत प्रतिक्रिया देने के बजाय अपनी भावनाओं को संतुलित रखना और परिस्थिति के अनुरूप रचनात्मक व्यवहार करना है।"}, {"q": "निर्णय निर्माण में 'यथास्थिति पूर्वाग्रह' (Status Quo Bias) का क्या अर्थ है?", "options": ["वर्तमान स्थिति को बनाए रखने और किसी भी नए परिवर्तन या सुधार का विरोध करने की प्रवृत्ति", "हमेशा जोखिम भरे नए प्रयोग करने की इच्छा", "अतीत की सभी नीतियों को तुरंत रद्द करना", "निर्णय लेने में बाहरी सलाहकारों पर निर्भर रहना"], "ans": 0, "exp": "'यथास्थिति पूर्वाग्रह' (Status Quo Bias) में व्यक्ति या संगठन किसी भी परिवर्तन को संभावित हानि के रूप में देखता है और वर्तमान व्यवस्था में बने रहने को ही सुरक्षित मानता है, भले ही परिवर्तन अधिक लाभकारी हो।"}, {"q": "निर्णय लेने की प्रक्रिया में 'निर्णय वृक्ष' (Decision Tree) का उपयोग कब सर्वाधिक उपयोगी होता है?", "options": ["केवल भावनात्मक विवादों को सुलझाने में", "क्रमिक (Sequential) निर्णयों, संभावित विकल्पों, उनकी प्रायिकताओं और अपेक्षित मौद्रिक परिणामों का दृश्य विश्लेषण करने में", "कर्मचारियों की उपस्थिति दर्ज करने में", "केवल एक ही विकल्प उपलब्ध होने पर"], "ans": 1, "exp": "'निर्णय वृक्ष' (Decision Tree) एक ग्राफिकल और मात्रात्मक उपकरण है जो बहु-चरणीय निर्णयों, अनिश्चित घटनाओं की प्रायिकता और प्रत्येक मार्ग से प्राप्त होने वाले अपेक्षित मूल्य (Expected Monetary Value) की तुलना को सरल बनाता है।"}, {"q": "आप एक जिले के उप-जिलाधिकारी (SDM) हैं और एक बड़े धार्मिक मेले के दौरान अचानक भगदड़ जैसी स्थिति उत्पन्न होने की आशंका दिखती है। नियंत्रण कक्ष में रहते हुए आपका तात्कालिक निर्णय क्या होगा?", "options": ["घबराकर नियंत्रण कक्ष छोड़ देना", "मीडिया को बुलाकर स्थिति की गंभीरता पर साक्षात्कार देना", "सार्वजनिक उद्घोषणा प्रणाली (PA System) से शांत रहने की अपील करना, एकतरफा यातायात (One-way) लागू करना और अतिरिक्त पुलिस व मेडिकल टीमों को निकास द्वारों पर तैनात करना", "सभी प्रवेश और निकास द्वारों को पूरी तरह बंद कर देना"], "ans": 2, "exp": "भीड़ प्रबंधन (Crowd Management) के मानक प्रोटोकॉल के अनुसार, निकास मार्गों को खुला रखना, एकतरफा आवागमन सुनिश्चित करना और लाउडस्पीकर से स्पष्ट निर्देश देकर अफवाह व घबराहट रोकना सबसे प्रभावी जीवन-रक्षक उपाय है।"}, {"q": "समूह निर्णय निर्माण में 'रिस्की शिफ्ट' (Risky Shift) की परिघटना क्या दर्शाती है?", "options": ["समूह में लिए गए निर्णय व्यक्तिगत रूप से लिए गए निर्णयों की तुलना में अधिक जोखिम भरे (चरम) हो सकते हैं", "समूह हमेशा अत्यधिक सुरक्षित निर्णय लेता है", "समूह में कोई निर्णय नहीं हो पाता", "व्यक्तिगत निर्णय हमेशा समूह से अधिक जोखिम भरे होते हैं"], "ans": 0, "exp": "जेम्स स्टोनर द्वारा खोजा गया 'रिस्की शिफ्ट' (Risky Shift / Group Polarization) यह दर्शाता है कि सामूहिक चर्चा के बाद जिम्मेदारी के बँटवारे (Diffusion of Responsibility) के कारण समूह व्यक्तिगत सदस्यों की तुलना में अधिक जोखिमपूर्ण विकल्प चुन सकता है।"}, {"q": "गद्यांश पर आधारित प्रश्न (निर्देश: नीचे दिए गए गद्यांश को ध्यानपूर्वक पढ़कर प्रश्न 35 से 39 तक के उत्तर दीजिए):\n\nगद्यांश: 'जल जीवन की आधारशिला है, किंतु अनियंत्रित भूजल दोहन, औद्योगिक अपशिष्टों के नदियों में निस्तारण और शहरीकरण के कारण पारंपरिक जलस्रोतों के नष्ट होने से भारत के अनेक हिस्से गंभीर जल संकट का सामना कर रहे हैं। केवल बड़े बांधों के निर्माण से इस समस्या का स्थायी समाधान संभव नहीं है; इसके लिए वर्षा जल संचयन (Rainwater Harvesting), वाटरशेड विकास, सूक्ष्म सिंचाई (ड्रिप और स्प्रिंकलर) तथा जन-भागीदारी आधारित जल-साक्षरता अभियान को जन-आंदोलन बनाना अनिवार्य है।'\n\nप्रश्न: गद्यांश के अनुसार भारत के अनेक हिस्सों में गंभीर जल संकट के प्रमुख कारण क्या हैं?", "options": ["वर्षा जल संचयन और वाटरशेड विकास", "अनियंत्रित भूजल दोहन, औद्योगिक अपशिष्टों का निस्तारण और पारंपरिक जलस्रोतों का नष्ट होना", "सूक्ष्म सिंचाई तकनीकों का अत्यधिक उपयोग", "जन-जागरूकता अभियानों की अधिकता"], "ans": 1, "exp": "गद्यांश के प्रथम वाक्य में स्पष्ट रूप से लिखा है कि अनियंत्रित भूजल दोहन, औद्योगिक अपशिष्टों के नदियों में निस्तारण और पारंपरिक जलस्रोतों के नष्ट होने से गंभीर जल संकट उत्पन्न हुआ है।"}, {"q": "उपर्युक्त गद्यांश के अनुसार जल संकट का स्थायी समाधान केवल किससे संभव नहीं है?", "options": ["वर्षा जल संचयन से", "सूक्ष्म सिंचाई से", "जन-भागीदारी से", "केवल बड़े बांधों के निर्माण से"], "ans": 3, "exp": "गद्यांश में स्पष्ट उल्लेख है कि 'केवल बड़े बांधों के निर्माण से इस समस्या का स्थायी समाधान संभव नहीं है'।"}, {"q": "गद्यांश में कृषि क्षेत्र में जल की बचत के लिए किन तकनीकों को अपनाने का सुझाव दिया गया है?", "options": ["सूक्ष्म सिंचाई (ड्रिप और स्प्रिंकलर)", "नहरों के माध्यम से खुला जल प्रवाह", "अधिक जल मांग वाली फसलों की खेती", "गहरे नलकूपों की खुदाई"], "ans": 0, "exp": "गद्यांश के अनुसार जल संकट से निपटने के लिए 'सूक्ष्म सिंचाई (ड्रिप और स्प्रिंकलर)' को अपनाना अनिवार्य है।"}, {"q": "गद्यांश में प्रयुक्त शब्द 'निस्तारण' का सटीक अर्थ क्या है?", "options": ["शुद्धिकरण करना", "कचरे या अपशिष्ट को बाहर निकालना या बहाना (Discharge/Disposal)", "संग्रहण करना", "पुनर्चक्रण करना"], "ans": 1, "exp": "यहाँ 'औद्योगिक अपशिष्टों के नदियों में निस्तारण' का अर्थ कारखानों के दूषित कचरे या रसायनों को नदियों में बहाने या छोड़ने से है।"}, {"q": "गद्यांश के अनुसार जल-साक्षरता अभियान को किस रूप में विकसित करना अनिवार्य है?", "options": ["केवल सरकारी फाइलों तक सीमित योजना के रूप में", "केवल शहरी क्षेत्रों के कार्यक्रम के रूप में", "जन-भागीदारी आधारित जन-आंदोलन के रूप में", "विदेशी सहायता प्राप्त परियोजना के रूप में"], "ans": 2, "exp": "गद्यांश के अंतिम भाग में स्पष्ट रूप से 'जन-भागीदारी आधारित जल-साक्षरता अभियान को जन-आंदोलन बनाना अनिवार्य है' कहा गया है।"}, {"q": "निम्नलिखित में से शुद्ध वर्तनी वाले शब्द का चयन कीजिए:", "options": ["कौतूहल", "कौतुहल", "कोतूहल", "कुतूहल"], "ans": 0, "exp": "वर्तनी की दृष्टि से 'कौतूहल' (या 'कुतूहल' भी प्रचलित है, किंतु मानक व्याकरण में 'कौतूहल' जिसमें 'कौ' और 'तू' दीर्घ हैं, सर्वाधिक शुद्ध रूप है) सही है।"}, {"q": "'नयन' शब्द में कौन-सी संधि है?", "options": ["गुण स्वर संधि", "यण स्वर संधि", "अयादि स्वर संधि", "वृद्धि स्वर संधि"], "ans": 2, "exp": "'नयन' का संधि-विच्छेद 'ने + अन' है। यहाँ 'ए' के बाद भिन्न स्वर 'अ' आने से 'ए' का 'अय्' हो गया है, जो 'अयादि स्वर संधि' का नियम है।"}, {"q": "'एक अनार सौ बीमार' लोकोक्ति का सही अर्थ क्या है?", "options": ["किसी वस्तु की पूर्ति कम और माँग बहुत अधिक होना", "एक ही बीमारी से सौ लोगों का पीड़ित होना", "अनार का फल अत्यंत महंगा होना", "अनेक प्रयासों के बाद सफलता मिलना"], "ans": 0, "exp": "'एक अनार सौ बीमार' लोकोक्ति का अर्थ है—वस्तु या संसाधन का अत्यंत सीमित होना और उसे प्राप्त करने वालों की संख्या बहुत अधिक होना।"}, {"q": "'जो कठिनाई से समझ में आए' वाक्यांश के लिए एक सार्थक शब्द क्या होगा?", "options": ["दुर्गम", "दुर्बोध", "दुर्लभ", "दुष्कर"], "ans": 1, "exp": "जो कठिनाई से समझ में आए, उसे 'दुर्बोध' कहते हैं; जहाँ पहुँचना कठिन हो वह 'दुर्गम' और जो कार्य करना कठिन हो वह 'दुष्कर' कहलाता है।"}, {"q": "'तिमिर' शब्द का सटीक विलोम शब्द क्या है?", "options": ["अंधकार", "रात्रि", "छाया", "आलोक"], "ans": 3, "exp": "'तिमिर' का अर्थ अंधकार होता है, जिसका सटीक विलोम शब्द 'आलोक' (प्रकाश या उजाला) है।"}, {"q": "निम्नलिखित में से 'बादल' का पर्यायवाची शब्द कौन-सा नहीं है?", "options": ["वारिद", "नीरद", "अंबुद", "वारिधि"], "ans": 3, "exp": "वारिद, नीरद और अंबुद (अंत में 'द' अर्थात देने वाला) 'बादल' के पर्यायवाची हैं, जबकि 'वारिधि' (अंत में 'धि' अर्थात धारण करने वाला) समुद्र का पर्यायवाची शब्द है।"}, {"q": "'त्रिफला' शब्द में कौन-सा समास है?", "options": ["द्विगु समास", "द्वंद्व समास", "बहुव्रीहि समास", "अव्ययीभाव समास"], "ans": 0, "exp": "'त्रिफला' का समास-विग्रह 'तीन फलों का समाहार (समूह)' होता है। प्रथम पद 'त्रि' (तीन) संख्यावाचक होने के कारण यहाँ 'द्विगु समास' है।"}, {"q": "डेटा निर्वचन (Data Interpretation): एक परिवार की कुल मासिक आय ₹60,000 है। वह भोजन पर 30%, मकान के किराये पर 25%, बच्चों की शिक्षा पर 20%, मनोरंजन पर 10% खर्च करता है तथा शेष राशि की बचत करता है। परिवार की मासिक बचत (रुपये में) कितनी है?", "options": ["₹8,000", "₹10,000", "₹9,000", "₹12,000"], "ans": 2, "exp": "कुल व्यय प्रतिशत = 30% + 25% + 20% + 10% = 85%। बचत प्रतिशत = 100% - 85% = 15%। ₹60,000 का 15% = (60000 × 15) / 100 = ₹9,000।"}, {"q": "उपर्युक्त परिवार आय डेटा के आधार पर, मकान के किराये और मनोरंजन पर किए गए कुल व्यय का अनुपात क्या है?", "options": ["3 : 1", "5 : 2", "2 : 1", "5 : 3"], "ans": 1, "exp": "मकान का किराया = 25%, मनोरंजन = 10%। अभीष्ट अनुपात = 25 : 10 = 5 : 2।"}, {"q": "यदि किसी कूट भाषा में 'APPLE' को 'ELPPA' और 'MANGO' को 'OGNAM' लिखा जाता है, तो 'ORANGE' को क्या लिखा जाएगा?", "options": ["EGNARO", "EGNAOR", "EGNRAO", "ENGARO"], "ans": 0, "exp": "यहाँ शब्द के अक्षरों को विपरीत क्रम (Reverse) में लिखा जा रहा है: O-R-A-N-G-E को उल्टे क्रम में लिखने पर 'EGNARO' प्राप्त होगा।"}, {"q": "एक बंदर 30 मीटर ऊँचे चिकने खंभे पर चढ़ने का प्रयास करता है। वह पहले मिनट में 3 मीटर ऊपर चढ़ता है और दूसरे मिनट में 2 मीटर नीचे फिसल जाता है। इसी क्रम में चलते हुए वह खंभे के शीर्ष पर कितने मिनट में पहुँच जाएगा?", "options": ["60 मिनट", "58 मिनट", "56 मिनट", "55 मिनट"], "ans": 3, "exp": "प्रत्येक 2 मिनट में शुद्ध चढ़ाई = 3 - 2 = 1 मीटर। अंतिम छलांग (3 मीटर) को घटाने पर शेष ऊँचाई = 30 - 3 = 27 मीटर। 27 मीटर चढ़ने में लगा समय = 27 × 2 = 54 मिनट। अब 55वें मिनट में बंदर 3 मीटर की छलांग लगाकर 27 + 3 = 30 मीटर (शीर्ष) पर पहुँच जाएगा। कुल समय = 55 मिनट।"}];
+let userAnswers = new Array(questions.length).fill(null);
+let submitted = false;
+let timeLeft = 60 * 60;
+let timerInterval = null;
+
+function renderTest() {
+  const qContainer = document.getElementById('questions-container');
+  const palette = document.getElementById('palette');
+  qContainer.innerHTML = '';
+  palette.innerHTML = '';
+  const labels = ['A', 'B', 'C', 'D'];
+
+  questions.forEach((item, idx) => {
+    const card = document.createElement('div');
+    card.className = 'q-card';
+    card.id = 'q-card-' + idx;
+
+    let optsHtml = '';
+    item.options.forEach((opt, oIdx) => {
+      optsHtml += `
+        <label class="opt-label" id="lbl-${idx}-${oIdx}">
+          <input type="radio" name="q${idx}" value="${oIdx}" onchange="selectOption(${idx}, ${oIdx})">
+          <span><strong>(${labels[oIdx]})</strong> ${opt}</span>
+        </label>
+      `;
+    });
+
+    card.innerHTML = `
+      <div class="q-header">
+        <span class="q-num">प्रश्न ${idx + 1} / ${questions.length}</span>
+        <button class="btn-clear" onclick="clearOption(${idx})">चयन हटाएँ (Clear)</button>
+      </div>
+      <div class="q-text">${item.q}</div>
+      <div class="options">${optsHtml}</div>
+      <div class="explanation" id="exp-${idx}">
+        <strong>सही उत्तर: (${labels[item.ans]})</strong><br>
+        <strong>विस्तृत व्याख्या:</strong> ${item.exp}
+      </div>
+    `;
+    qContainer.appendChild(card);
+
+    const pBtn = document.createElement('button');
+    pBtn.className = 'p-btn';
+    pBtn.id = 'p-btn-' + idx;
+    pBtn.textContent = idx + 1;
+    pBtn.onclick = () => document.getElementById('q-card-' + idx).scrollIntoView({ behavior: 'smooth', block: 'center' });
+    palette.appendChild(pBtn);
+  });
+}
+
+function selectOption(qIdx, oIdx) {
+  if (submitted) return;
+  userAnswers[qIdx] = oIdx;
+  document.getElementById('p-btn-' + qIdx).classList.add('answered');
+}
+
+function clearOption(qIdx) {
+  if (submitted) return;
+  userAnswers[qIdx] = null;
+  const radios = document.getElementsByName('q' + qIdx);
+  radios.forEach(r => r.checked = false);
+  document.getElementById('p-btn-' + qIdx).classList.remove('answered');
+}
+
+function startTimer() {
+  clearInterval(timerInterval);
+  timerInterval = setInterval(() => {
+    if (timeLeft <= 0) {
+      clearInterval(timerInterval);
+      submitTest();
+      return;
+    }
+    timeLeft--;
+    const m = String(Math.floor(timeLeft / 60)).padStart(2, '0');
+    const s = String(timeLeft % 60).padStart(2, '0');
+    document.getElementById('timer').textContent = m + ':' + s;
+  }, 1000);
+}
+
+function submitTest() {
+  if (submitted) return;
+  submitted = true;
+  clearInterval(timerInterval);
+  let correct = 0, wrong = 0, skip = 0;
+
+  questions.forEach((item, idx) => {
+    const ans = userAnswers[idx];
+    const pBtn = document.getElementById('p-btn-' + idx);
+    const radios = document.getElementsByName('q' + idx);
+    radios.forEach(r => r.disabled = true);
+
+    document.getElementById(`lbl-${idx}-${item.ans}`).classList.add('correct');
+    document.getElementById('exp-' + idx).classList.add('show');
+
+    if (ans === null) {
+      skip++;
+    } else if (ans === item.ans) {
+      correct++;
+      pBtn.classList.remove('answered');
+      pBtn.classList.add('p-correct');
+    } else {
+      wrong++;
+      document.getElementById(`lbl-${idx}-${ans}`).classList.add('wrong');
+      pBtn.classList.remove('answered');
+      pBtn.classList.add('p-wrong');
+    }
+  });
+
+  const net = (correct * 2.0) - (wrong * 0.66);
+  const attempted = correct + wrong;
+  const acc = attempted > 0 ? ((correct / attempted) * 100).toFixed(1) : '0.0';
+
+  document.getElementById('sc-net').textContent = net.toFixed(2) + ' / 100';
+  document.getElementById('sc-correct').textContent = correct;
+  document.getElementById('sc-wrong').textContent = wrong;
+  document.getElementById('sc-skip').textContent = skip;
+  document.getElementById('sc-acc').textContent = acc + '%';
+  document.getElementById('scorecard').classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function resetTest() {
+  submitted = false;
+  userAnswers.fill(null);
+  timeLeft = 60 * 60;
+  document.getElementById('timer').textContent = '60:00';
+  document.getElementById('scorecard').classList.remove('active');
+  renderTest();
+  startTimer();
+}
+
+renderTest();
+startTimer();
+</script>
+</body>
+</html>
