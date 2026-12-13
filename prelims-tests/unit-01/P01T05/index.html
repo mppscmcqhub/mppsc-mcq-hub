@@ -1,145 +1,1137 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MPPSC MCQ Hub | Unit 1 Test 5</title>
-<style>
-*{box-sizing:border-box}
-html,body{margin:0;padding:0;width:100%;font-family:Arial,"Noto Sans Devanagari",sans-serif;color:#172033}
-body{background:#edf1f6}
-header{background:#164f86;color:white;padding:12px 5px;text-align:center}
-.brand{display:flex;align-items:center;justify-content:center;gap:10px}
-.logo{width:46px;height:46px;object-fit:contain;background:white;border-radius:50%;padding:3px}
-h1{font-size:21px;margin:2px}
-header p{margin:5px;font-size:14px}
-main{width:100%;max-width:none;margin:auto;padding:5px}
-.toolbar{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0}
-button{border:0;border-radius:6px;padding:11px 14px;font-size:15px;font-weight:bold;cursor:pointer}
-.back{background:#555;color:white}
-.print{background:#137c55;color:white}
-.submit{background:#b91c1c;color:white}
-button:disabled{opacity:.55;cursor:not-allowed}
-.timer{background:#fff3cd;border:1px solid #e1c66a;border-radius:7px;padding:10px;text-align:center;font-weight:bold}
-.instructions{background:white;padding:10px;border:1px solid #d8e0e9;border-radius:7px;margin:8px 0;line-height:1.6;font-size:14px}
-.question{background:white;border:1px solid #d4dce6;border-radius:7px;margin:8px 0;padding:12px}
-.qtitle{font-weight:bold;line-height:1.65;margin-bottom:10px}
-.option{display:block;border:1px solid #d7dee8;border-radius:6px;padding:9px;margin:6px 0;line-height:1.55;cursor:pointer}
-.option input{accent-color:#164f86;margin-right:7px}
-.option.correct{background:#d8f5df!important;border-color:#218838;color:#145523}
-.option.wrong{background:#ffe0e0!important;border-color:#c62828;color:#8c1515}
-.explanation{display:none;background:#eff7ff;border-left:4px solid #164f86;padding:10px;margin-top:10px;line-height:1.7}
-#result{display:none;background:white;border:2px solid #164f86;border-radius:8px;padding:15px;margin:12px 0;text-align:center}
-#result h2{color:#164f86}
-.score{font-size:28px;font-weight:bold}
-@media print{header,.toolbar,.timer,.instructions,footer{display:none!important}main{padding:0}.question{break-inside:avoid;box-shadow:none}.explanation{display:block!important}}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MPPSC Prelims 2027 Portal — Unit-1 (Test-5)</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #f0f2f5;
+            color: #222;
+            width: 100%;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Top Dark Navy Header matching Screenshot */
+        .top-navbar {
+            background-color: #132238;
+            color: #ffffff;
+            padding: 12px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .brand-section h1 {
+            font-size: 19px;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            color: #ffffff;
+        }
+        .brand-section p {
+            font-size: 12px;
+            color: #cbd5e1;
+            margin-top: 2px;
+        }
+        .nav-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .timer-pill {
+            background-color: #1e3a5f;
+            color: #ffffff;
+            border: 1px solid #3b6998;
+            padding: 6px 14px;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .btn {
+            padding: 7px 14px;
+            border: none;
+            border-radius: 5px;
+            font-size: 13.5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: #fff;
+        }
+        .btn-submit { background-color: #10b981; }
+        .btn-submit:hover { background-color: #059669; }
+        .btn-reset { background-color: #64748b; }
+        .btn-reset:hover { background-color: #475569; }
+        .btn-print { background-color: #f97316; }
+        .btn-print:hover { background-color: #ea580c; }
+
+        /* Marking Scheme Info Bar */
+        .marking-bar {
+            background-color: #ffffff;
+            border-bottom: 1px solid #e2e8f0;
+            padding: 10px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            font-weight: 600;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .mark-pos { color: #15803d; }
+        .mark-neg { color: #b45309; }
+
+        /* Full Width Main Layout: Questions on Left, Palette on Right */
+        .main-layout {
+            display: flex;
+            width: 100%;
+            padding: 18px 24px;
+            gap: 20px;
+            align-items: flex-start;
+        }
+        .questions-column {
+            flex: 1;
+            min-width: 0;
+        }
+        .palette-column {
+            width: 290px;
+            flex-shrink: 0;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 16px;
+            position: sticky;
+            top: 76px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+        }
+        @media (max-width: 960px) {
+            .main-layout { flex-direction: column; padding: 14px; }
+            .palette-column { width: 100%; position: static; }
+        }
+
+        /* Score Summary Card */
+        #result-box {
+            display: none;
+            background: #ffffff;
+            border: 2px solid #10b981;
+            border-radius: 8px;
+            padding: 18px 22px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+        #result-box h2 {
+            font-size: 18px;
+            color: #065f46;
+            margin-bottom: 14px;
+            border-bottom: 1px solid #d1fae5;
+            padding-bottom: 8px;
+        }
+        .score-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 12px;
+        }
+        .score-item {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 10px;
+            text-align: center;
+        }
+        .score-item .val {
+            display: block;
+            font-size: 20px;
+            font-weight: 700;
+            margin-top: 4px;
+        }
+
+        /* Question Card Styling matching Screenshot */
+        .q-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 20px 24px;
+            margin-bottom: 16px;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+            scroll-margin-top: 85px;
+            page-break-inside: avoid;
+        }
+        .q-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            font-size: 13px;
+        }
+        .q-num {
+            color: #1d4ed8;
+            font-weight: 700;
+        }
+        .q-badge {
+            background-color: #eff6ff;
+            color: #1e40af;
+            border: 1px solid #bfdbfe;
+            padding: 2px 10px;
+            border-radius: 12px;
+            font-size: 11.5px;
+            font-weight: 600;
+        }
+        .q-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #111827;
+            line-height: 1.55;
+            margin-bottom: 14px;
+            white-space: pre-line;
+        }
+        .opt-group {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+        .opt-item {
+            display: flex;
+            align-items: center;
+            padding: 10px 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14.5px;
+            color: #1f2937;
+            transition: background 0.15s, border-color 0.15s;
+        }
+        .opt-item:hover {
+            background-color: #f1f5f9;
+            border-color: #94a3b8;
+        }
+        .opt-item input[type="radio"] {
+            margin-right: 12px;
+            accent-color: #1d4ed8;
+            transform: scale(1.15);
+            cursor: pointer;
+        }
+        .opt-item.correct {
+            background-color: #dcfce7 !important;
+            border-color: #16a34a !important;
+            color: #14532d;
+            font-weight: 600;
+        }
+        .opt-item.wrong {
+            background-color: #fee2e2 !important;
+            border-color: #dc2626 !important;
+            color: #7f1d1d;
+            font-weight: 600;
+        }
+
+        /* Explanation Box */
+        .exp-box {
+            display: none;
+            margin-top: 14px;
+            padding: 12px 16px;
+            background-color: #fefce8;
+            border-left: 4px solid #eab308;
+            border-radius: 4px;
+            font-size: 14px;
+            line-height: 1.6;
+            color: #334155;
+        }
+        .exp-box strong {
+            color: #9a3412;
+        }
+
+        /* Question Palette Right Sidebar */
+        .palette-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: #1e3a8a;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #e2e8f0;
+            margin-bottom: 12px;
+        }
+        .palette-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 6px;
+            margin-bottom: 16px;
+        }
+        .pal-btn {
+            padding: 7px 0;
+            border: 1px solid #cbd5e1;
+            background-color: #f8fafc;
+            color: #334155;
+            border-radius: 4px;
+            font-size: 12.5px;
+            font-weight: 600;
+            cursor: pointer;
+            text-align: center;
+            transition: 0.15s;
+        }
+        .pal-btn:hover {
+            border-color: #2563eb;
+        }
+        .pal-btn.answered {
+            background-color: #2563eb;
+            color: #ffffff;
+            border-color: #1d4ed8;
+        }
+        .pal-btn.pal-correct {
+            background-color: #16a34a !important;
+            color: #ffffff !important;
+            border-color: #15803d !important;
+        }
+        .pal-btn.pal-wrong {
+            background-color: #dc2626 !important;
+            color: #ffffff !important;
+            border-color: #b91c1c !important;
+        }
+
+        .legend-list {
+            font-size: 12px;
+            color: #475569;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 12px;
+            margin-bottom: 12px;
+        }
+        .legend-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 3px;
+            display: inline-block;
+            border: 1px solid #cbd5e1;
+        }
+        .neg-rule-box {
+            background-color: #fff7ed;
+            border: 1px solid #fed7aa;
+            border-radius: 6px;
+            padding: 10px 12px;
+            font-size: 12px;
+            color: #9a3412;
+            line-height: 1.5;
+        }
+
+        @media print {
+            .top-navbar { position: static; background: #132238 !important; -webkit-print-color-adjust: exact; }
+            .palette-column, .btn { display: none !important; }
+            .exp-box { display: block !important; }
+        }
+    </style>
 </head>
 <body>
-<header style="background:#111;color:white;border-bottom:4px solid #d71920">
- <div class="brand">
-  <img class="logo" src="../../../mppsc-logo.jpg" alt="MPPSC Logo" onerror="this.style.display='none'">
-  <div><h1 style="color:#ff4040">MPPSC PORTAL</h1><p>MPPSC Prelims 2026 | मध्य प्रदेश सामान्य अध्ययन</p><p><b>UNIT 1 — TEST 5 | 50 HARD MCQs</b></p><p><b>Hard Level | 50 MCQs</b></p></div>
- </div>
-</header>
-<main>
- <div class="toolbar">
-  <button class="back" onclick="goBack()">← Back</button>
-  <button class="print" onclick="window.print()">PDF / Print</button>
-  <button class="submit" id="submitTop" onclick="submitTest()">Submit Test</button>
- </div>
- <div class="timer">⏱ समय / Time Remaining: <span id="time">60:00</span></div>
- <div class="instructions">
-  <b>निर्देश / Instructions:</b> कुल 50 प्रश्न। प्रत्येक प्रश्न के लिए एक विकल्प चुनें।
-  Submit करने के बाद स्कोर, सही उत्तर, गलत उत्तर और सभी प्रश्नों की व्याख्या दिखाई देगी।
-  <br>50 questions. Select one option per question. Correct answers are distributed across A, B, C and D.
- </div>
- <div id="quiz"></div>
- <div id="result"></div>
- <div class="toolbar">
-  <button class="submit" id="submitBottom" onclick="submitTest()">Submit Test</button>
-  <button class="print" onclick="window.print()">PDF / Print</button>
- </div>
-</main>
-<footer style="text-align:center;padding:12px;color:#526174;font-size:13px">mppscportal.in | MPPSC Prelims Practice</footer>
+
+<div class="top-navbar">
+    <div class="brand-section">
+        <h1>MPPSC Prelims 2027 Portal — Unit-1 (Test-5)</h1>
+        <p>भारत का इतिहास एवं भारतीय ज्ञान परंपरा (प्राचीन, मध्यकालीन, आधुनिक भारत व विरासत) • 50 अति-संभावित प्रश्न (Negative Marking सहित)</p>
+    </div>
+    <div class="nav-controls">
+        <div class="timer-pill" id="timer-display">🕒 60:00</div>
+        <button class="btn btn-submit" id="submit-btn" onclick="submitQuiz()">Submit Test</button>
+        <button class="btn btn-reset" onclick="resetQuiz()">Reset</button>
+        <button class="btn btn-print" onclick="window.print()">Print / PDF</button>
+    </div>
+</div>
+
+<div class="marking-bar">
+    <div class="mark-pos">📌 अंक योजना (Marking Scheme): प्रत्येक सही उत्तर = +2.00 अंक</div>
+    <div class="mark-neg">⚠️ ऋणात्मक मूल्यांकन (Negative Marking): प्रत्येक गलत उत्तर = -0.66 अंक (1/3 कटौती) | अनुत्तरित = 0 अंक</div>
+</div>
+
+<div class="main-layout">
+    <div class="questions-column">
+        <div id="result-box">
+            <h2>📊 परीक्षा परिणाम एवं स्कोर कार्ड — Unit-1 (Test-5)</h2>
+            <div class="score-grid">
+                <div class="score-item">कुल प्रश्न<span class="val" style="color:#1e293b;">50</span></div>
+                <div class="score-item">सही उत्तर (+2.00)<span class="val" id="res-correct" style="color:#16a34a;">0</span></div>
+                <div class="score-item">गलत उत्तर (-0.66)<span class="val" id="res-wrong" style="color:#dc2626;">0</span></div>
+                <div class="score-item">अनुत्तरित (0)<span class="val" id="res-skip" style="color:#64748b;">0</span></div>
+                <div class="score-item">कुल प्राप्तांक (100 में से)<span class="val" id="res-score" style="color:#1d4ed8;">0.00</span></div>
+            </div>
+        </div>
+
+        <div id="questions-container"></div>
+    </div>
+
+    <div class="palette-column">
+        <div class="palette-title">प्रश्न नेविगेशन (Question Palette)</div>
+        <div class="palette-grid" id="palette-grid"></div>
+
+        <div class="legend-list">
+            <div class="legend-row"><span class="dot" style="background:#f8fafc;"></span> अनुत्तरित (Not Answered)</div>
+            <div class="legend-row"><span class="dot" style="background:#2563eb;"></span> उत्तर दिया गया (Answered)</div>
+            <div class="legend-row"><span class="dot" style="background:#16a34a;"></span> सही (Submit के बाद)</div>
+            <div class="legend-row"><span class="dot" style="background:#dc2626;"></span> गलत (Submit के बाद)</div>
+        </div>
+
+        <div class="neg-rule-box">
+            <strong>नेगेटिव मार्किंग नियम:</strong><br>
+            • सही उत्तर: +2 अंक<br>
+            • गलत उत्तर: -0.66 अंक (1/3)<br>
+            • कुल पूर्णांक: 100 अंक
+        </div>
+    </div>
+</div>
+
 <script>
-const questions = [{"q": "मध्य प्रदेश के प्रागैतिहासिक अध्ययन में आदमगढ़ शैलाश्रय किस जिले के निकट स्थित है? / Adamgarh rock shelters are near which district headquarters?", "o": ["रीवा / Rewa", "भिंड / Bhind", "होशंगाबाद/नर्मदापुरम / Hoshangabad-Narmadapuram", "रतलाम / Ratlam"], "a": 2, "e": "आदमगढ़ शैलाश्रय नर्मदापुरम क्षेत्र के प्रागैतिहासिक अध्ययन में महत्त्वपूर्ण हैं।"}, {"q": "कायथा पुरास्थल किस आधुनिक नगर के निकट है? / Kayatha archaeological site is near which modern city?", "o": ["उज्जैन / Ujjain", "ग्वालियर / Gwalior", "सतना / Satna", "बैतूल / Betul"], "a": 0, "e": "कायथा उज्जैन के निकट स्थित ताम्रपाषाण पुरास्थल है।"}, {"q": "मध्य भारत में ताम्रपाषाण संस्कृति का अध्ययन करते समय तांबे के औजारों के साथ पत्थर के औजार मिलना क्या दर्शाता है? / What does finding stone tools alongside copper tools suggest?", "o": ["सभी औजार आयातित थे / All tools were imported", "लौह युग पूरी तरह विकसित था / Iron Age was fully developed", "लिखित अभिलेखों का अभाव असंभव था / Written records were inevitable", "तकनीकों का सह-अस्तित्व और संक्रमण / Coexistence and transition of technologies"], "a": 3, "e": "ताम्रपाषाण समाजों में तांबे और पत्थर के औजार साथ मिल सकते हैं।"}, {"q": "प्राचीन अवंति के उत्तर और दक्षिण भागों के बीच संबंध समझने में कौन-सा भौगोलिक तत्व उपयोगी है? / Which geographical factor helps explain links between northern and southern Avanti?", "o": ["हिमालयी हिमनद / Himalayan glaciers", "मालवा पठार और नर्मदा घाटी के मार्ग / Routes across Malwa plateau and Narmada valley", "थार मरुस्थल / Thar Desert", "बंगाल का डेल्टा / Bengal delta"], "a": 1, "e": "मालवा और नर्मदा घाटी उत्तर-दक्षिण संपर्क के लिए महत्त्वपूर्ण भौगोलिक क्षेत्र थे।"}, {"q": "उज्जैन की प्राचीन पहचान में 'महाकाल' परंपरा किस पहलू को दर्शाती है? / The Mahakala tradition in ancient Ujjain reflects which aspect?", "o": ["समुद्री व्यापार / Maritime trade", "बौद्ध संघ का एकमात्र केंद्र / Sole Buddhist monastic centre", "धार्मिक तीर्थ और शैव परंपरा / Pilgrimage and Shaiva tradition", "औपनिवेशिक सैन्य छावनी / Colonial cantonment"], "a": 2, "e": "उज्जैन की महाकाल परंपरा उसकी धार्मिक-सांस्कृतिक पहचान का प्रमुख अंग है।"}, {"q": "विदिशा क्षेत्र की प्राचीन समृद्धि को समझने के लिए कौन-सा संयोजन सर्वाधिक उपयोगी है? / Which combination best helps explain ancient Vidisha's prosperity?", "o": ["नदी-मार्ग, व्यापारिक संपर्क और पुरातात्त्विक अवशेष / River routes, trade links and archaeological remains", "केवल आधुनिक सड़कें / Modern roads alone", "समुद्री बंदरगाह / Seaports", "औद्योगिक रेलमार्ग / Industrial railways"], "a": 0, "e": "विदिशा का स्थान व्यापारिक संपर्कों और आसपास के पुरातात्त्विक स्थलों के कारण महत्त्वपूर्ण था।"}, {"q": "रायसेन जिले का साँची मुख्यतः किस विरासत के लिए प्रसिद्ध है? / Sanchi in Raisen district is chiefly famous for which heritage?", "o": ["जैन गुफा चित्र / Jain cave paintings", "मुगल किला / Mughal fort", "मराठा नौसैनिक अड्डा / Maratha naval base", "बौद्ध स्तूप और विहार / Buddhist stupas and monasteries"], "a": 3, "e": "साँची बौद्ध स्तूपों, विहारों और संबंधित स्मारकों के लिए विश्वप्रसिद्ध है।"}, {"q": "उदयगिरि गुफाओं के अभिलेख और मूर्तियाँ किस काल के अध्ययन में विशेष उपयोगी हैं? / Udayagiri cave inscriptions and sculptures are especially useful for studying which period?", "o": ["सल्तनत काल / Sultanate period", "गुप्तकाल / Gupta period", "औपनिवेशिक काल / Colonial period", "आधुनिक काल / Modern period"], "a": 1, "e": "उदयगिरि के स्मारक गुप्तकालीन धार्मिक कला और राजकीय विचारधारा के अध्ययन में महत्त्वपूर्ण हैं।"}, {"q": "प्राचीन दशार्ण क्षेत्र की पहचान में कौन-सा आधुनिक क्षेत्र विशेष रूप से जुड़ा है? / Which modern area is particularly associated with ancient Dasharna?", "o": ["कच्छ / Kutch", "कश्मीर घाटी / Kashmir Valley", "विदिशा के आसपास का क्षेत्र / Area around Vidisha", "कोरोमंडल तट / Coromandel Coast"], "a": 2, "e": "दशार्ण का संबंध विदिशा और आसपास के प्राचीन भूगोल से जोड़ा जाता है।"}, {"q": "एरण के अभिलेखों का उपयोग करते समय किस प्रकार की जानकारी को अलग-अलग परखना चाहिए? / What kinds of information in Eran inscriptions should be assessed separately?", "o": ["राजकीय प्रशस्ति, तिथि और विशिष्ट ऐतिहासिक उल्लेख / Royal eulogy, date and specific historical references", "केवल मौसम विवरण / Weather only", "आधुनिक जनसंख्या / Modern population", "रेलवे समय / Railway timings"], "a": 0, "e": "अभिलेख में प्रशस्ति और विशिष्ट घटनाओं को स्रोत-आलोचना के साथ पढ़ना चाहिए।"}, {"q": "प्राचीन मध्य भारत के सिक्कों पर प्रतीकों की तुलना किसके अध्ययन में सहायक है? / Comparing symbols on ancient central Indian coins helps study what?", "o": ["आधुनिक चुनाव / Modern elections", "जलविद्युत उत्पादन / Hydropower generation", "औपनिवेशिक जनगणना / Colonial census", "क्षेत्रीय सत्ता, मुद्रा-प्रचलन और सांस्कृतिक संपर्क / Regional authority, currency circulation and cultural contacts"], "a": 3, "e": "सिक्कों के प्रतीक और वितरण सत्ता तथा आर्थिक संपर्कों पर संकेत देते हैं।"}, {"q": "किस कारण से किसी पुरास्थल से मिला अकेला सिक्का उसके निर्माण की सटीक तारीख नहीं बताता? / Why does a single coin from a site not give its exact construction date?", "o": ["सिक्के इतिहास में उपयोगी नहीं / Coins are useless historically", "वह बाद के उपयोग या जमाव में पहुँचा हो सकता है / It may have entered the deposit later", "सिक्के केवल सजावट होते हैं / Coins are only decorative", "सभी सिक्के नकली होते हैं / All coins are fake"], "a": 1, "e": "सिक्के का संदर्भ, परत और पुनः उपयोग ध्यान में रखना आवश्यक है।"}, {"q": "गुप्तकालीन मंदिर स्थापत्य के विकास को समझने में कौन-सा प्रमाण उपयोगी है? / Which evidence helps understand the development of Gupta temple architecture?", "o": ["केवल आधुनिक पर्यटन पुस्तिका / Modern tourism brochure alone", "केवल मौखिक अफवाह / Rumour alone", "संरचनात्मक अवशेष, मूर्तिशैली और अभिलेख / Structural remains, sculpture style and inscriptions", "समकालीन मौसम रिपोर्ट / Contemporary weather report"], "a": 2, "e": "स्थापत्य, प्रतिमा और अभिलेखों को साथ पढ़ने से निर्माण-काल व संरक्षण का बेहतर अनुमान मिलता है।"}, {"q": "परमारकालीन भोजपुर मंदिर की अधूरी अवस्था का अध्ययन किस प्रश्न में मदद कर सकता है? / The unfinished state of Bhojpur temple can help answer which question?", "o": ["निर्माण तकनीक, योजना और निर्माण-प्रक्रिया / Building technique, planning and construction process", "समुद्री जहाजों की गति / Speed of ships", "आधुनिक मतदान प्रतिशत / Modern voting percentage", "औपनिवेशिक कराधान / Colonial taxation"], "a": 0, "e": "अधूरे निर्माण में पत्थर काटने, योजना और निर्माण क्रम के प्रमाण मिल सकते हैं।"}, {"q": "राजा भोज से संबंधित परंपराओं को ऐतिहासिक रूप से परखने का सही तरीका क्या है? / What is the sound way to assess traditions about Raja Bhoja historically?", "o": ["सभी किंवदंतियों को अक्षरशः मानना / Accept every legend literally", "सभी साहित्यिक स्रोतों को नकारना / Reject all literary sources", "केवल लोकप्रिय कहावत पर निर्भर रहना / Rely only on a popular saying", "समकालीन अभिलेख, ग्रंथ और बाद की परंपराओं की तुलना / Compare contemporary inscriptions, texts and later traditions"], "a": 3, "e": "भोज की ऐतिहासिक छवि के लिए अलग-अलग काल के स्रोतों को अलग पहचानकर तुलना करनी चाहिए।"}, {"q": "मांडू की भौगोलिक स्थिति ने उसके मध्यकालीन सामरिक महत्त्व को कैसे बढ़ाया? / How did Mandu's geography enhance its medieval strategic importance?", "o": ["यह समुद्र के बीच द्वीप था / It was an island in the sea", "ऊँचे पठारी स्थान और प्राकृतिक सुरक्षा / Elevated plateau location and natural defensibility", "यह गंगा डेल्टा पर था / It lay on the Ganga delta", "यह हिमालयी दर्रे में था / It was in a Himalayan pass"], "a": 1, "e": "मांडू का पठारी और दुर्गम स्थान रक्षा तथा नियंत्रण के लिए अनुकूल था।"}, {"q": "मालवा सल्तनत की सांस्कृतिक पहचान के अध्ययन में मांडू के महलों के साथ क्या देखना चाहिए? / What should be studied alongside Mandu's palaces to understand Malwa Sultanate culture?", "o": ["केवल आधुनिक राजमार्ग / Modern highways only", "सिंधु लिपि / Indus script", "जल-संरचनाएँ, मस्जिदें और स्थापत्य सज्जा / Water structures, mosques and architectural ornament", "दक्षिण भारतीय समुद्री बंदरगाह / South Indian seaports"], "a": 2, "e": "मांडू के स्थापत्य में महल, धार्मिक इमारतें और जल-प्रबंधन संरचनाएँ परस्पर जुड़ी हैं।"}, {"q": "मध्यकालीन मालवा में जल-प्रबंधन संरचनाओं का अध्ययन किस व्यापक प्रश्न से जुड़ता है? / Water-management structures in medieval Malwa relate to which broader question?", "o": ["पर्यावरण, शहरी जीवन और सत्ता की व्यवस्था / Environment, urban life and organisation of power", "केवल शाही वंशावली / Royal genealogy only", "केवल लिपि-विकास / Script evolution only", "समुद्री युद्ध / Naval warfare"], "a": 0, "e": "जल-संरचनाएँ शहरी जीवन, पर्यावरणीय अनुकूलन और राज्य-संसाधन प्रबंधन के संकेत देती हैं।"}, {"q": "ग्वालियर दुर्ग के इतिहास में अलग-अलग स्थापत्य चरणों का होना क्या दर्शाता है? / What does the presence of different architectural phases at Gwalior Fort indicate?", "o": ["दुर्ग केवल एक शासक ने बनाया / One ruler built it entirely", "इसका कोई सामरिक महत्त्व नहीं था / It had no strategic importance", "यह केवल धार्मिक स्थल था / It was only a religious site", "अलग-अलग शासकों ने समय के साथ निर्माण और विस्तार किया / Different rulers built and expanded it over time"], "a": 3, "e": "ग्वालियर दुर्ग में विभिन्न कालों के निर्माण और उपयोग के प्रमाण मिलते हैं।"}, {"q": "चंदेलकालीन मंदिरों के संरक्षण में मूल शिल्प और आधुनिक मरम्मत को अलग पहचानना क्यों जरूरी है? / Why distinguish original carving from modern repairs in conserving Chandela temples?", "o": ["ताकि पर्यटन टिकट तय हो / To set ticket prices", "ऐतिहासिक प्रामाणिकता और सामग्री सुरक्षित रखने के लिए / To preserve historical authenticity and material", "ताकि हर मूर्ति हटाई जाए / To remove every sculpture", "ताकि स्मारक को नया रूप दिया जाए / To modernise the monument"], "a": 1, "e": "मूल और बाद के हिस्सों का रिकॉर्ड संरक्षण और इतिहास दोनों के लिए महत्त्वपूर्ण है।"}, {"q": "बुंदेलखंड की ऐतिहासिक पहचान को समझने में किलों और जलाशयों का संयुक्त अध्ययन क्या बताता है? / What can studying forts and reservoirs together reveal about Bundelkhand?", "o": ["केवल समुद्री व्यापार / Maritime trade only", "केवल बौद्ध संघ / Buddhist sangha only", "रक्षा, बसावट और जल-संसाधन प्रबंधन / Defence, settlement and water-resource management", "औद्योगिक उत्पादन / Industrial production"], "a": 2, "e": "किले और जलाशय राजनीतिक नियंत्रण, आबादी और जल-व्यवस्था के संबंध दिखा सकते हैं।"}, {"q": "ओरछा की स्थापत्य विरासत का अध्ययन करते समय कौन-सा दृष्टिकोण सबसे उपयुक्त है? / Which approach is most suitable for studying Orchha's architectural heritage?", "o": ["राजकीय, धार्मिक और स्मारक स्थापत्य को ऐतिहासिक संदर्भ में पढ़ना / Read palatial, religious and memorial architecture in context", "इसे केवल आधुनिक पर्यटन स्थल मानना / Treat it only as a modern tourist site", "सभी इमारतों को एक ही काल का मानना / Assume all buildings are from one period", "स्थानीय भूगोल को अनदेखा करना / Ignore local geography"], "a": 0, "e": "ओरछा में स्थापत्य विभिन्न शासकों, धार्मिक परंपराओं और ऐतिहासिक चरणों से जुड़ा है।"}, {"q": "गोंड शासन के इतिहास में स्थानीय भूगोल की भूमिका क्यों महत्त्वपूर्ण है? / Why is local geography important in the history of Gond polities?", "o": ["राजनीतिक सत्ता हमेशा मैदानों में ही थी / Power always lay in plains", "वनों का कोई आर्थिक महत्त्व नहीं था / Forests had no economic value", "राज्य की सीमाएँ स्थिर और आधुनिक थीं / Borders were fixed and modern", "वन, पहाड़, जल और मार्ग संसाधन तथा नियंत्रण को प्रभावित करते थे / Forests, hills, water and routes shaped resources and control"], "a": 3, "e": "गोंड राज्यों की राजनीति संसाधनों, भूगोल और स्थानीय नेटवर्क से प्रभावित थी।"}, {"q": "रानी दुर्गावती के इतिहास के पुनर्निर्माण में फारसी विवरणों के साथ स्थानीय परंपराएँ क्यों मिलानी चाहिए? / Why compare local traditions with Persian accounts when reconstructing Rani Durgavati's history?", "o": ["एक स्रोत हमेशा पर्याप्त होता है / One source is always enough", "स्रोतों के दृष्टिकोण और सीमाओं को समझने के लिए / To understand perspectives and limitations of sources", "स्थानीय परंपराएँ कभी बदलती नहीं / Local traditions never change", "फारसी स्रोतों में कोई दृष्टिकोण नहीं होता / Persian sources have no perspective"], "a": 1, "e": "अलग स्रोतों में दृष्टिकोण, उद्देश्य और स्मृति के अंतर हो सकते हैं।"}, {"q": "मध्य भारत में मराठा प्रभाव के अध्ययन में चौथ और सरदेशमुखी जैसे शब्द किससे संबंधित हैं? / In studying Maratha influence in central India, terms such as chauth and sardeshmukhi relate to what?", "o": ["बौद्ध मठ की दीक्षा / Buddhist monastic ordination", "मंदिर की स्थापत्य योजना / Temple plan", "राजस्व दावे/वसूली / Revenue claims or collections", "सिक्के ढालने की तकनीक / Coin-minting technique"], "a": 2, "e": "चौथ और सरदेशमुखी मराठा राजस्व दावों और वसूली से जुड़े ऐतिहासिक शब्द हैं।"}, {"q": "भोपाल रियासत के इतिहास में बेगमों के शासन का अध्ययन किस व्यापक विषय में योगदान देता है? / The Begums' rule in Bhopal contributes to the study of which broader theme?", "o": ["रियासती प्रशासन, लैंगिक इतिहास और शहरी विकास / Princely administration, gender history and urban development", "केवल प्रागैतिहासिक शिकार / Prehistoric hunting only", "चोल समुद्री साम्राज्य / Chola maritime empire", "वैदिक पशुपालन / Vedic pastoralism"], "a": 0, "e": "भोपाल की बेगमों का शासन प्रशासन, शिक्षा, स्थापत्य और लैंगिक इतिहास के अध्ययन में महत्त्वपूर्ण है।"}, {"q": "1857 के विद्रोह में मध्य भारत की घटनाओं का विश्लेषण करते समय कौन-सा तरीका सही है? / Which approach is sound when analysing events of 1857 in central India?", "o": ["सभी क्षेत्रों की घटनाएँ एक जैसी मानना / Assume all regions acted identically", "केवल एक सैन्य अधिकारी की रिपोर्ट मानना / Accept only one officer's report", "किसी भी स्थानीय स्रोत को न देखना / Ignore local sources", "स्थानीय नेतृत्व, सैन्य घटनाओं और जन-भागीदारी के क्षेत्रीय अंतर देखना / Examine regional differences in leadership, military events and participation"], "a": 3, "e": "1857 की घटनाओं में अलग क्षेत्रों के कारण, नेतृत्व और भागीदारी में भिन्नता थी।"}, {"q": "मध्य प्रदेश के स्वतंत्रता आंदोलन में रियासती क्षेत्रों की राजनीति ब्रिटिश प्रांतों से किस अर्थ में भिन्न थी? / In what sense did politics in princely areas differ from British provinces?", "o": ["रियासतों में कोई राजनीतिक गतिविधि नहीं थी / No politics occurred in princely states", "शासक, प्रजा-अधिकार और ब्रिटिश सर्वोच्चता के प्रश्न अलग ढंग से सामने आते थे / Rulers, popular rights and paramountcy posed distinct issues", "सभी रियासतें सीधे ब्रिटिश जिले थीं / All princely states were direct British districts", "वहाँ केवल विदेशी नीति थी / Only foreign policy existed there"], "a": 1, "e": "रियासतों में प्रजा-मंडल और उत्तरदायी शासन के प्रश्न विशिष्ट राजनीतिक संदर्भ में उठे।"}, {"q": "मध्य प्रदेश में प्रजामंडल आंदोलनों की माँगों में कौन-सा मुद्दा केंद्रीय था? / Which issue was central to Praja Mandal movements in the region?", "o": ["समुद्री सीमा-विस्तार / Maritime expansion", "मुगल साम्राज्य की वापसी / Restoration of Mughal empire", "प्रतिनिधित्व और उत्तरदायी शासन / Representation and responsible government", "जमींदारों के लिए असीमित अधिकार / Unlimited landlord rights"], "a": 2, "e": "प्रजामंडल आंदोलन रियासतों में नागरिक अधिकार और उत्तरदायी शासन की माँग करते थे।"}, {"q": "माखनलाल चतुर्वेदी का योगदान किस क्षेत्र से प्रमुख रूप से जुड़ा है? / Makhanlal Chaturvedi is chiefly associated with which field?", "o": ["हिंदी साहित्य और राष्ट्रीय चेतना / Hindi literature and national consciousness", "मुगल स्थापत्य / Mughal architecture", "पुरापाषाण जीवाश्म / Palaeolithic fossils", "शास्त्रीय नृत्य का दरबारीकरण / Courtly classical dance"], "a": 0, "e": "माखनलाल चतुर्वेदी कवि, लेखक और स्वतंत्रता आंदोलन से जुड़े पत्रकार थे।"}, {"q": "सुभद्रा कुमारी चौहान की कविता 'झाँसी की रानी' को पढ़ते समय कौन-सा साहित्यिक-ऐतिहासिक अंतर समझना चाहिए? / What literary-historical distinction should be kept in mind when reading Subhadra Kumari Chauhan's 'Jhansi ki Rani'?", "o": ["कविता शिलालेख के समान है / A poem is identical to an inscription", "काव्य में कोई भाव नहीं होता / Poetry contains no emotion", "कविता इतिहास के लिए कभी उपयोगी नहीं / Poetry is never useful for history", "काव्यात्मक स्मृति और प्रमाण-आधारित इतिहास के उद्देश्य अलग हो सकते हैं / Poetic memory and evidence-based history may have different aims"], "a": 3, "e": "कविता राष्ट्रीय स्मृति और भावबोध का स्रोत है, पर विशिष्ट तथ्यों की पुष्टि स्वतंत्र प्रमाणों से होती है।"}, {"q": "मध्य प्रदेश के लोकसाहित्य का संकलन करते समय संस्करणों में अंतर क्यों दर्ज करना चाहिए? / Why should variant versions be recorded when collecting MP folklore?", "o": ["एक संस्करण ही हमेशा मूल होता है / One version is always original", "मौखिक परंपरा में परिवर्तन और स्थानीय अनुकूलन समझने के लिए / To understand change and local adaptation in oral tradition", "भिन्नता से स्रोत अनुपयोगी हो जाते हैं / Variation makes sources useless", "लोककथाएँ केवल लिखित रूप में बनती हैं / Folktales originate only in writing"], "a": 1, "e": "लोकसाहित्य मौखिक प्रसारण के दौरान स्थानीय रूप ग्रहण करता है; विविध संस्करण स्वयं महत्त्वपूर्ण प्रमाण हैं।"}, {"q": "मालवी लोकनाट्य माच का अध्ययन किसका उदाहरण है? / Studying the Malvi folk theatre Maach is an example of studying what?", "o": ["केवल प्राचीन सिक्का-विज्ञान / Ancient numismatics only", "औपनिवेशिक सैन्य प्रशिक्षण / Colonial military training", "जीवित प्रदर्शन परंपरा और क्षेत्रीय भाषा / Living performance tradition and regional language", "मध्यकालीन समुद्री कानून / Medieval maritime law"], "a": 2, "e": "माच मालवा की लोकनाट्य परंपरा है और भाषा, संगीत तथा सामाजिक जीवन के अध्ययन में उपयोगी है।"}, {"q": "बुंदेली आल्हा गायन की ऐतिहासिक उपयोगिता किस बात के साथ सावधानी से समझनी चाहिए? / What caution is needed when using Bundeli Alha singing historically?", "o": ["वीर-स्मृति और मौखिक परंपरा के रूप में देखना, घटनाओं को अन्य साक्ष्यों से जाँचना / Treat it as heroic memory and oral tradition, verifying events independently", "इसे किसी भी जाँच के बिना प्रत्यक्ष अभिलेख मानना / Treat it as a direct inscription without checking", "इसे केवल आधुनिक मनोरंजन मानना / Treat it only as modern entertainment", "इसके सभी संस्करणों को समान तिथि देना / Date all versions identically"], "a": 0, "e": "आल्हा परंपरा ऐतिहासिक स्मृति का स्रोत है, लेकिन उसके आख्यानों की स्वतंत्र पुष्टि आवश्यक है।"}, {"q": "जनजातीय इतिहास लिखते समय समुदाय की मौखिक परंपरा का उपयोग किस तरह करना चाहिए? / How should community oral tradition be used in writing tribal history?", "o": ["उसे स्वतः गलत मानना / Assume it is false", "उसे लिखित अभिलेख से हमेशा श्रेष्ठ मानना / Always rank it above written records", "केवल मनोरंजन सामग्री मानना / Treat it only as entertainment", "संदर्भ, समुदाय की व्याख्या और अन्य स्रोतों के साथ आलोचनात्मक रूप से पढ़ना / Read critically with context, community interpretation and other sources"], "a": 3, "e": "मौखिक परंपरा महत्त्वपूर्ण है, पर उसे संदर्भ और अन्य प्रमाणों के साथ पढ़ना चाहिए।"}, {"q": "भगोरिया उत्सव को सांस्कृतिक अध्ययन में किस दृष्टि से समझना अधिक उचित है? / How is the Bhagoria festival best understood in cultural studies?", "o": ["केवल एक आधुनिक सरकारी मेला / Only a modern government fair", "आदिवासी समुदायों, मेल-मिलाप, बाजार और स्थानीय पहचान से जुड़ी परंपरा / A tradition linked to tribal communities, social interaction, markets and local identity", "प्राचीन राजकीय कर-संग्रह / Ancient royal tax collection", "केवल धार्मिक ग्रंथ का अध्याय / Only a chapter in a religious text"], "a": 1, "e": "भगोरिया पश्चिमी मध्य प्रदेश के आदिवासी अंचलों की सामाजिक-सांस्कृतिक परंपराओं से जुड़ा है।"}, {"q": "गोंड चित्रकला में प्रकृति और जीव-जंतुओं के रूपांकन का अध्ययन किससे संबंधित है? / Motifs of nature and animals in Gond art relate to what?", "o": ["केवल आधुनिक विज्ञापन / Modern advertising only", "मुगल राजस्व प्रशासन / Mughal revenue administration", "पर्यावरणीय कल्पना, समुदाय की विश्वदृष्टि और दृश्य परंपरा / Ecological imagination, community worldview and visual tradition", "यूरोपीय नौसैनिक इतिहास / European naval history"], "a": 2, "e": "गोंड कला में प्रकृति, जीव-जंतु और कथात्मक रूपांकन महत्त्वपूर्ण दृश्य तत्व हैं।"}, {"q": "मध्य प्रदेश के पुरास्थलों की सूची में निर्देशांक और स्थानीय नाम दोनों दर्ज करना क्यों उपयोगी है? / Why record both coordinates and local names for archaeological sites in MP?", "o": ["स्थान की पहचान, पुनः सर्वेक्षण और स्थानीय संदर्भ सुरक्षित रखने के लिए / To secure identification, resurvey and local context", "नाम हमेशा अद्वितीय होते हैं / Names are always unique", "इससे खुदाई अनावश्यक होती है / It makes excavation unnecessary", "यह काल निर्धारण स्वतः कर देता है / It dates the site automatically"], "a": 0, "e": "निर्देशांक और स्थानीय नाम स्थल की सटीक पहचान तथा स्थानीय ज्ञान के दस्तावेजीकरण में मदद करते हैं।"}, {"q": "यदि किसी स्थल पर विभिन्न कालों की परतें मिलें तो किस निष्कर्ष से बचना चाहिए? / Which conclusion should be avoided when layers from different periods occur at a site?", "o": ["हर परत का अलग अध्ययन करना / Study each layer separately", "सामग्री को उसके संदर्भ में देखना / Interpret material in context", "स्तरक्रम का दस्तावेजीकरण करना / Document stratigraphy", "पूरे स्थल को एक ही काल का मान लेना / Treat the entire site as belonging to one period"], "a": 3, "e": "बहुस्तरीय स्थल पर अलग-अलग कालों के अवशेष हो सकते हैं; सभी को एक काल का मानना त्रुटिपूर्ण है।"}, {"q": "पुरातत्त्व में 'संदर्भ' का अर्थ सबसे ठीक किस विकल्प से व्यक्त होता है? / Which option best describes 'context' in archaeology?", "o": ["वस्तु का बाजार मूल्य / Market value of an object", "वस्तु की परत, स्थान और अन्य अवशेषों से उसका संबंध / Object's relationship to layer, location and associated remains", "केवल वस्तु का आकार / Object size only", "पर्यटक की राय / Tourist opinion"], "a": 1, "e": "पुरातात्त्विक संदर्भ वस्तु की परत, स्थान और अन्य सामग्री के साथ संबंध को दर्शाता है।"}, {"q": "प्राचीन स्थलों की पहचान में उपग्रह चित्र और सतही सर्वेक्षण का संयुक्त उपयोग किसलिए किया जाता है? / Why combine satellite imagery with surface survey when identifying ancient sites?", "o": ["सभी खुदाइयों को बंद करने के लिए / To stop all excavations", "लिपि का अनुवाद करने के लिए / To translate inscriptions", "स्थल-आकृतियों और जमीन पर मिले प्रमाणों का परस्पर परीक्षण / Cross-check landforms with evidence on the ground", "सभी अवशेषों की सटीक तिथि स्वतः निकालने के लिए / To automatically date all remains"], "a": 2, "e": "रिमोट सेंसिंग संभावित स्थल पहचानने में मदद करती है, जबकि सतही सर्वेक्षण जमीन पर प्रमाण जाँचता है।"}, {"q": "किसी प्राचीन मूर्ति की पहचान केवल शैली के आधार पर करने की सीमा क्या है? / What is a limitation of identifying an ancient sculpture by style alone?", "o": ["शैलीगत समानता अलग कालों या क्षेत्रों में भी हो सकती है; अन्य प्रमाण जरूरी हैं / Similar styles may occur across periods or regions, so other evidence is needed", "शैली का कोई महत्त्व नहीं / Style has no value", "मूर्ति कभी स्थानांतरित नहीं होती / Sculptures are never moved", "शैली हमेशा निर्माता का नाम बताती है / Style always names the maker"], "a": 0, "e": "शैली उपयोगी संकेत है, पर तिथि और पहचान के लिए अभिलेख, संदर्भ और सामग्री भी देखनी चाहिए।"}, {"q": "इतिहास में किसी शासक की धार्मिक नीति का आकलन करते समय कौन-सा तरीका अधिक संतुलित है? / What is a balanced method for assessing a ruler's religious policy?", "o": ["केवल एक प्रशस्ति को अंतिम मानना / Treat one eulogy as final", "बाद की किंवदंती से सब तय करना / Decide everything from later legend", "आधुनिक मान्यताओं को सीधे अतीत पर लागू करना / Apply modern assumptions directly to the past", "अभिलेख, दान, संस्थागत संरक्षण और क्षेत्रीय व्यवहार की तुलना / Compare inscriptions, donations, institutional patronage and regional practice"], "a": 3, "e": "धार्मिक नीति बहुआयामी हो सकती है; अलग प्रकार के साक्ष्यों की तुलना आवश्यक है।"}, {"q": "किसी पुरानी इमारत पर नए शिलालेख के पुनः उपयोग से क्या सावधानी निकलती है? / What caution follows from finding a reused inscription in an old building?", "o": ["इमारत और लेख हमेशा समकालीन हैं / Building and inscription are always contemporary", "लेख की मूल स्थिति और पुनः उपयोग की अवस्था अलग पहचाननी चाहिए / Original location and reuse phase must be distinguished", "लेख से निर्माण की तारीख सीधे तय हो जाती है / The inscription directly dates construction", "स्थल का कोई इतिहास नहीं / The site has no history"], "a": 1, "e": "पुनः प्रयुक्त लेख इमारत से पुराना या अलग संदर्भ का हो सकता है।"}, {"q": "सांस्कृतिक विरासत संरक्षण में डिजिटल अभिलेखन का प्रमुख लाभ क्या है? / What is a major benefit of digital documentation in heritage conservation?", "o": ["मूल सामग्री को स्वतः मजबूत करना / Automatically strengthening original material", "कानूनी अनुमति की जगह लेना / Replacing legal permission", "स्थिति, माप और बदलावों का तुलनात्मक रिकॉर्ड रखना / Keeping a comparative record of condition, measurements and changes", "स्थल पर सभी विशेषज्ञों की जरूरत खत्म करना / Eliminating all need for experts"], "a": 2, "e": "डिजिटल अभिलेखन निगरानी और भविष्य में तुलना में सहायक है, लेकिन भौतिक संरक्षण का विकल्प नहीं।"}, {"q": "किसी स्मारक को विश्व धरोहर सूची में शामिल होना स्थानीय संरक्षण की जिम्मेदारी को कैसे प्रभावित करता है? / How does World Heritage status affect local conservation responsibility?", "o": ["अंतरराष्ट्रीय पहचान के साथ राष्ट्रीय और स्थानीय संरक्षण दायित्व भी बने रहते हैं / International recognition coexists with national and local duties", "स्थानीय जिम्मेदारी समाप्त हो जाती है / Local responsibility ends", "स्मारक को उपयोग से हटाना अनिवार्य है / The monument must be closed to use", "हर मरम्मत स्वतः स्वीकृत हो जाती है / Every repair is automatically approved"], "a": 0, "e": "विश्व धरोहर दर्जा स्थानीय व राष्ट्रीय संरक्षण की आवश्यकता को समाप्त नहीं करता।"}, {"q": "मध्य प्रदेश की ऐतिहासिक भूगोल में नर्मदा घाटी का महत्त्व किस संयोजन से समझा जा सकता है? / Which combination helps explain the Narmada valley's historical importance?", "o": ["केवल हिमालयी व्यापार / Himalayan trade only", "केवल समुद्री जहाज / Sea vessels only", "केवल आधुनिक राज्य सीमा / Modern state boundary only", "जल, बसावट, आवागमन और पुरातात्त्विक साक्ष्य / Water, settlement, mobility and archaeological evidence"], "a": 3, "e": "नर्मदा घाटी संसाधनों, मार्गों और विभिन्न कालों के पुरातात्त्विक साक्ष्यों के कारण महत्त्वपूर्ण है।"}, {"q": "विंध्य क्षेत्र के दर्रों और मार्गों का ऐतिहासिक अध्ययन किस बात को स्पष्ट कर सकता है? / What can historical study of passes and routes in the Vindhya region clarify?", "o": ["केवल वर्तमान यातायात चालान / Modern traffic fines", "क्षेत्रों के बीच संपर्क, सैन्य आवागमन और व्यापार / Interregional contact, military movement and trade", "केवल समुद्री ज्वार / Ocean tides only", "केवल भाषा की व्याकरण / Grammar only"], "a": 1, "e": "दर्रे और मार्ग संपर्क, व्यापार तथा सैन्य गतिविधियों को प्रभावित कर सकते हैं।"}, {"q": "किसी क्षेत्र की सांस्कृतिक पहचान को केवल एक राजवंश से जोड़ना क्यों अपर्याप्त है? / Why is it inadequate to tie a region's cultural identity to only one dynasty?", "o": ["राजवंश कभी संस्कृति को प्रभावित नहीं करते / Dynasties never affect culture", "सांस्कृतिक पहचान स्थिर नहीं होती इसलिए अध्ययन असंभव है / Identity changes, so study is impossible", "क्षेत्रीय संस्कृति कई कालों, समुदायों और संपर्कों से बनती है / Regional culture develops through multiple periods, communities and interactions", "सभी क्षेत्रों की संस्कृति समान होती है / All regions share the same culture"], "a": 2, "e": "सांस्कृतिक पहचान बहुस्तरीय और समय के साथ बदलने वाली होती है।"}, {"q": "किस विकल्प में ऐतिहासिक स्रोतों के मूल्यांकन का सही सिद्धांत है? / Which option gives a sound principle for evaluating historical sources?", "o": ["स्रोत की उत्पत्ति, उद्देश्य, तिथि और अन्य प्रमाणों से तुलना / Examine origin, purpose, date and comparison with other evidence", "लोकप्रियता ही विश्वसनीयता है / Popularity equals reliability", "केवल अनुकूल स्रोत चुनना / Select only supportive sources", "विरोधी स्रोतों को मिटा देना / Erase contradictory sources"], "a": 0, "e": "स्रोत-आलोचना में उत्पत्ति, उद्देश्य, काल और स्वतंत्र पुष्टि महत्त्वपूर्ण हैं।"}];
-let submitted=false;
-let remaining=3600;
-let timerId=null;
+const questions = [
+  {
+    "topic": "भारतीय ज्ञान परंपरा & भारतवर्ष",
+    "q": "1. प्राचीन भारतीय साहित्य के किस ग्रंथ में भारतवर्ष के नौ भौगोलिक विभागों (नवभेद — इंद्रद्वीप, कसेरु, ताम्रपर्ण, गभस्तिमान, नागद्वीप, सौम्य, गंधर्व, वारुण तथा भारत) का वर्णन मिलता है?",
+    "options": [
+      "मार्कण्डेय पुराण",
+      "बृहदारण्यक उपनिषद",
+      "अष्टाध्यायी",
+      "अर्थशास्त्र"
+    ],
+    "ans": 0,
+    "exp": "मार्कण्डेय पुराण और मत्स्य पुराण में भारतवर्ष को नौ खंडों या द्वीपों (नवभेद) में विभाजित बताया गया है, जो प्राचीन भारत के विस्तृत भौगोलिक एवं सांस्कृतिक प्रभाव क्षेत्र को दर्शाता है।"
+  },
+  {
+    "topic": "वेद एवं सूक्त साहित्य",
+    "q": "2. ऋग्वेद के सातवें मंडल में वर्णित प्रसिद्ध 'दाशराज्ञ युद्ध' (दस राजाओं का युद्ध) किस नदी के तट पर लड़ा गया था?",
+    "options": [
+      "शुतुद्री (सतलुज)",
+      "परुष्णी (रावी)",
+      "विपाशा (व्यास)",
+      "अस्किनी (चिनाब)"
+    ],
+    "ans": 1,
+    "exp": "दाशराज्ञ युद्ध परुष्णी (आधुनिक रावी) नदी के तट पर भरत जन के राजा सुदास और दस राजाओं (पाँच आर्य और पाँच अनार्य कबीलों) के संघ के बीच लड़ा गया था, जिसमें राजा सुदास की विजय हुई।"
+  },
+  {
+    "topic": "उपनिषद दर्शन",
+    "q": "3. भारत के राष्ट्रीय आदर्श वाक्य 'सत्यमेव जयते' के अतिरिक्त किस उपनिषद में सर्वप्रथम भगवान श्रीकृष्ण (देवकीपुत्र कृष्ण) का उल्लेख घोर आंगिरस के शिष्य के रूप में मिलता है?",
+    "options": [
+      "छान्दोग्य उपनिषद",
+      "कठोपनिषद",
+      "ईशावास्योपनिषद",
+      "तैत्तिरीय उपनिषद"
+    ],
+    "ans": 0,
+    "exp": "सामवेद से संबंधित 'छान्दोग्य उपनिषद' में सर्वप्रथम देवकीपुत्र कृष्ण का उल्लेख ऋषि घोर आंगिरस के शिष्य के रूप में मिलता है, जहाँ उन्हें निष्काम कर्म और अहिंसा की शिक्षा दी गई।"
+  },
+  {
+    "topic": "आरण्यक एवं वेदांग",
+    "q": "4. शब्दों की व्युत्पत्ति (Etymology) और कठिन वैदिक शब्दों के अर्थ की व्याख्या करने वाले वेदांग 'निरुक्त' के प्रणेता कौन थे?",
+    "options": [
+      "महर्षि पाणिनि",
+      "महर्षि यास्क",
+      "महर्षि पिंगल",
+      "महर्षि लगध"
+    ],
+    "ans": 1,
+    "exp": "महर्षि यास्क ने निघण्टु (वैदिक शब्दों के कोष) पर टीका के रूप में 'निरुक्त' की रचना की। पिंगल ने 'छंदशास्त्र' और लगध ने 'वेदांग ज्योतिष' की रचना की थी।"
+  },
+  {
+    "topic": "षड्दर्शन (योग एवं वेदांत)",
+    "q": "5. महर्षि पतंजलि द्वारा प्रतिपादित 'अष्टांग योग' के आठ अंगों का सही क्रम क्या है?",
+    "options": [
+      "यम, नियम, आसन, प्राणायाम, प्रत्याहार, धारणा, ध्यान, समाधि",
+      "नियम, यम, प्राणायाम, आसन, धारणा, प्रत्याहार, ध्यान, समाधि",
+      "आसन, प्राणायाम, यम, नियम, ध्यान, धारणा, प्रत्याहार, समाधि",
+      "यम, आसन, नियम, प्रत्याहार, प्राणायाम, ध्यान, धारणा, समाधि"
+    ],
+    "ans": 0,
+    "exp": "पतंजलि के योगसूत्र के अनुसार अष्टांग योग के आठ सोपान हैं: 1. यम (सामाजिक आचरण), 2. नियम (व्यक्तिगत अनुशासन), 3. आसन, 4. प्राणायाम, 5. प्रत्याहार (इंद्रिय निग्रह), 6. धारणा, 7. ध्यान, और 8. समाधि।"
+  },
+  {
+    "topic": "स्मृति साहित्य",
+    "q": "6. निम्नलिखित में से किस स्मृति ग्रंथ को 'कलियुग का धर्मशास्त्र' कहा गया है, जिसमें आपद्धर्म (आपातकालीन कर्तव्यों) और कृषि व व्यापार के नियमों पर विशेष बल दिया गया है?",
+    "options": [
+      "मनुस्मृति",
+      "याज्ञवल्क्य स्मृति",
+      "पराशर स्मृति",
+      "कात्यायन स्मृति"
+    ],
+    "ans": 2,
+    "exp": "पराशर स्मृति में चारों युगों के लिए अलग-अलग धर्मशास्त्र बताए गए हैं—सत्ययुग के लिए मनु, त्रेता के लिए गौतम, द्वापर के लिए शंख-लिखित और कलियुग के लिए 'पराशर स्मृति' को सर्वाधिक उपयुक्त माना गया है।"
+  },
+  {
+    "topic": "वैदिक संस्थाएँ एवं शासन",
+    "q": "7. उत्तर वैदिक काल में राजसूय यज्ञ के समय राजा जिन उच्च पदाधिकारियों (रत्नियों) के घर जाता था (रत्नहविंषि संस्कार), उनकी कुल संख्या कितनी होती थी?",
+    "options": [
+      "7 रत्नी",
+      "12 रत्नी",
+      "16 रत्नी",
+      "18 तीर्थ"
+    ],
+    "ans": 1,
+    "exp": "शतपथ ब्राह्मण के अनुसार उत्तर वैदिक काल में राज्य के 12 प्रमुख पदाधिकारी 'रत्नी' कहलाते थे (जैसे पुरोहित, सेनानी, महिषी, सूत, ग्रामणी, संग्रहीता, भागदुध आदि), जिनके घर जाकर राजा हवि अर्पित करता था।"
+  },
+  {
+    "topic": "प्राचीन गणतंत्र व्यवस्था",
+    "q": "8. प्राचीन भारत के गणराज्यों के संदर्भ में 'गणपूरक' (Ganapuraka) नामक अधिकारी का मुख्य दायित्व क्या होता था?",
+    "options": [
+      "युद्ध में हाथियों की सेना का नेतृत्व करना",
+      "सभा (संथागार) की बैठक के लिए न्यूनतम गणपूर्ति (Quorum) सुनिश्चित करना",
+      "राजकीय कोष का लेखा-जोखा रखना",
+      "विदेशी राजदूतों का स्वागत करना"
+    ],
+    "ans": 1,
+    "exp": "प्राचीन बौद्ध गणतंत्रों की संथागार (संसद) में 'गणपूरक' एक विशेष अधिकारी होता था, जिसका कार्य बैठक शुरू होने से पूर्व सदस्यों की न्यूनतम उपस्थिति (Quorum) को पूरा करवाना था।"
+  },
+  {
+    "topic": "वर्णाश्रम एवं पुरुषार्थ",
+    "q": "9. भारतीय संस्कृति में गृहस्थ आश्रम को सभी आश्रमों में श्रेष्ठ क्यों माना गया है?",
+    "options": [
+      "क्योंकि इसमें केवल मोक्ष की साधना की जाती है",
+      "क्योंकि शेष तीनों आश्रम (ब्रह्मचर्य, वानप्रस्थ, संन्यास) भरण-पोषण और अस्तित्व के लिए गृहस्थ पर निर्भर रहते हैं",
+      "क्योंकि इसमें किसी भी प्रकार के यज्ञ की आवश्यकता नहीं होती",
+      "क्योंकि यह आश्रम 75 वर्ष की आयु के बाद प्रारंभ होता है"
+    ],
+    "ans": 1,
+    "exp": "मनुस्मृति व महाभारत के अनुसार जिस प्रकार सभी नदियाँ समुद्र में आश्रय पाती हैं, उसी प्रकार ब्रह्मचारी, वानप्रस्थी और संन्यासी—तीनों आश्रमवासी अपने जीवन निर्वाह के लिए गृहस्थ आश्रम पर आश्रित रहते हैं, इसलिए इसे श्रेष्ठतम आश्रम कहा गया है।"
+  },
+  {
+    "topic": "षोडश संस्कार",
+    "q": "10. शिशु के जन्म के पश्चात पहली बार उसे घर से बाहर निकालकर सूर्य और चंद्रमा के दर्शन कराने वाला संस्कार कौन-सा है?",
+    "options": [
+      "जातकर्म",
+      "नामकरण",
+      "निष्क्रमण",
+      "अन्नप्राशन"
+    ],
+    "ans": 2,
+    "exp": "जन्म के चौथे मास में शिशु को पहली बार घर की चारदीवारी से बाहर निकालकर प्रकृति (सूर्य व चंद्रमा) के संपर्क में लाने हेतु 'निष्क्रमण संस्कार' किया जाता है, जबकि छठे मास में ठोस आहार खिलाने के लिए 'अन्नप्राशन' होता है।"
+  },
+  {
+    "topic": "कर्म सिद्धांत, बोधिसत्व एवं तीर्थंकर",
+    "q": "11. जैन धर्म के 24 तीर्थंकरों और उनके प्रतीक चिह्नों के संदर्भ में निम्नलिखित में से कौन-सा युग्म सही सुमेलित नहीं है?",
+    "options": [
+      "ऋषभदेव (प्रथम) — वृषभ (बैल)",
+      "पार्श्वनाथ (23वें) — सर्प",
+      "महावीर स्वामी (24वें) — सिंह",
+      "शांतिनाथ (16वें) — शंख"
+    ],
+    "ans": 3,
+    "exp": "16वें तीर्थंकर शांतिनाथ का प्रतीक चिह्न 'हिरण (मृग)' है, जबकि 'शंख' 22वें तीर्थंकर अरिष्टनेमि (नेमिनाथ) का प्रतीक चिह्न है।"
+  },
+  {
+    "topic": "बोधिसत्व परंपरा",
+    "q": "12. महायान बौद्ध धर्म में 'वज्रपाणि' (Vajrapani) बोधिसत्व किसका प्रतिनिधित्व करते हैं?",
+    "options": [
+      "सभी बुद्धों की शक्ति और ऊर्जा का",
+      "भविष्य के अवतार का",
+      "असीम करुणा का",
+      "मृतकों की आत्मा की शांति का"
+    ],
+    "ans": 0,
+    "exp": "'वज्रपाणि' (हाथ में वज्र धारण करने वाले) बुद्ध की शक्ति के प्रतीक हैं और उन्हें शाक्यमुनि बुद्ध का रक्षक माना जाता है। (अवलोकितेश्वर = करुणा, मंजुश्री = प्रज्ञा, वज्रपाणि = शक्ति)।"
+  },
+  {
+    "topic": "सिंधु घाटी सभ्यता",
+    "q": "13. हड़प्पा सभ्यता के किस पुरास्थल से 'मिट्टी के हल' (Terracotta Plough) की प्रतिकृति तथा 'उत्तम किस्म के जौ' के साक्ष्य प्राप्त हुए हैं?",
+    "options": [
+      "बनावली (हरियाणा)",
+      "रोपड़ (पंजाब)",
+      "आलमगीरपुर (उत्तर प्रदेश)",
+      "रंगपुर (गुजरात)"
+    ],
+    "ans": 0,
+    "exp": "हरियाणा के फतेहाबाद जिले में सरस्वती नदी की शुष्क घाटी में स्थित 'बनावली' (उत्खननकर्ता: आर.एस. बिष्ट) से पकी हुई मिट्टी का हल, तिल व सरसों के ढेर तथा उत्तम किस्म के जौ के प्रमाण मिले हैं।"
+  },
+  {
+    "topic": "मौर्य कालीन प्रशासन एवं समाज",
+    "q": "14. अशोक के किस अभिलेख में उसने स्वयं को 'मगध का राजा' (पियदस्सी लाजा मागधे) बताते हुए बौद्ध धर्म के त्रिरत्न (बुद्ध, धम्म, संघ) में अपनी आस्था प्रकट की है?",
+    "options": [
+      "रुम्मिनदेई स्तंभ लेख",
+      "भाब्रू (बैराट) लघु शिलालेख",
+      "मास्की लघु शिलालेख",
+      "कंधार द्विभाषी शिलालेख"
+    ],
+    "ans": 1,
+    "exp": "राजस्थान के जयपुर (विराटनगर) के निकट स्थित 'भाब्रू (बैराट) शिलालेख' में अशोक स्वयं को 'मगध का राजा' संबोधित करता है और बौद्ध त्रिरत्न के प्रति अपनी श्रद्धा व्यक्त करता है।"
+  },
+  {
+    "topic": "मौर्योत्तर काल: शक, पल्लव एवं कुषाण",
+    "q": "15. प्रसिद्ध बौद्ध दार्शनिक अश्वघोष, वसुमित्र, नागार्जुन तथा आयुर्वेदाचार्य चरक किस महान शासक के दरबार को सुशोभित करते थे?",
+    "options": [
+      "मिनांडर",
+      "कनिष्क",
+      "रुद्रदामन प्रथम",
+      "गौतमीपुत्र सातकर्णि"
+    ],
+    "ans": 1,
+    "exp": "कुषाण वंश के महानतम शासक 'कनिष्क' (78 ई. शक संवत के प्रवर्तक) के दरबार में अश्वघोष (बुद्धचरित के लेखक), वसुमित्र (चतुर्थ बौद्ध संगीति के अध्यक्ष), नागार्जुन (शून्यवाद के प्रवर्तक) और चरक (चरक संहिता) निवास करते थे।"
+  },
+  {
+    "topic": "गुप्त साम्राज्य: साहित्य व कला",
+    "q": "16. चंद्रगुप्त द्वितीय 'विक्रमादित्य' के दरबार के नवरत्नों में शामिल किस विद्वान ने 'बृहत्संहिता' और 'पंचसिद्धांतिका' जैसे प्रसिद्ध खगोलशास्त्रीय ग्रंथों की रचना की थी?",
+    "options": [
+      "ब्रह्मगुप्त",
+      "वराहमिहिर",
+      "धन्वंतरि",
+      "अमरसिंह"
+    ],
+    "ans": 1,
+    "exp": "उज्जैन (कपिथ्थक) के महान खगोलविद 'वराहमिहिर' ने बृहत्संहिता, बृहज्जातक और पंचसिद्धांतिका की रचना की। अमरसिंह ने संस्कृत शब्दकोश 'अमरकोश' लिखा।"
+  },
+  {
+    "topic": "दक्षिण भारत: पल्लव एवं चालुक्य",
+    "q": "17. बादामी के चालुक्य शासक पुलकेशिन द्वितीय ने नर्मदा नदी के तट पर सम्राट हर्षवर्धन को पराजित किया था; इस ऐतिहासिक विजय का वर्णन किस अभिलेख में मिलता है?",
+    "options": [
+      "ऐहोल अभिलेख (रविकीर्ति द्वारा रचित)",
+      "मन्दसौर अभिलेख (वत्सभट्टि द्वारा रचित)",
+      "ग्वालियर प्रशस्ति",
+      "नासिक गुहालेख"
+    ],
+    "ans": 0,
+    "exp": "पुलकेशिन द्वितीय के दरबारी कवि रविकीर्ति द्वारा संस्कृत भाषा एवं दक्षिणी ब्राह्मी लिपि में रचित 'ऐहोल प्रशस्ति' (634 ई.) में नर्मदा तट पर हर्षवर्धन की पराजय का उल्लेख है, जिसमें रविकीर्ति ने स्वयं की तुलना कालिदास और भारवि से की है।"
+  },
+  {
+    "topic": "दिल्ली सल्तनत: प्रशासनिक शब्दावली",
+    "q": "18. दिल्ली सल्तनत के प्रशासन में 'दीवान-ए-इंशा' (Diwan-i-Insha) किस विभाग से संबंधित था?",
+    "options": [
+      "सैन्य भर्ती और घोड़ों के दागने से",
+      "शाही पत्राचार (Royal Correspondence) से",
+      "धार्मिक न्याय और वक्फ से",
+      "गुप्तचर और डाक व्यवस्था से"
+    ],
+    "ans": 1,
+    "exp": "सल्तनत काल के चार प्रमुख केंद्रीय विभाग थे: 1. दीवान-ए-वजारत (वित्त), 2. दीवान-ए-अर्ज (सैन्य विभाग), 3. दीवान-ए-इंशा (शाही पत्राचार, प्रमुख: दबीर-ए-मुमालिक), और 4. दीवान-ए-रिसालत (विदेश एवं धार्मिक मामले)।"
+  },
+  {
+    "topic": "सल्तनतकालीन सुधार (इल्तुतमिश एवं बलबन)",
+    "q": "19. दिल्ली सल्तनत में तुर्की सरदारों की शक्ति को कुचलने के लिए 'तुर्कान-ए-चहलगानी' (चालीसा दल) का दमन करने तथा दरबार में 'सिजदा' और 'पैबोस' प्रथा शुरू करने वाला सुल्तान कौन था?",
+    "options": [
+      "कुतुबुद्दीन ऐबक",
+      "इल्तुतमिश",
+      "गयासुद्दीन बलबन",
+      "अलाउद्दीन खिलजी"
+    ],
+    "ans": 2,
+    "exp": "गयासुद्दीन बलबन ने 'रक्त और लौह' की नीति अपनाते हुए इल्तुतमिश द्वारा गठित चालीसा दल को नष्ट किया, राजत्व के दैवीय सिद्धांत ('जिल्ल-ए-इलाही') को लागू किया तथा ईरानी परंपरा के अनुसार सिजदा, पैबोस और नौरोज उत्सव शुरू किया।"
+  },
+  {
+    "topic": "मुगल कालीन प्रशासन एवं स्थापत्य",
+    "q": "20. अकबर द्वारा 1575 ई. में फतेहपुर सीकरी में स्थापित 'इबादतखाना' को सभी धर्मों (हिंदू, जैन, पारसी, ईसाई) के विद्वानों के लिए कब खोल दिया गया था?",
+    "options": [
+      "1575 ई.",
+      "1578 ई.",
+      "1582 ई.",
+      "1579 ई."
+    ],
+    "ans": 1,
+    "exp": "1575 ई. में अकबर ने केवल इस्लामी धर्मशास्त्रियों के विचार-विमर्श के लिए इबादतखाना बनवाया था, किंतु 1578 ई. में उसने इसके द्वार सभी धर्मों के आचार्यों के लिए खोल दिए, जिससे आगे चलकर 1582 में 'तौहीद-ए-इलाही' (दीन-ए-इलाही) का मार्ग प्रशस्त हुआ।"
+  },
+  {
+    "topic": "मुगल कालीन साहित्य एवं अनुवाद विभाग",
+    "q": "21. मुगल काल में किस शहजादे ने उपनिषदों का फारसी भाषा में अनुवाद 'सिर्र-ए-अकबर' (महान रहस्य) नाम से करवाया और 'मज्म-उल-बहरैन' (दो समुद्रों का संगम) नामक पुस्तक लिखी?",
+    "options": [
+      "अकबर",
+      "दारा शिकोह",
+      "अब्दुर्रहीम खान-ए-खाना",
+      "अबुल फजल"
+    ],
+    "ans": 1,
+    "exp": "शाहजहाँ के ज्येष्ठ पुत्र दारा शिकोह ने काशी के पंडितों की सहायता से 52 उपनिषदों का फारसी में 'सिर्र-ए-अकबर' नाम से अनुवाद किया। इतिहासकार लेनपूल ने दारा शिकोह को 'लघु अकबर' कहा है।"
+  },
+  {
+    "topic": "मराठा इतिहास एवं आंग्ल-मराठा संधियाँ",
+    "q": "22. किस संधि के द्वारा पेशवा बाजीराव द्वितीय ने अंग्रेजों की 'सहायक संधि' (Subsidiary Alliance) स्वीकार कर ली, जिसके फलस्वरूप द्वितीय आंग्ल-मराठा युद्ध (1803-1805) प्रारंभ हुआ?",
+    "options": [
+      "सालबाई की संधि (1782)",
+      "बसीन की संधि (1802)",
+      "पुरंदर की संधि (1776)",
+      "देवगाँव की संधि (1803)"
+    ],
+    "ans": 1,
+    "exp": "31 दिसंबर 1802 को पेशवा बाजीराव द्वितीय और लॉर्ड वेलेजली के बीच 'बसीन (वसई) की संधि' हुई, जिसे मराठा सरदारों (सिंधिया और भोंसले) ने राष्ट्रीय अपमान माना और अंग्रेजों से युद्ध छेड़ दिया।"
+  },
+  {
+    "topic": "भारतीय सांस्कृतिक विरासत: स्थापत्य कला",
+    "q": "23. मध्य प्रदेश के रायसेन जिले में स्थित 'साँची के स्तूप' की स्थापत्य संरचना में 'हर्मिका' (Harmika) का क्या महत्व है?",
+    "options": [
+      "स्तूप के चारों ओर बना पत्थर का घेरा (वेदिका)",
+      "अंड (गुंबद) के शीर्ष पर स्थित चौकोर रेलिंग जो देवताओं का निवास और सर्वाधिक पवित्र स्थान मानी जाती है",
+      "स्तूप में प्रवेश करने का अलंकृत तोरण द्वार",
+      "भिक्षुओं के घूमने का प्रदक्षिणा पथ"
+    ],
+    "ans": 1,
+    "exp": "बौद्ध स्तूप स्थापत्य में अर्धगोलाकार 'अंड' के ठीक ऊपर स्थित चौकोर कटघरे को 'हर्मिका' कहते हैं, जिसके भीतर बुद्ध या बोधिसत्वों के पवित्र अवशेष (अस्थियाँ) रखे जाते हैं और इसके ऊपर 'यष्टि' व तीन 'छत्र' होते हैं।"
+  },
+  {
+    "topic": "भारतीय मूर्तिकला शैलियाँ",
+    "q": "24. कुषाण काल में विकसित 'गांधार कला शैली' और 'मथुरा कला शैली' के बीच मुख्य अंतर क्या है?",
+    "options": [
+      "गांधार कला में लाल बलुआ पत्थर का प्रयोग हुआ, जबकि मथुरा कला में नीले-धूसर शिस्ट पत्थर का",
+      "गांधार कला पर ग्रीको-रोमन (हेलेनिस्टिक) प्रभाव स्पष्ट है और इसमें केवल बौद्ध मूर्तियाँ बनीं, जबकि मथुरा कला पूर्णतः स्वदेशी है और इसमें बौद्ध, जैन व हिंदू तीनों धर्मों की मूर्तियाँ बनीं",
+      "गांधार कला का विकास गुप्त काल में हुआ",
+      "मथुरा कला में बुद्ध को यूनानी देवता अपोलो के रूप में दिखाया गया"
+    ],
+    "ans": 1,
+    "exp": "गांधार कला (तक्षशिला क्षेत्र) में धूसर स्लेटी पत्थर व चूने से यूनानी-रोमन शैली में बुद्ध की मूर्तियाँ बनीं, जबकि मथुरा कला पूर्णतः भारतीय शैली थी जिसमें चित्तीदार लाल बलुआ पत्थर से बुद्ध, जैन तीर्थंकरों और हिंदू देवी-देवताओं की मूर्तियाँ गढ़ी गईं।"
+  },
+  {
+    "topic": "शास्त्रीय नृत्य परंपरा",
+    "q": "25. निम्नलिखित में से किस शास्त्रीय नृत्य की उत्पत्ति असम के वैष्णव मठों (सत्त्रों) में 15वीं शताब्दी के महान संत 'श्रीमंत शंकरदेव' द्वारा की गई थी?",
+    "options": [
+      "मणिपुरी",
+      "ओडिसी",
+      "सत्त्रिया",
+      "कुचिपुड़ी"
+    ],
+    "ans": 2,
+    "exp": "वैष्णव संत श्रीमंत शंकरदेव ने असम में भक्ति आंदोलन के प्रसार हेतु 'सत्त्रिया नृत्य' और 'अंकिया नाट' का विकास किया। संगीत नाटक अकादमी ने वर्ष 2000 में सत्त्रिया को शास्त्रीय नृत्य का दर्जा दिया।"
+  },
+  {
+    "topic": "सूफी एवं भक्ति संत",
+    "q": "26. सिखों के पाँचवें गुरु 'गुरु अर्जुन देव' ने किस वर्ष आदि ग्रंथ (गुरु ग्रंथ साहिब) का संकलन किया तथा अमृतसर में हरिमंदिर साहिब (स्वर्ण मंदिर) का निर्माण पूर्ण करवाया?",
+    "options": [
+      "1589 ई.",
+      "1604 ई.",
+      "1675 ई.",
+      "1699 ई."
+    ],
+    "ans": 1,
+    "exp": "गुरु अर्जुन देव ने 1604 ई. में 'आदि ग्रंथ' का संकलन किया, जिसमें सिख गुरुओं के साथ-साथ कबीर, नामदेव, रैदास, बाबा फरीद और धन्ना जैसे संतों की वाणियाँ भी शामिल की गईं।"
+  },
+  {
+    "topic": "लोक चित्रकला एवं हस्तशिल्प",
+    "q": "27. निम्नलिखित पारंपरिक लोक चित्रकला शैलियों और उनसे संबंधित राज्यों में से कौन-सा युग्म सही सुमेलित नहीं है?",
+    "options": [
+      "मधुबनी (मिथिला) चित्रकला — बिहार",
+      "पटचित्र (Pattachitra) — ओडिशा",
+      "कलमकारी — आंध्र प्रदेश",
+      "वरली चित्रकला — गुजरात"
+    ],
+    "ans": 3,
+    "exp": "'वरली चित्रकला' महाराष्ट्र की प्रसिद्ध जनजातीय भित्ति चित्रकला है, जबकि गुजरात की प्रसिद्ध पारंपरिक कला पिथोरा (मध्य प्रदेश-गुजरात सीमा) और रोगन पेंटिंग है।"
+  },
+  {
+    "topic": "सामाजिक-धार्मिक सुधार आंदोलन",
+    "q": "28. 1875 ई. में न्यूयॉर्क में मैडम एच.पी. ब्लावात्स्की और कर्नल एच.एस. ओल्कॉट द्वारा स्थापित 'थियोसोफिकल सोसाइटी' का अंतर्राष्ट्रीय मुख्यालय भारत में कहाँ स्थापित किया गया था?",
+    "options": [
+      "बंबई",
+      "अड्यार (मद्रास)",
+      "कलकत्ता",
+      "वाराणसी"
+    ],
+    "ans": 1,
+    "exp": "1882 ई. में थियोसोफिकल सोसाइटी का अंतर्राष्ट्रीय मुख्यालय मद्रास के निकट 'अड्यार' में स्थापित किया गया। 1893 में एनी बेसेंट के भारत आने के बाद इस आंदोलन ने हिंदू पुनर्जागरण और शिक्षा में महत्वपूर्ण योगदान दिया।"
+  },
+  {
+    "topic": "19वीं सदी के समाज सुधारक",
+    "q": "29. महाराष्ट्र के किस महान समाज सुधारक ने 1899 ई. में पुणे में 'विधवा आश्रम' और 1916 ई. में भारत के प्रथम महिला विश्वविद्यालय (SNDT Women's University) की स्थापना की?",
+    "options": [
+      "महादेव गोविंद रानाडे",
+      "धोंडो केशव कर्वे (महर्षि कर्वे)",
+      "गोपाल कृष्ण गोखले",
+      "विट्ठल रामजी शिंदे"
+    ],
+    "ans": 1,
+    "exp": "महर्षि धोंडो केशव कर्वे ने स्वयं एक विधवा से विवाह कर समाज के सामने उदाहरण प्रस्तुत किया और स्त्री शिक्षा एवं विधवा उत्थान के लिए जीवन समर्पित कर दिया। 1958 में उन्हें 'भारत रत्न' से सम्मानित किया गया।"
+  },
+  {
+    "topic": "समाज सुधार संगठन",
+    "q": "30. 1905 ई. में गोपाल कृष्ण गोखले ने देश सेवा के लिए समर्पित प्रचारकों को तैयार करने के उद्देश्य से किस संस्था की स्थापना की थी?",
+    "options": [
+      "पूना सार्वजनिक सभा",
+      "भारत सेवक समाज (Servants of India Society)",
+      "दक्कन एजुकेशन सोसाइटी",
+      "सोशल सर्विस लीग"
+    ],
+    "ans": 1,
+    "exp": "महात्मा गांधी के राजनीतिक गुरु गोपाल कृष्ण गोखले ने 12 जून 1905 को पुणे में 'भारत सेवक समाज' (Servants of India Society) की स्थापना की थी।"
+  },
+  {
+    "topic": "जाति-विरोधी एवं आत्मसम्मान आंदोलन",
+    "q": "31. 1925 ई. में दक्षिण भारत में ब्राह्मणवादी वर्चस्व और जातिगत असमानता के विरुद्ध 'आत्मसम्मान आंदोलन' (Self-Respect Movement) किसने प्रारंभ किया था?",
+    "options": [
+      "सी.एन. अन्नादुरै",
+      "ई.वी. रामास्वामी नायकर (पेरियार)",
+      "टी.एम. नायर",
+      "के. कामराज"
+    ],
+    "ans": 1,
+    "exp": "ई.वी. रामास्वामी नायकर ('पेरियार') ने 1925 में तमिलनाडु में 'आत्मसम्मान आंदोलन' चलाया और 'कुडी अरासु' नामक तमिल पत्र का प्रकाशन किया।"
+  },
+  {
+    "topic": "ब्रिटिश शासन की भू-राजस्व नीतियाँ",
+    "q": "32. ब्रिटिश भारत में मद्रास और बंबई प्रेसीडेंसी में लागू की गई 'रैयतवाड़ी व्यवस्था' (Ryotwari System) के जन्मदाता कौन थे?",
+    "options": [
+      "लॉर्ड कार्नवालिस और जॉन शोर",
+      "थॉमस मुनरो और कैप्टन अलेक्जेंडर रीड",
+      "हॉल्ट मैकेंजी और मार्टिन बर्ड",
+      "वारेन हेस्टिंग्स और फिलिप फ्रांसिस"
+    ],
+    "ans": 1,
+    "exp": "रैयतवाड़ी व्यवस्था को सर्वप्रथम 1792 में बारामहल जिले में कैप्टन रीड द्वारा और 1820 में मद्रास के गवर्नर थॉमस मुनरो द्वारा लागू किया गया। इसमें किसान (रैयत) को भूमि का स्वामी माना गया और वह सीधे सरकार को लगान देता था।"
+  },
+  {
+    "topic": "1857 का विद्रोह: प्रमुख तथ्य",
+    "q": "33. 1857 के विद्रोह के संदर्भ में किस भारतीय विचारक एवं क्रांतिकारी ने अपनी पुस्तक 'द इंडियन वॉर ऑफ इंडिपेंडेंस, 1857' में इसे 'भारत का प्रथम स्वतंत्रता संग्राम' कहा है?",
+    "options": [
+      "आर.सी. मजूमदार",
+      "विनायक दामोदर सावरकर",
+      "एस.एन. सेन",
+      "अशोक मेहता"
+    ],
+    "ans": 1,
+    "exp": "वी.डी. सावरकर ने 1909 में प्रकाशित अपनी प्रसिद्ध पुस्तक में 1857 की क्रांति को 'सुनियोजित प्रथम स्वतंत्रता संग्राम' बताया, जबकि सरकारी इतिहासकार एस.एन. सेन ने 'Eighteen Fifty-Seven' नामक पुस्तक लिखी।"
+  },
+  {
+    "topic": "किसान एवं जनजातीय विद्रोह",
+    "q": "34. 1914 ई. में छोटानागपुर (झारखंड) क्षेत्र में उरांव जनजाति के बीच एकेश्वरवाद, मांस-मदिरा त्याग और अंग्रेजों को लगान न देने के लिए 'ताना भगत आंदोलन' किसने शुरू किया था?",
+    "options": [
+      "जतरा भगत",
+      "बिरसा मुंडा",
+      "सिद्धू मांझी",
+      "तीरत सिंह"
+    ],
+    "ans": 0,
+    "exp": "जतरा भगत के नेतृत्व में शुरू हुआ 'ताना भगत आंदोलन' प्रारंभ में एक धार्मिक-सुधारवादी आंदोलन था जो आगे चलकर महात्मा गांधी के अहिंसक असहयोग आंदोलन से जुड़ गया।"
+  },
+  {
+    "topic": "भारतीय राष्ट्रीय कांग्रेस के ऐतिहासिक अधिवेशन",
+    "q": "35. भारतीय राष्ट्रीय कांग्रेस की प्रथम महिला अध्यक्ष तथा प्रथम भारतीय महिला अध्यक्ष क्रमशः कौन थीं?",
+    "options": [
+      "सरोजिनी नायडू और एनी बेसेंट",
+      "एनी बेसेंट (1917) और सरोजिनी नायडू (1925)",
+      "नेली सेनगुप्ता और विजयलक्ष्मी पंडित",
+      "एनी बेसेंट और सुचेता कृपलानी"
+    ],
+    "ans": 1,
+    "exp": "एनी बेसेंट 1917 के कलकत्ता अधिवेशन में कांग्रेस की प्रथम महिला अध्यक्ष बनीं, जबकि सरोजिनी नायडू 1925 के कानपुर अधिवेशन में कांग्रेस की प्रथम भारतीय महिला अध्यक्ष बनीं।"
+  },
+  {
+    "topic": "क्रांतिकारी आंदोलन (HSRA)",
+    "q": "36. सितंबर 1928 में दिल्ली के फिरोजशाह कोटला मैदान में 'हिंदुस्तान रिपब्लिकन एसोसिएशन' (HRA) का नाम बदलकर 'हिंदुस्तान सोशलिस्ट रिपब्लिकन एसोसिएशन' (HSRA) किसके नेतृत्व में रखा गया?",
+    "options": [
+      "रामप्रसाद बिस्मिल",
+      "चंद्रशेखर आजाद और भगत सिंह",
+      "सूर्य सेन",
+      "रासबिहारी बोस"
+    ],
+    "ans": 1,
+    "exp": "सितंबर 1928 में चंद्रशेखर आजाद के नेतृत्व में भगत सिंह, सुखदेव, भगवतीचरण वोहरा आदि क्रांतिकारियों ने समाजवाद को अपना लक्ष्य घोषित करते हुए HSRA का गठन किया।"
+  },
+  {
+    "topic": "असहयोग आंदोलन एवं स्वदेशी संस्थाएँ",
+    "q": "37. असहयोग आंदोलन (1920-22) के दौरान राष्ट्रीय शिक्षा को बढ़ावा देने के लिए स्थापित शिक्षण संस्थानों में कौन-सा शामिल था?",
+    "options": [
+      "जामिया मिलिया इस्लामिया (अलीगढ़/दिल्ली)",
+      "काशी विद्यापीठ (वाराणसी)",
+      "गुजरात विद्यापीठ (अहमदाबाद)",
+      "उपरोक्त सभी"
+    ],
+    "ans": 3,
+    "exp": "असहयोग आंदोलन के रचनात्मक कार्यक्रम के तहत सरकारी स्कूल-कॉलेजों के बहिष्कार के बाद जामिया मिलिया इस्लामिया, काशी विद्यापीठ, गुजरात विद्यापीठ और बिहार विद्यापीठ की स्थापना की गई थी।"
+  },
+  {
+    "topic": "बारदोली सत्याग्रह (1928)",
+    "q": "38. 1928 ई. में गुजरात के सूरत जिले में हुए 'बारदोली किसान सत्याग्रह' (लगान वृद्धि के विरोध में) की सफलता के बाद वहाँ की महिलाओं की ओर से महात्मा गांधी ने वल्लभभाई पटेल को कौन-सी उपाधि प्रदान की थी?",
+    "options": [
+      "लौह पुरुष",
+      "सरदार",
+      "महामना",
+      "देशबंधु"
+    ],
+    "ans": 1,
+    "exp": "अंग्रेजों द्वारा लगान में की गई 22% की अन्यायपूर्ण वृद्धि को वल्लभभाई पटेल के कुशल नेतृत्व में घटाकर 6.03% कर दिया गया, जिसके बाद बारदोली की महिलाओं ने उन्हें 'सरदार' की उपाधि दी।"
+  },
+  {
+    "topic": "लाहर अधिवेशन एवं पूर्ण स्वराज (1929)",
+    "q": "39. दिसंबर 1929 के ऐतिहासिक 'लाहौर कांग्रेस अधिवेशन' (अध्यक्ष: जवाहरलाल नेहरू) में किस तिथि को संपूर्ण भारत में 'प्रथम स्वाधीनता दिवस' (पूर्ण स्वराज दिवस) मनाने का निर्णय लिया गया था?",
+    "options": [
+      "31 दिसंबर 1929",
+      "26 जनवरी 1930",
+      "12 मार्च 1930",
+      "15 अगस्त 1930"
+    ],
+    "ans": 1,
+    "exp": "31 दिसंबर 1929 की मध्यरात्रि को रावी नदी के तट पर तिरंगा फहराने के बाद कांग्रेस कार्यसमिति ने प्रतिवर्ष 26 जनवरी को 'पूर्ण स्वराज दिवस' मनाने की घोषणा की। इसी ऐतिहासिक तिथि की स्मृति में 26 जनवरी 1950 को हमारा संविधान लागू किया गया।"
+  },
+  {
+    "topic": "सविनय अवज्ञा आंदोलन (दक्षिण व पूर्वोत्तर भारत)",
+    "q": "40. सविनय अवज्ञा आंदोलन के दौरान मणिपुर और नागालैंड में मात्र 13 वर्ष की आयु में ब्रिटिश शासन के विरुद्ध 'हेराका आंदोलन' का नेतृत्व करने वाली किस वीरांगना को जवाहरलाल नेहरू ने 'रानी' की उपाधि दी थी?",
+    "options": [
+      "रानी गाइदिन्ल्यू",
+      "कनकलता बरुआ",
+      "मातंगिनी हाजरा",
+      "बीना दास"
+    ],
+    "ans": 0,
+    "exp": "नागा आध्यात्मिक और राजनीतिक नेता 'रानी गाइदिन्ल्यू' ने अपने चचेरे भाई हैपो जादोनांग की फांसी के बाद ब्रिटिश शासन के विरुद्ध विद्रोह किया। 1932 में उन्हें आजीवन कारावास हुआ और 1947 में वे रिहा हुईं।"
+  },
+  {
+    "topic": "सांप्रदायिक पंचाट (Communal Award)",
+    "q": "41. 16 अगस्त 1932 को ब्रिटिश प्रधानमंत्री रैम्जे मैकडोनाल्ड द्वारा घोषित 'सांप्रदायिक पंचाट' (Communal Award) में निम्नलिखित में से किस वर्ग को भी अल्पसंख्यक मानकर पृथक निर्वाचक मंडल प्रदान किया गया था?",
+    "options": [
+      "दलित वर्ग (Depressed Classes)",
+      "जैन और बौद्ध",
+      "पारसी समुदाय",
+      "आदिवासी समुदाय"
+    ],
+    "ans": 0,
+    "exp": "सांप्रदायिक पंचाट में मुसलमानों, सिखों और ईसाइयों के अतिरिक्त 'दलित वर्गों' को भी हिंदू समाज से अलग मानकर पृथक निर्वाचन क्षेत्र दिया गया, जिसके विरोध में गांधीजी ने यरवदा जेल में आमरण अनशन किया और तत्पश्चात 'पूना पैक्ट' हुआ।"
+  },
+  {
+    "topic": "क्रिप्स मिशन (1942)",
+    "q": "42. मार्च 1942 में भारत आए 'क्रिप्स मिशन' के प्रस्तावों को महात्मा गांधी ने क्या कहकर अस्वीकार कर दिया था?",
+    "options": [
+      "भविष्य का स्वर्णिम दस्तावेज",
+      "आगे की तारीख का चेक (Post-Dated Cheque)",
+      "विभाजन का घोषणापत्र",
+      "दास्ता का नया चार्टर"
+    ],
+    "ans": 1,
+    "exp": "क्रिप्स मिशन द्वारा युद्ध के बाद भारत को डोमिनियन स्टेटस देने और प्रांतों को अलग होने का अधिकार देने के प्रस्ताव की आलोचना करते हुए गांधीजी ने इसे 'Post-Dated Cheque' (आगे की तारीख का चेक) कहा, जिसमें नेहरूजी ने 'जिसका बैंक नष्ट होने वाला है' जोड़ा।"
+  },
+  {
+    "topic": "आजाद हिंद फौज के ऐतिहासिक नारे",
+    "q": "43. नेताजी सुभाष चंद्र बोस ने आजाद हिंद फौज के सर्वोच्च सेनापति के रूप में 'तुम मुझे खून दो, मैं तुम्हें आजादी दूँगा' का ऐतिहासिक नारा किस स्थान पर दिया था?",
+    "options": [
+      "सिंगापुर",
+      "रंगून (बर्मा)",
+      "टोक्यो",
+      "इम्फाल"
+    ],
+    "ans": 1,
+    "exp": "जुलाई 1944 में रंगून (म्यांमार) में एक विशाल जनसभा को संबोधित करते हुए नेताजी सुभाष चंद्र बोस ने यह अमर उद्घोष किया था, तथा 6 जुलाई 1944 को आजाद हिंद रेडियो से महात्मा गांधी को 'राष्ट्रपिता' कहकर संबोधित किया।"
+  },
+  {
+    "topic": "संविधान सभा एवं अंतरिम सरकार",
+    "q": "44. कैबिनेट मिशन योजना के अंतर्गत गठित भारत की 'संविधान सभा' की प्रथम बैठक किस तिथि को नई दिल्ली में आयोजित हुई थी?",
+    "options": [
+      "2 सितंबर 1946",
+      "9 दिसंबर 1946",
+      "11 दिसंबर 1946",
+      "13 दिसंबर 1946"
+    ],
+    "ans": 1,
+    "exp": "संविधान सभा की पहली बैठक 9 दिसंबर 1946 को हुई, जिसमें डॉ. सच्चिदानंद सिन्हा को अस्थायी अध्यक्ष चुना गया। 11 दिसंबर 1946 को डॉ. राजेंद्र प्रसाद स्थायी अध्यक्ष चुने गए और 13 दिसंबर 1946 को जवाहरलाल नेहरू ने 'उद्देश्य प्रस्ताव' प्रस्तुत किया।"
+  },
+  {
+    "topic": "स्वतंत्रता के पश्चात भारत का एकीकरण",
+    "q": "45. स्वतंत्रता के समय भारत की देशी रियासतों के एकीकरण के दौरान किस रियासत के शासक (हनुवंत सिंह) ने पाकिस्तान में मिलने पर विचार किया था, किंतु सरदार पटेल और वी.पी. मेनन की सूझबूझ से उन्होंने भारत के विलय पत्र पर हस्ताक्षर किए?",
+    "options": [
+      "जोधपुर",
+      "बीकानेर",
+      "उदयपुर",
+      "जयपुर"
+    ],
+    "ans": 0,
+    "exp": "जोधपुर के युवा महाराजा हनुवंत सिंह को जिन्ना ने कराची बंदरगाह के उपयोग सहित कई प्रलोभन दिए थे, किंतु माउंटबेटन और सरदार पटेल के समझाने पर जोधपुर ने भारत संघ में विलय स्वीकार किया।"
+  },
+  {
+    "topic": "रियासतों का एकीकरण: पेप्सू एवं मध्य भारत",
+    "q": "46. स्वतंत्रता के पश्चात 28 मई 1948 को ग्वालियर, इंदौर और मालवा की 25 देशी रियासतों को मिलाकर गठित 'मध्य भारत' (पार्ट-B राज्य) के प्रथम राजप्रमुख किसे बनाया गया था?",
+    "options": [
+      "यशवंतराव होल्कर द्वितीय",
+      "जीवाजीराव सिंधिया",
+      "लीलाधर जोशी",
+      "रविशंकर शुक्ल"
+    ],
+    "ans": 1,
+    "exp": "28 मई 1948 को निर्मित 'मध्य भारत' संघ के राजप्रमुख ग्वालियर के महाराजा जीवाजीराव सिंधिया और उप-राजप्रमुख इंदौर के महाराजा यशवंतराव होल्कर द्वितीय बनाए गए थे, जबकि लीलाधर जोशी प्रथम मुख्यमंत्री बने।"
+  },
+  {
+    "topic": "भाषाई राज्यों का पुनर्गठन",
+    "q": "47. 1 अक्टूबर 1953 को भाषा के आधार पर गठित होने वाले भारत के प्रथम राज्य 'आंध्र प्रदेश' की प्रारंभिक राजधानी क्या बनाई गई थी?",
+    "options": [
+      "हैदराबाद",
+      "कुरनूल",
+      "विजयवाड़ा",
+      "गुंटूर"
+    ],
+    "ans": 1,
+    "exp": "1 अक्टूबर 1953 को मद्रास राज्य के तेलुगु भाषी जिलों को मिलाकर गठित आंध्र राज्य की पहली राजधानी 'कुरनूल' थी तथा टंगुटूरी प्रकाशम इसके प्रथम मुख्यमंत्री बने। 1956 में हैदराबाद के विलय के बाद हैदराबाद राजधानी बनी।"
+  },
+  {
+    "topic": "राज्य पुनर्गठन अधिनियम, 1956",
+    "q": "48. 1 नवंबर 1956 को राज्य पुनर्गठन के पश्चात मध्य प्रदेश का गठन किन इकाइयों को मिलाकर किया गया था?",
+    "options": [
+      "पुराना मध्य प्रदेश (सीपी एंड बरार के हिंदी भाषी जिले), मध्य भारत, विंध्य प्रदेश और भोपाल राज्य",
+      "केवल मध्य भारत और विंध्य प्रदेश",
+      "सीपी एंड बरार (विदर्भ सहित) और भोपाल राज्य",
+      "मध्य भारत, विंध्य प्रदेश और छत्तीसगढ़"
+    ],
+    "ans": 0,
+    "exp": "1 नवंबर 1956 को सीपी एंड बरार के 8 मराठी भाषी जिले (विदर्भ) तत्कालीन बंबई राज्य को देकर शेष हिंदी भाषी क्षेत्र, मध्य भारत (सुनेल टप्पा छोड़कर व सिरोंज लेकर), विंध्य प्रदेश तथा भोपाल राज्य को मिलाकर नवीन मध्य प्रदेश का गठन हुआ।"
+  },
+  {
+    "topic": "पुर्तगाली बस्तियों का एकीकरण",
+    "q": "49. गोवा से पूर्व किस वर्ष भारतीय सत्याग्रहियों ने दादरा और नगर हवेली को पुर्तगाली शासन से मुक्त कराया था, जिसके बाद 10वें संविधान संशोधन (1961) द्वारा इसे केंद्रशासित प्रदेश बनाया गया?",
+    "options": [
+      "1950 ई.",
+      "1954 ई.",
+      "1958 ई.",
+      "1961 ई."
+    ],
+    "ans": 1,
+    "exp": "जुलाई-अगस्त 1954 में स्थानीय स्वतंत्रता सेनानियों (आजाद गोमांतक दल आदि) ने दादरा और नगर हवेली को पुर्तगालियों से मुक्त करा लिया था। 1961 में 10वें संविधान संशोधन द्वारा इसे औपचारिक रूप से भारत का केंद्रशासित प्रदेश बनाया गया।"
+  },
+  {
+    "topic": "पूर्वोत्तर भारत एवं नए राज्यों का गठन",
+    "q": "50. नागालैंड को असम से अलग करके भारत का 16वाँ पूर्ण राज्य किस वर्ष बनाया गया था?",
+    "options": [
+      "1960 ई.",
+      "1963 ई.",
+      "1966 ई.",
+      "1972 ई."
+    ],
+    "ans": 1,
+    "exp": "नागा पहाड़ियों और तुएनसांग क्षेत्र को मिलाकर 13वें संविधान संशोधन अधिनियम (1962) के तहत 1 दिसंबर 1963 को 'नागालैंड' को भारतीय संघ का 16वाँ राज्य बनाया गया।"
+  }
+];
 
-function renderQuiz(){
- const root=document.getElementById("quiz");
- root.innerHTML="";
- questions.forEach((q,i)=>{
-  const card=document.createElement("section");
-  card.className="question";
-  card.id="qcard"+i;
-  let html=`<div class="qtitle">Q${i+1}. ${q.q}</div>`;
-  q.o.forEach((option,j)=>{
-   html+=`<label class="option" id="opt${i}_${j}">
-    <input type="radio" name="q${i}" value="${j}">
-    <b>${String.fromCharCode(65+j)}.</b> ${option}
-   </label>`;
-  });
-  html+=`<div class="explanation" id="exp${i}">
-   <b>सही उत्तर / Correct Answer:</b> ${String.fromCharCode(65+q.a)}. ${q.o[q.a]}
-   <br><b>व्याख्या / Explanation:</b> ${q.e}
-  </div>`;
-  card.innerHTML=html;
-  root.appendChild(card);
- });
+let secondsRemaining = 60 * 60;
+let timerId = null;
+let submitted = false;
+
+function initTest() {
+    const qContainer = document.getElementById("questions-container");
+    const palGrid = document.getElementById("palette-grid");
+    let qHTML = "";
+    let palHTML = "";
+
+    questions.forEach((item, idx) => {
+        palHTML += `<button type="button" class="pal-btn" id="pal-${idx}" onclick="scrollToQuestion(${idx})">${idx + 1}</button>`;
+
+        qHTML += `
+        <div class="q-card" id="q-card-${idx}">
+            <div class="q-meta">
+                <span class="q-num">प्रश्न ${idx + 1} / 50</span>
+                <span class="q-badge">MPPSC 2027 संभावित • ${item.topic}</span>
+            </div>
+            <div class="q-title">${item.q}</div>
+            <div class="opt-group">
+                ${item.options.map((opt, oIdx) => `
+                    <label class="opt-item" id="lbl-${idx}-${oIdx}">
+                        <input type="radio" name="q_${idx}" value="${oIdx}" onchange="markAnswered(${idx})">
+                        <span>(${String.fromCharCode(65 + oIdx)}) ${opt}</span>
+                    </label>
+                `).join("")}
+            </div>
+            <div class="exp-box" id="exp-${idx}">
+                <strong>✅ सही उत्तर: (${String.fromCharCode(65 + item.ans)}) ${item.options[item.ans]}</strong><br>
+                <strong>📖 विस्तृत व्याख्या:</strong> ${item.exp}
+            </div>
+        </div>
+        `;
+    });
+
+    qContainer.innerHTML = qHTML;
+    palGrid.innerHTML = palHTML;
 }
 
-function submitTest(auto=false){
- if(submitted)return;
- submitted=true;
- clearInterval(timerId);
- let correct=0,attempted=0;
- questions.forEach((q,i)=>{
-  const selected=document.querySelector(`input[name="q${i}"]:checked`);
-  if(selected)attempted++;
-  if(selected && Number(selected.value)===q.a)correct++;
-  q.o.forEach((_,j)=>{
-   const label=document.getElementById(`opt${i}_${j}`);
-   const input=label.querySelector("input");
-   input.disabled=true;
-   if(j===q.a)label.classList.add("correct");
-   if(selected && Number(selected.value)===j && j!==q.a)label.classList.add("wrong");
-  });
-  document.getElementById("exp"+i).style.display="block";
- });
- const wrong=attempted-correct;
- const unanswered=questions.length-attempted;
- const result=document.getElementById("result");
- result.style.display="block";
- result.innerHTML=`
-  <h2>${auto?"समय समाप्त / Time Up":"टेस्ट परिणाम / Test Result"}</h2>
-  <div class="score">${correct} / ${questions.length}</div>
-  <p><b>सही उत्तर / Correct:</b> ${correct}</p>
-  <p><b>गलत उत्तर / Wrong:</b> ${wrong}</p>
-  <p><b>अनुत्तरित / Unanswered:</b> ${unanswered}</p>
-  <p><b>प्रतिशत / Percentage:</b> ${(correct/questions.length*100).toFixed(2)}%</p>
-  <p>हरे रंग में सही उत्तर और लाल रंग में गलत चुना गया उत्तर दिखाया गया है। सभी व्याख्याएँ प्रश्नों के नीचे हैं।</p>`;
- document.getElementById("submitTop").disabled=true;
- document.getElementById("submitBottom").disabled=true;
- result.scrollIntoView({behavior:"smooth",block:"start"});
+function scrollToQuestion(idx) {
+    const el = document.getElementById(`q-card-${idx}`);
+    if (el) {
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
 }
-function startTimer(){
- timerId=setInterval(()=>{
-  if(submitted)return;
-  remaining--;
-  const m=Math.floor(remaining/60),s=remaining%60;
-  document.getElementById("time").textContent=String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
-  if(remaining<=0)submitTest(true);
- },1000);
+
+function markAnswered(idx) {
+    if (submitted) return;
+    const palBtn = document.getElementById(`pal-${idx}`);
+    if (palBtn) {
+        palBtn.classList.add("answered");
+    }
 }
-function goBack(){
- if(history.length>1)history.back();
- else location.href="../../../index.html";
+
+function startTimer() {
+    clearInterval(timerId);
+    timerId = setInterval(() => {
+        if (secondsRemaining <= 0) {
+            clearInterval(timerId);
+            submitQuiz();
+            return;
+        }
+        secondsRemaining--;
+        const m = Math.floor(secondsRemaining / 60);
+        const s = secondsRemaining % 60;
+        document.getElementById("timer-display").innerText = `🕒 ${m < 10 ? '0' : ''}${m}:${s < 10 ? '0' : ''}${s}`;
+    }, 1000);
 }
-renderQuiz();
+
+function submitQuiz() {
+    if (submitted) return;
+    submitted = true;
+    clearInterval(timerId);
+
+    let correctCount = 0;
+    let wrongCount = 0;
+    let skipCount = 0;
+
+    questions.forEach((item, idx) => {
+        const selected = document.querySelector(`input[name="q_${idx}"]:checked`);
+        const correctLbl = document.getElementById(`lbl-${idx}-${item.ans}`);
+        const palBtn = document.getElementById(`pal-${idx}`);
+
+        correctLbl.classList.add("correct");
+
+        if (selected) {
+            const chosen = parseInt(selected.value);
+            if (chosen === item.ans) {
+                correctCount++;
+                palBtn.classList.remove("answered");
+                palBtn.classList.add("pal-correct");
+            } else {
+                wrongCount++;
+                document.getElementById(`lbl-${idx}-${chosen}`).classList.add("wrong");
+                palBtn.classList.remove("answered");
+                palBtn.classList.add("pal-wrong");
+            }
+        } else {
+            skipCount++;
+        }
+
+        document.querySelectorAll(`input[name="q_${idx}"]`).forEach(r => r.disabled = true);
+        document.getElementById(`exp-${idx}`).style.display = "block";
+    });
+
+    const rawScore = (correctCount * 2) - (wrongCount * (2 / 3));
+    document.getElementById("res-correct").innerText = correctCount;
+    document.getElementById("res-wrong").innerText = wrongCount;
+    document.getElementById("res-skip").innerText = skipCount;
+    document.getElementById("res-score").innerText = `${rawScore.toFixed(2)} / 100`;
+
+    document.getElementById("result-box").style.display = "block";
+    document.getElementById("submit-btn").disabled = true;
+    document.getElementById("submit-btn").innerText = "Submitted";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function resetQuiz() {
+    submitted = false;
+    secondsRemaining = 60 * 60;
+    document.getElementById("timer-display").innerText = "🕒 60:00";
+    document.getElementById("result-box").style.display = "none";
+    document.getElementById("submit-btn").disabled = false;
+    document.getElementById("submit-btn").innerText = "Submit Test";
+    initTest();
+    startTimer();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+initTest();
 startTimer();
 </script>
+
 </body>
 </html>
