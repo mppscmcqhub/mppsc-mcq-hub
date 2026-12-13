@@ -1,146 +1,602 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MPPSC MCQ Hub | Unit 6 Test 6</title>
-<style>
-*{box-sizing:border-box}
-html,body{margin:0;padding:0;width:100%;font-family:Arial,"Noto Sans Devanagari",sans-serif;color:#172033}
-body{background:#edf1f6}
-header{background:#164f86;color:white;padding:12px 5px;text-align:center}
-.brand{display:flex;align-items:center;justify-content:center;gap:10px}
-.logo{width:46px;height:46px;object-fit:contain;background:white;border-radius:50%;padding:3px}
-h1{font-size:21px;margin:2px}
-header p{margin:5px;font-size:14px}
-main{width:100%;max-width:none;margin:auto;padding:5px}
-.toolbar{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0}
-button{border:0;border-radius:6px;padding:11px 14px;font-size:15px;font-weight:bold;cursor:pointer}
-.back{background:#555;color:white}
-.print{background:#137c55;color:white}
-.submit{background:#b91c1c;color:white}
-button:disabled{opacity:.55;cursor:not-allowed}
-.timer{background:#fff3cd;border:1px solid #e1c66a;border-radius:7px;padding:10px;text-align:center;font-weight:bold}
-.instructions{background:white;padding:10px;border:1px solid #d8e0e9;border-radius:7px;margin:8px 0;line-height:1.6;font-size:14px}
-.question{background:white;border:1px solid #d4dce6;border-radius:7px;margin:8px 0;padding:12px}
-.qtitle{font-weight:bold;line-height:1.65;margin-bottom:10px}
-.option{display:block;border:1px solid #d7dee8;border-radius:6px;padding:9px;margin:6px 0;line-height:1.55;cursor:pointer}
-.option input{accent-color:#164f86;margin-right:7px}
-.option.correct{background:#d8f5df!important;border-color:#218838;color:#145523}
-.option.wrong{background:#ffe0e0!important;border-color:#c62828;color:#8c1515}
-.explanation{display:none;background:#eff7ff;border-left:4px solid #164f86;padding:10px;margin-top:10px;line-height:1.7}
-#result{display:none;background:white;border:2px solid #164f86;border-radius:8px;padding:15px;margin:12px 0;text-align:center}
-#result h2{color:#164f86}
-.score{font-size:28px;font-weight:bold}
-@media print{header,.toolbar,.timer,.instructions,footer{display:none!important}main{padding:0}.question{break-inside:avoid;box-shadow:none}.explanation{display:block!important}}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MPPSC PORTAL - Prelims 2027 Unit-6 Test-6</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #f0f2f5;
+            color: #1e293b;
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        /* Top Portal Header */
+        .portal-header {
+            background: linear-gradient(90deg, #0f172a 0%, #1e3a8a 100%);
+            color: #ffffff;
+            padding: 12px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            width: 100%;
+        }
+        .brand-section {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .brand-badge {
+            background-color: #f59e0b;
+            color: #0f172a;
+            font-weight: 800;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 14px;
+            letter-spacing: 0.5px;
+        }
+        .brand-title h1 {
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+        }
+        .brand-title p {
+            font-size: 12px;
+            color: #cbd5e1;
+        }
+        .header-controls {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .timer-box {
+            background-color: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            padding: 6px 14px;
+            border-radius: 6px;
+            font-size: 15px;
+            font-weight: 700;
+            color: #fde047;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .btn {
+            padding: 7px 14px;
+            border: none;
+            border-radius: 5px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .btn-back {
+            background-color: #475569;
+            color: #fff;
+        }
+        .btn-back:hover { background-color: #334155; }
+        .btn-print {
+            background-color: #0284c7;
+            color: #fff;
+        }
+        .btn-print:hover { background-color: #0369a1; }
+        .btn-submit {
+            background-color: #16a34a;
+            color: #fff;
+        }
+        .btn-submit:hover { background-color: #15803d; }
+
+        /* Sub Header Info Bar */
+        .sub-bar {
+            background-color: #ffffff;
+            border-bottom: 1px solid #cbd5e1;
+            padding: 8px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            color: #475569;
+            width: 100%;
+        }
+        .marking-scheme span {
+            margin-right: 15px;
+            font-weight: 600;
+        }
+        .pos-mark { color: #16a34a; }
+        .neg-mark { color: #dc2626; }
+
+        /* Main Full-Width Layout */
+        .main-container {
+            display: flex;
+            width: 100%;
+            flex: 1;
+            gap: 16px;
+            padding: 16px 24px;
+        }
+        .questions-area {
+            flex: 1;
+            min-width: 0;
+        }
+        .sidebar-palette {
+            width: 310px;
+            flex-shrink: 0;
+            background-color: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 16px;
+            height: fit-content;
+            position: sticky;
+            top: 76px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+        }
+
+        /* Question Card */
+        .q-card {
+            background-color: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 16px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            scroll-margin-top: 80px;
+        }
+        .q-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 10px;
+            margin-bottom: 14px;
+        }
+        .q-num {
+            background-color: #1e3a8a;
+            color: #ffffff;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 13px;
+        }
+        .clear-btn {
+            background: none;
+            border: 1px solid #94a3b8;
+            color: #475569;
+            padding: 3px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            cursor: pointer;
+        }
+        .clear-btn:hover {
+            background-color: #f1f5f9;
+            color: #0f172a;
+        }
+        .q-text {
+            font-size: 16px;
+            font-weight: 600;
+            line-height: 1.6;
+            color: #0f172a;
+            margin-bottom: 16px;
+            white-space: pre-line;
+        }
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .option-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 11px 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.15s;
+            background-color: #f8fafc;
+        }
+        .option-item:hover {
+            background-color: #eff6ff;
+            border-color: #3b82f6;
+        }
+        .option-item input[type="radio"] {
+            margin-top: 4px;
+            accent-color: #1e3a8a;
+            transform: scale(1.15);
+            cursor: pointer;
+        }
+        .opt-label {
+            font-weight: 700;
+            color: #1e3a8a;
+            min-width: 24px;
+        }
+        .opt-text {
+            font-size: 15px;
+            line-height: 1.5;
+            color: #1e293b;
+        }
+
+        /* Post-Submit Option Styling */
+        .option-item.correct-opt {
+            background-color: #dcfce7 !important;
+            border-color: #16a34a !important;
+            color: #14532d;
+            font-weight: 600;
+        }
+        .option-item.wrong-opt {
+            background-color: #fee2e2 !important;
+            border-color: #dc2626 !important;
+            color: #7f1d1d;
+        }
+
+        /* Explanation Box */
+        .exp-box {
+            display: none;
+            margin-top: 16px;
+            padding: 14px 16px;
+            background-color: #f0fdf4;
+            border-left: 4px solid #16a34a;
+            border-radius: 4px;
+            font-size: 14px;
+            line-height: 1.6;
+            color: #1e293b;
+        }
+        .exp-box strong {
+            color: #15803d;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        /* Sidebar Palette */
+        .palette-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: #0f172a;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-bottom: 12px;
+        }
+        .legend {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            font-size: 12px;
+            margin-bottom: 14px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 3px;
+            display: inline-block;
+        }
+        .dot-ans { background-color: #16a34a; }
+        .dot-unans { background-color: #e2e8f0; border: 1px solid #94a3b8; }
+
+        .palette-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 7px;
+            max-height: 360px;
+            overflow-y: auto;
+            padding-right: 4px;
+        }
+        .p-btn {
+            padding: 7px 0;
+            border: 1px solid #94a3b8;
+            background-color: #f1f5f9;
+            color: #1e293b;
+            font-size: 12px;
+            font-weight: 700;
+            border-radius: 4px;
+            cursor: pointer;
+            text-align: center;
+        }
+        .p-btn.answered {
+            background-color: #16a34a;
+            color: #ffffff;
+            border-color: #15803d;
+        }
+        .p-btn.p-wrong {
+            background-color: #dc2626;
+            color: #ffffff;
+            border-color: #b91c1c;
+        }
+
+        /* Score Card Banner */
+        .score-banner {
+            display: none;
+            background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%);
+            color: #ffffff;
+            padding: 22px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+        .score-banner h2 {
+            font-size: 20px;
+            margin-bottom: 14px;
+            color: #fde047;
+        }
+        .score-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 12px;
+        }
+        .score-stat {
+            background-color: rgba(255,255,255,0.1);
+            padding: 12px;
+            border-radius: 6px;
+            text-align: center;
+        }
+        .score-stat .val {
+            font-size: 22px;
+            font-weight: 800;
+            display: block;
+        }
+        .score-stat .lbl {
+            font-size: 12px;
+            color: #cbd5e1;
+        }
+
+        @media (max-width: 900px) {
+            .main-container {
+                flex-direction: column;
+            }
+            .sidebar-palette {
+                width: 100%;
+                position: static;
+            }
+        }
+        @media print {
+            .portal-header, .sidebar-palette, .clear-btn {
+                display: none !important;
+            }
+            .exp-box {
+                display: block !important;
+            }
+            .main-container {
+                padding: 0;
+            }
+            .q-card {
+                break-inside: avoid;
+                border: 1px solid #999;
+            }
+        }
+    </style>
 </head>
 <body>
-<div style="text-align:center;background:#fff;padding:8px 4px;font-size:20px;font-weight:bold;color:#d71920">https://mppscportal.in</div>
-<header style="background:#111;color:white;border-bottom:4px solid #d71920">
- <div class="brand">
-  <img class="logo" src="../../../mppsc-logo.jpg" alt="MPPSC Logo" onerror="this.style.display='none'">
-  <div><h1 style="color:#ff4040">MPPSC PORTAL</h1><p>MPPSC Prelims 2026 | भारतीय अर्थव्यवस्था एवं मध्य प्रदेश</p><p><b>UNIT 6 — TEST 6 | 50 MCQs</b></p></div>
- </div>
-</header>
-<main>
- <div class="toolbar">
-  <button class="back" onclick="goBack()">← Back</button>
-  <button class="print" onclick="window.print()">PDF / Print</button>
-  <button class="submit" id="submitTop" onclick="submitTest()">Submit Test</button>
- </div>
- <div class="timer">⏱ समय / Time Remaining: <span id="time">60:00</span></div>
- <div class="instructions">
-  <b>निर्देश / Instructions:</b> कुल 50 प्रश्न। प्रत्येक प्रश्न के लिए एक विकल्प चुनें।
-  Submit करने के बाद स्कोर, सही उत्तर, गलत उत्तर और सभी प्रश्नों की व्याख्या दिखाई देगी।
-  <br>50 questions. Select one option per question. Correct answers are distributed across A, B, C and D.
- </div>
- <div id="quiz"></div>
- <div id="result"></div>
- <div class="toolbar">
-  <button class="submit" id="submitBottom" onclick="submitTest()">Submit Test</button>
-  <button class="print" onclick="window.print()">PDF / Print</button>
- </div>
-</main>
-<footer style="text-align:center;padding:12px;color:#526174;font-size:13px">mppscportal.in | MPPSC Prelims Practice</footer>
-<script>
-const questions = [{"q":"राष्ट्रीय आय की गणना में दोहरी गणना से बचने का सबसे उपयुक्त तरीका कौन-सा है?","o":["केवल अंतिम वस्तुओं/मूल्य-वर्धन को गिनना","हर वस्तु का खुदरा मूल्य जोड़ना","केवल मध्यवर्ती वस्तुओं का मूल्य जोड़ना","आयात को घरेलू उत्पादन में जोड़ना"],"a":0,"e":"अंतिम वस्तुओं या प्रत्येक उत्पादन चरण के मूल्य-वर्धन को गिनने से एक ही उत्पादन का मूल्य बार-बार नहीं जुड़ता।"},{"q":"GDP deflator और CPI में प्रमुख अंतर क्या है?","o":["CPI में केवल पूंजीगत वस्तुएँ शामिल होती हैं","GDP deflator घरेलू उत्पादित अंतिम वस्तुओं-सेवाओं को व्यापक रूप से कवर करता है","GDP deflator केवल आयातित उपभोक्ता वस्तुएँ मापता है","दोनों की वस्तु-टोकरी और कवरेज हमेशा समान होते हैं"],"a":1,"e":"GDP deflator घरेलू अंतिम उत्पादन के मूल्य परिवर्तन को दर्शाता है, जबकि CPI उपभोक्ता टोकरी की कीमतें मापता है।"},{"q":"यदि नाममात्र GDP 10% बढ़े और GDP deflator 4% बढ़े, तो वास्तविक वृद्धि का सटीक सूत्र किससे निकलेगा?","o":["10−4 = 6% हमेशा सटीक","(1.04/1.10)−1","(1.10/1.04)−1, लगभग 5.77%","10+4 = 14%"],"a":2,"e":"वास्तविक वृद्धि = (1+नाममात्र वृद्धि)/(1+मूल्य वृद्धि)−1 = 1.10/1.04−1 ≈ 5.77%।"},{"q":"रेपो दर बढ़ाने का सामान्य मौद्रिक संचरण किस दिशा में अपेक्षित है?","o":["बैंकों की सीमांत उधारी लागत घटे","ऋण मांग अनिवार्य रूप से शून्य हो","सरकारी राजस्व स्वतः बढ़े","बैंकिंग प्रणाली की अल्पकालीन धन-लागत बढ़े"],"a":3,"e":"रेपो दर बढ़ने से RBI से अल्पकालीन धन लेने की लागत सामान्यतः बढ़ती है और ऋण दरों पर ऊपर का दबाव आता है।"},{"q":"CRR में वृद्धि का तात्कालिक प्रभाव सामान्यतः क्या होता है?","o":["बैंकों के उधार देने योग्य संसाधन घटते हैं","बैंकों के पास मुक्त ऋण योग्य धन बढ़ता है","सरकार का राजस्व घाटा मिट जाता है","मुद्रा गुणक अनिवार्य रूप से बढ़ता है"],"a":0,"e":"CRR के तहत अधिक जमा RBI के पास रखना पड़ता है, इसलिए बैंकों के पास ऋण देने के लिए कम धन रहता है।"},{"q":"मुद्रास्फीति लक्ष्यीकरण में भारत की मौद्रिक नीति समिति का मुख्य वैधानिक उद्देश्य क्या है?","o":["निर्यात को हर वर्ष दोगुना करना","मूल्य स्थिरता बनाए रखते हुए वृद्धि को ध्यान में रखना","केवल विनिमय दर स्थिर रखना","राजकोषीय घाटे को सीधे तय करना"],"a":1,"e":"MPC का उद्देश्य मूल्य स्थिरता बनाए रखना है, साथ ही विकास के उद्देश्य को ध्यान में रखा जाता है।"},{"q":"राजकोषीय घाटा किसका संकेतक है?","o":["सरकार की कुल देनदारियों का पूर्ण स्टॉक","केवल राजस्व व्यय और करों का अंतर","सरकार की उधारी आवश्यकता का व्यापक माप","केवल ब्याज भुगतान"],"a":2,"e":"राजकोषीय घाटा कुल व्यय और गैर-ऋण प्राप्तियों का अंतर है और उधारी आवश्यकता का प्रमुख संकेतक है।"},{"q":"प्राथमिक घाटा किस प्रकार निकाला जाता है?","o":["राजकोषीय घाटा + ब्याज भुगतान","राजस्व घाटा − कर राजस्व","कुल व्यय − कुल प्राप्तियाँ (उधारी सहित)","राजकोषीय घाटा − ब्याज भुगतान"],"a":3,"e":"प्राथमिक घाटा राजकोषीय घाटे में से ब्याज भुगतान घटाकर प्राप्त होता है।"},{"q":"राजस्व व्यय का सर्वोत्तम उदाहरण कौन-सा है?","o":["सरकारी कर्मचारियों का वेतन भुगतान","नया बाँध निर्माण","सरकारी ऋण की वसूली","सरकार द्वारा शेयर खरीदना"],"a":0,"e":"वेतन नियमित राजस्व व्यय है; बाँध निर्माण पूंजीगत व्यय है।"},{"q":"सरकार द्वारा सड़क निर्माण सामान्यतः किस खाते में दर्ज होता है?","o":["राजस्व प्राप्ति","पूंजीगत व्यय","राजस्व व्यय","ऋण-मुक्ति प्राप्ति"],"a":1,"e":"सड़क निर्माण से दीर्घकालीन परिसंपत्ति बनती है, इसलिए यह पूंजीगत व्यय है।"},{"q":"GST की गंतव्य-आधारित प्रकृति का अर्थ क्या है?","o":["कर केवल उत्पादन राज्य को मिलता है","यह केवल आयात पर लगता है","कर का लाभ मुख्यतः उपभोग/गंतव्य राज्य से जुड़ता है","यह प्रत्यक्ष आयकर का प्रकार है"],"a":2,"e":"GST उपभोग-आधारित गंतव्य कर है; राजस्व का अधिकार सामान्यतः उस राज्य से जुड़ता है जहाँ उपभोग होता है।"},{"q":"इनपुट टैक्स क्रेडिट का मुख्य आर्थिक उद्देश्य क्या है?","o":["सीमा शुल्क को पूरी तरह समाप्त करना","हर व्यवसाय को नकद अनुदान देना","निर्यात पर आयकर लगाना","कर-श्रृंखला में कर पर कर के प्रभाव को घटाना"],"a":3,"e":"इनपुट टैक्स क्रेडिट पहले चुकाए गए पात्र GST का समायोजन देता है, जिससे cascading कम होती है।"},{"q":"प्रगतिशील कर प्रणाली में औसत कर दर का सामान्य संबंध क्या है?","o":["आय बढ़ने पर बढ़ती है","आय बढ़ने पर घटती है","हर आय पर समान रहती है","कर केवल संपत्ति पर लगता है"],"a":0,"e":"प्रगतिशील कर व्यवस्था में आय बढ़ने के साथ कर-दायित्व का अनुपात सामान्यतः बढ़ता है।"},{"q":"प्रत्यक्ष कर की विशेषता कौन-सी है?","o":["कर का भार हमेशा उपभोक्ता पर स्थानांतरित होता है","करदाता और कर-भार वहनकर्ता सामान्यतः एक ही होते हैं","यह केवल वस्तुओं की बिक्री पर लगता है","इसमें आय का कोई संबंध नहीं"],"a":1,"e":"आयकर जैसे प्रत्यक्ष कर में कानूनी करदाता ही सामान्यतः कर का भार वहन करता है।"},{"q":"भुगतान संतुलन के चालू खाते में कौन-सा लेन-देन आएगा?","o":["विदेशी पोर्टफोलियो निवेश","विदेश से लिया गया वाणिज्यिक ऋण","विदेश में भारतीय IT सेवा का निर्यात","विदेशी मुद्रा भंडार की खरीद"],"a":2,"e":"सेवाओं का निर्यात चालू खाते का हिस्सा है; निवेश और ऋण वित्तीय खाते में आते हैं।"},{"q":"रुपये के अवमूल्यन/मूल्यह्रास से व्यापार संतुलन सुधरने की संभावना किस शर्त पर अधिक होती है?","o":["आयात और निर्यात की मात्रा बिल्कुल न बदले","देश में सभी कीमतें उसी अनुपात में तुरंत बढ़ें","विदेशी मांग शून्य हो","निर्यात-आयात मांग की लोच पर्याप्त हो"],"a":3,"e":"Marshall–Lerner शर्त के अनुसार निर्यात और आयात मांग की लोचों का योग पर्याप्त होने पर व्यापार संतुलन सुधर सकता है।"},{"q":"विदेशी मुद्रा भंडार में वृद्धि का भुगतान संतुलन लेखांकन में सामान्यतः क्या अर्थ हो सकता है?","o":["यह वित्तीय/रिजर्व परिसंपत्ति लेन-देन के रूप में दर्ज होता है","यह हमेशा चालू खाते के घाटे को दर्शाता है","यह केवल कर राजस्व है","इसे भुगतान संतुलन में दर्ज नहीं किया जाता"],"a":0,"e":"रिजर्व परिसंपत्तियों में बदलाव भुगतान संतुलन में वित्तीय खाते/रिजर्व मद के रूप में दर्ज होता है।"},{"q":"FDI को FPI से अलग करने वाला मुख्य तत्व क्या है?","o":["FDI केवल सरकारी बॉन्ड खरीदता है","FDI में दीर्घकालीन हित/प्रबंधन प्रभाव की संभावना अधिक होती है","FPI में कभी शेयर नहीं खरीदे जाते","दोनों की परिभाषा समान है"],"a":1,"e":"FDI में स्थायी हित और प्रबंधन पर प्रभाव की अपेक्षा रहती है; FPI मुख्यतः वित्तीय प्रतिभूतियों में निवेश है।"},{"q":"कृषि में MSP का प्रमुख घोषित उद्देश्य क्या है?","o":["सभी कृषि वस्तुओं का खुदरा मूल्य तय करना","कृषि आयात पर पूर्ण प्रतिबंध","चयनित फसलों के उत्पादकों को घोषित न्यूनतम मूल्य सुरक्षा देना","कृषि भूमि का राष्ट्रीयकरण"],"a":2,"e":"MSP चयनित फसलों के लिए घोषित मूल्य समर्थन है; यह हर फसल/हर बिक्री पर स्वतः खरीद की गारंटी नहीं है।"},{"q":"MSP घोषित होना और सरकारी खरीद होना—इनमें सही अंतर क्या है?","o":["दोनों कानूनी रूप से हमेशा समान हैं","MSP केवल आयातकों को दिया जाता है","खरीद होने पर MSP की जरूरत नहीं रहती","घोषणा अपने-आप प्रत्येक किसान की पूरी उपज खरीद सुनिश्चित नहीं करती"],"a":3,"e":"MSP घोषित मूल्य है; वास्तविक खरीद एजेंसी, फसल, केंद्रों और परिचालन व्यवस्था पर निर्भर करती है।"},{"q":"कृषि में फसल विविधीकरण का संभावित लाभ क्या है?","o":["मौसम और कीमत के जोखिम का कुछ हद तक बँटना","एक ही फसल पर निर्भरता बढ़ना","सिंचाई की जरूरत हमेशा शून्य होना","कृषि उत्पादकता का अनिवार्य रूप से घटना"],"a":0,"e":"विविधीकरण अलग फसलों के जोखिम और आय स्रोत बाँट सकता है, हालांकि परिणाम स्थानीय परिस्थितियों पर निर्भर हैं।"},{"q":"कृषि उत्पादक संगठन (FPO) का सामूहिक लाभ किससे जुड़ा है?","o":["केवल भूमि अधिग्रहण","इनपुट खरीद, विपणन और मोलभाव की सामूहिक क्षमता","किसानों के व्यक्तिगत बाजार-सौदे कमजोर करना","न्यूनतम समर्थन मूल्य को कानूनी रूप से समाप्त करना"],"a":1,"e":"FPO किसानों को सामूहिक खरीद, प्रसंस्करण, विपणन और बेहतर मोलभाव में मदद कर सकते हैं।"},{"q":"खाद्य सुरक्षा के तीन सामान्य आयाम कौन-से हैं?","o":["उत्पादन, निर्यात, आयात","कर, सब्सिडी, ऋण","उपलब्धता, पहुँच और उपयोग","भंडारण, परिवहन, बीमा"],"a":2,"e":"खाद्य सुरक्षा में भोजन की उपलब्धता, आर्थिक/भौतिक पहुँच और पोषणात्मक उपयोग महत्वपूर्ण आयाम हैं।"},{"q":"खाद्य सब्सिडी का वित्तीय भार मुख्यतः किससे जुड़ता है?","o":["केवल कृषि निर्यात शुल्क से","केवल मनरेगा मजदूरी से","केवल निजी बीमा प्रीमियम से","खाद्यान्न की आर्थिक लागत और निर्गम/वसूली मूल्य के अंतर से"],"a":3,"e":"खाद्य सब्सिडी में सरकारी एजेंसियों की आर्थिक लागत और रियायती निर्गम मूल्य के बीच का अंतर प्रमुख है।"},{"q":"सूक्ष्म सिंचाई का जल-उत्पादकता पर संभावित प्रभाव क्या है?","o":["उचित प्रबंधन में प्रति इकाई जल अधिक उत्पादन संभव हो सकता है","हर फसल में पैदावार निश्चित रूप से आधी होती है","इससे मिट्टी की नमी पर कोई असर नहीं","यह केवल वर्षा आधारित जंगलों में उपयोगी है"],"a":0,"e":"ड्रिप/स्प्रिंकलर प्रणाली जल का लक्षित उपयोग बढ़ा सकती है; परिणाम फसल और प्रबंधन पर निर्भर हैं।"},{"q":"कृषि में छिपी बेरोजगारी का अर्थ क्या है?","o":["हर श्रमिक की सीमांत उत्पादकता बहुत अधिक है","कुछ श्रमिक हटने पर कुल उत्पादन में बहुत कम या कोई कमी न आना","कृषि में श्रमिकों की कमी होना","सभी श्रमिकों का मौसमी रोजगार होना"],"a":1,"e":"छिपी बेरोजगारी में अतिरिक्त श्रमिकों का सीमांत योगदान बहुत कम या शून्य हो सकता है।"},{"q":"MSME वर्गीकरण में निवेश और टर्नओवर दोनों मानदंड रखने का उद्देश्य क्या है?","o":["केवल निर्यातकों को वर्गीकृत करना","सभी बड़ी कंपनियों को सूक्ष्म इकाई बनाना","उद्यम के आकार को बहुआयामी आर्थिक मानकों से परिभाषित करना","बैंक ऋण को प्रतिबंधित करना"],"a":2,"e":"निवेश और टर्नओवर दोनों उद्यम के आकार तथा गतिविधि का बेहतर संयुक्त संकेत देते हैं।"},{"q":"औद्योगिक क्लस्टर नीति से कौन-सा लाभ संभव है?","o":["उद्योगों के बीच सभी संबंध समाप्त हो जाते हैं","हर इकाई की उत्पादकता अनिवार्य रूप से घटती है","यह केवल कृषि भूमि कर निर्धारित करती है","साझा अवसंरचना, कौशल और आपूर्तिकर्ता नेटवर्क से लागत घट सकती है"],"a":3,"e":"क्लस्टर में साझा सुविधाएँ, कुशल श्रम और आपूर्तिकर्ता नेटवर्क पैमाने की अर्थव्यवस्थाएँ पैदा कर सकते हैं।"},{"q":"उत्पादन-आधारित प्रोत्साहन (PLI) योजना का मूल तर्क क्या है?","o":["निर्धारित शर्तों के अंतर्गत अतिरिक्त उत्पादन/बिक्री को प्रोत्साहन","उत्पादन घटाने पर पुरस्कार","आयात पर व्यक्तिगत आयकर","केवल सरकारी कर्मचारियों के वेतन में वृद्धि"],"a":0,"e":"PLI योजनाएँ पात्र क्षेत्रों में अतिरिक्त उत्पादन या बिक्री से जुड़े प्रोत्साहन के जरिए घरेलू विनिर्माण बढ़ाने का प्रयास करती हैं।"},{"q":"क्षेत्रीय असमानता घटाने के लिए नीति का कौन-सा संयोजन अधिक तर्कसंगत है?","o":["केवल महानगरों में निवेश केंद्रित करना","कनेक्टिविटी, कौशल, स्वास्थ्य और स्थानीय उद्योग में समन्वित निवेश","पिछड़े जिलों में बुनियादी सेवाएँ रोकना","सभी जिलों में समान परिणाम की गारंटी देना"],"a":1,"e":"पिछड़े क्षेत्रों में मानव पूंजी और कनेक्टिविटी के साथ स्थानीय आर्थिक अवसरों में निवेश विकास की बाधाएँ घटा सकता है।"},{"q":"मानव विकास सूचकांक में सामान्यतः कौन-से आयाम सम्मिलित होते हैं?","o":["केवल प्रति व्यक्ति निर्यात","केवल औद्योगिक उत्पादन","स्वास्थ्य, शिक्षा और जीवन स्तर","केवल राजकोषीय घाटा"],"a":2,"e":"HDI स्वास्थ्य, शिक्षा और जीवन स्तर के संकेतकों को संयुक्त करता है।"},{"q":"जनसांख्यिकीय लाभांश का लाभ स्वतः क्यों सुनिश्चित नहीं होता?","o":["कामकाजी आयु आबादी बढ़ना हमेशा बेरोजगारी समाप्त करता है","यह केवल वृद्ध आबादी से उत्पन्न होता है","शिक्षा का श्रम उत्पादकता से कोई संबंध नहीं","उत्पादक रोजगार, कौशल और स्वास्थ्य में निवेश आवश्यक है"],"a":3,"e":"कामकाजी आयु की आबादी तभी आर्थिक लाभ दे सकती है जब उसे स्वास्थ्य, शिक्षा, कौशल और उत्पादक रोजगार मिले।"},{"q":"श्रम बल भागीदारी दर का अर्थ क्या है?","o":["कामकाजी आयु आबादी में श्रम बल (नियोजित + बेरोजगार काम खोज रहे) का अनुपात","कुल आबादी में केवल नियोजित लोगों का प्रतिशत","केवल सरकारी नौकरी पाने वालों का अनुपात","कुल GDP में मजदूरी का हिस्सा"],"a":0,"e":"LFPR श्रम बल में शामिल लोगों को निर्दिष्ट आबादी से अनुपातित करता है।"},{"q":"मानव पूंजी में निवेश का दीर्घकालीन उत्पादकता प्रभाव किससे आता है?","o":["केवल मुद्रा आपूर्ति बढ़ने से","शिक्षा, स्वास्थ्य और कौशल से श्रमिक क्षमता सुधरने से","कर दर हमेशा शून्य होने से","आयात पूरी तरह बंद होने से"],"a":1,"e":"स्वास्थ्य, शिक्षा और कौशल श्रमिकों की दक्षता, नवाचार क्षमता और उत्पादकता बढ़ा सकते हैं।"},{"q":"शिक्षा में सीखने के परिणामों को मापना क्यों महत्वपूर्ण है?","o":["नामांकन ही सीखने का पूर्ण प्रमाण है","भवनों की संख्या ही गुणवत्ता का पूरा माप है","उपस्थिति/नामांकन के साथ वास्तविक दक्षताओं का पता चलता है","परीक्षा के अंक कभी उपयोगी नहीं होते"],"a":2,"e":"नामांकन से पहुँच पता चलती है, लेकिन पढ़ने, गणना और अन्य दक्षताओं के आकलन से वास्तविक सीखना समझ आता है।"},{"q":"स्वास्थ्य व्यय में विनाशकारी व्यय का सामान्य अर्थ क्या है?","o":["स्वास्थ्य पर शून्य खर्च","केवल सरकारी अस्पताल का पूंजीगत व्यय","सभी दवाओं का मुफ्त होना","जेब से स्वास्थ्य खर्च का घरेलू संसाधनों के बड़े हिस्से पर भारी पड़ना"],"a":3,"e":"Catastrophic health expenditure तब होता है जब स्वास्थ्य पर out-of-pocket खर्च घरेलू क्षमता/संसाधनों के बड़े हिस्से को खा जाता है।"},{"q":"सतत विकास में अंतःपीढ़ीगत समानता किस बात पर जोर देती है?","o":["वर्तमान जरूरतें पूरी करते हुए भविष्य की पीढ़ियों की क्षमता सुरक्षित रखना","वर्तमान पीढ़ी सभी संसाधन खर्च कर दे","पर्यावरणीय लागत को पूरी तरह अनदेखा करना","केवल अल्पकालीन GDP बढ़ाना"],"a":0,"e":"सतत विकास वर्तमान जरूरतों को पूरा करते हुए भविष्य की पीढ़ियों की क्षमता से समझौता नहीं करता।"},{"q":"कार्बन तीव्रता घटने का अर्थ क्या है?","o":["कुल उत्सर्जन हर परिस्थिति में शून्य हो गया","प्रति इकाई GDP उत्सर्जन कम हुआ","GDP में गिरावट अनिवार्य है","नवीकरणीय ऊर्जा का उपयोग प्रतिबंधित है"],"a":1,"e":"कार्बन तीव्रता प्रति इकाई आर्थिक उत्पादन पर उत्सर्जन का माप है; इसमें कमी कुल उत्सर्जन शून्य होने के समान नहीं।"},{"q":"परिपत्र अर्थव्यवस्था का मूल सिद्धांत क्या है?","o":["उत्पादों को जल्द से जल्द फेंकना","केवल प्राथमिक संसाधन बढ़ाना","उत्पादों और सामग्रियों का उपयोग, मरम्मत और पुनर्चक्रण बढ़ाना","पुनः उपयोग पर प्रतिबंध"],"a":2,"e":"परिपत्र अर्थव्यवस्था संसाधनों को अधिक समय तक उपयोग में रखकर अपशिष्ट और प्राथमिक संसाधन-खपत घटाती है।"},{"q":"SDG 8 मुख्यतः किस विषय से संबंधित है?","o":["समुद्री पारिस्थितिकी","लैंगिक समानता मात्र","स्वच्छ जल एवं स्वच्छता","सम्मानजनक कार्य और आर्थिक वृद्धि"],"a":3,"e":"SDG 8 समावेशी और सतत आर्थिक वृद्धि, उत्पादक रोजगार तथा सम्मानजनक कार्य पर केंद्रित है।"},{"q":"बौद्धिक संपदा अधिकारों का आर्थिक औचित्य किससे जुड़ता है?","o":["नवाचार के लिए सीमित अवधि/शर्तों के तहत प्रोत्साहन देना","हर विचार को स्थायी रूप से सार्वजनिक क्षेत्र से हटाना","प्रतिस्पर्धा को हर स्थिति में समाप्त करना","केवल आयात लाइसेंस जारी करना"],"a":0,"e":"IPR नवाचार और सृजन को प्रोत्साहित करने के लिए अधिकार देते हैं, साथ ही अवधि और अपवादों के जरिए सार्वजनिक हित का संतुलन रखते हैं।"},{"q":"भौगोलिक संकेतक (GI) मुख्यतः किसकी पहचान करता है?","o":["किसी कंपनी का वार्षिक लाभ","ऐसे उत्पाद की भौगोलिक उत्पत्ति जिससे गुणवत्ता/प्रतिष्ठा जुड़ी हो","उत्पाद पर लगाया गया GST","किसी वस्तु का आयात कोटा"],"a":1,"e":"GI उन वस्तुओं की पहचान करता है जिनकी विशिष्ट गुणवत्ता, प्रतिष्ठा या विशेषता भौगोलिक मूल से जुड़ी होती है।"},{"q":"मध्य प्रदेश में जिला-स्तरीय आर्थिक योजना बनाते समय सबसे उपयोगी प्रारंभिक कदम क्या है?","o":["सभी जिलों पर एक ही परियोजना बिना आँकड़ों के लागू करना","स्थानीय आजीविका और पर्यावरण को अनदेखा करना","जिला-विशिष्ट संसाधन, रोजगार, सेवा-अंतर और बाजार पहुँच का आकलन","केवल राज्य औसत से जिला जरूरत तय करना"],"a":2,"e":"जिला योजना को स्थानीय संसाधनों, आजीविका, अवसंरचना और सेवा-अंतर के साक्ष्य पर आधारित होना चाहिए।"},{"q":"मध्य प्रदेश में सिंचाई विस्तार के आर्थिक मूल्यांकन में कौन-सा पहलू जरूरी है?","o":["केवल निर्मित नहर की लंबाई गिनना","भूजल पर कोई प्रभाव न मानना","फसल पैटर्न को स्थिर और अपरिवर्तनीय मानना","लाभ के साथ जल उपलब्धता, रखरखाव और पर्यावरणीय लागत देखना"],"a":3,"e":"सिंचाई परियोजनाओं का मूल्यांकन कृषि लाभ के साथ जल-संतुलन, संचालन लागत और पर्यावरणीय प्रभाव भी देखता है।"},{"q":"किसी जिले में कृषि-प्रसंस्करण उद्योग लगाने का संभावित स्थानीय गुणक प्रभाव क्या है?","o":["स्थानीय खरीद, परिवहन, भंडारण और रोजगार की मांग बढ़ना","किसानों से बाजार संपर्क घट जाना","फसल का मूल्य संवर्धन असंभव होना","ग्रामीण गैर-कृषि रोजगार हमेशा समाप्त होना"],"a":0,"e":"प्रसंस्करण स्थानीय कच्चे माल की मांग, भंडारण, लॉजिस्टिक्स और रोजगार के अवसर पैदा कर सकता है।"},{"q":"ODOP जैसी पहल का मुख्य आर्थिक तर्क क्या है?","o":["हर जिले में एक ही फसल अनिवार्य करना","स्थानीय विशिष्ट उत्पाद के मूल्य संवर्धन, ब्रांडिंग और बाजार पहुँच को बढ़ाना","स्थानीय उत्पादों का निर्यात प्रतिबंधित करना","जिला-स्तर पर प्रतिस्पर्धा समाप्त करना"],"a":1,"e":"एक जिला एक उत्पाद जैसी पहल स्थानीय विशेषता वाले उत्पादों को प्रसंस्करण, ब्रांडिंग और बाजार संपर्क से जोड़ने का प्रयास करती है।"},{"q":"सार्वजनिक-निजी भागीदारी (PPP) में जोखिम आवंटन का अच्छा सिद्धांत क्या है?","o":["सभी जोखिम हमेशा सरकार उठाए","सभी जोखिम हमेशा निजी पक्ष उठाए","जिस पक्ष के पास जोखिम प्रबंधित करने की बेहतर क्षमता हो, उसे उपयुक्त जोखिम दें","जोखिम को अनुबंध में अस्पष्ट छोड़ें"],"a":2,"e":"PPP में जोखिम उस पक्ष को देना अधिक प्रभावी होता है जो उसे अपेक्षाकृत बेहतर नियंत्रित या कम लागत पर प्रबंधित कर सके।"},{"q":"सार्वजनिक पूंजीगत व्यय से निजी निवेश को प्रोत्साहन किस स्थिति में मिल सकता है?","o":["जब परियोजना उत्पादक सेवाएँ न दे","जब निजी क्षेत्र को सभी बाजारों से बाहर रखा जाए","जब निवेश के लिए आवश्यक कनेक्टिविटी न बने","जब अवसंरचना की बाधाएँ घटें और निजी गतिविधि की लागत कम हो"],"a":3,"e":"सड़क, बिजली और लॉजिस्टिक्स जैसी अवसंरचना निजी निवेश की लागत घटाकर crowding-in प्रभाव पैदा कर सकती है।"},{"q":"राजकोषीय संघवाद में वित्त आयोग की भूमिका क्या है?","o":["केंद्र और राज्यों के बीच कर-वितरण तथा अनुदानों पर सिफारिश करना","मौद्रिक नीति की रेपो दर तय करना","सभी राज्य बजट सीधे पारित करना","निजी कंपनियों का मूल्य निर्धारण करना"],"a":0,"e":"वित्त आयोग संविधान के अनुच्छेद 280 के तहत करों के वितरण और राज्यों को अनुदानों जैसे विषयों पर सिफारिश करता है।"},{"q":"राज्य के अपने कर राजस्व में वृद्धि का आकलन करते समय कौन-सा निष्कर्ष सावधानी से निकालना चाहिए?","o":["नाममात्र वृद्धि हमेशा वास्तविक कर-क्षमता वृद्धि है","मुद्रास्फीति, आर्थिक चक्र और कर-प्रशासन के बदलावों को अलग देखना चाहिए","एक साल की वृद्धि से स्थायी रुझान निश्चित है","राजस्व वृद्धि का कर अनुपालन से कोई संबंध नहीं"],"a":1,"e":"नाममात्र राजस्व में वृद्धि मूल्य स्तर, आर्थिक गतिविधि, दरों और अनुपालन सभी से प्रभावित हो सकती है।"}];
-let submitted=false;
-let remaining=3600;
-let timerId=null;
 
-function renderQuiz(){
- const root=document.getElementById("quiz");
- root.innerHTML="";
- questions.forEach((q,i)=>{
-  const card=document.createElement("section");
-  card.className="question";
-  card.id="qcard"+i;
-  let html=`<div class="qtitle">Q${i+1}. ${q.q}</div>`;
-  q.o.forEach((option,j)=>{
-   html+=`<label class="option" id="opt${i}_${j}">
-    <input type="radio" name="q${i}" value="${j}">
-    <b>${String.fromCharCode(65+j)}.</b> ${option}
-   </label>`;
-  });
-  html+=`<div class="explanation" id="exp${i}">
-   <b>सही उत्तर / Correct Answer:</b> ${String.fromCharCode(65+q.a)}. ${q.o[q.a]}
-   <br><b>व्याख्या / Explanation:</b> ${q.e}
-  </div>`;
-  card.innerHTML=html;
-  root.appendChild(card);
- });
-}
+    <header class="portal-header">
+        <div class="brand-section">
+            <span class="brand-badge">MPPSC PORTAL</span>
+            <div class="brand-title">
+                <h1>MPPSC Prelims 2027 — Unit-6 (भारत एवं म.प्र. की अर्थव्यवस्था)</h1>
+                <p>Full Length Unit Test Series | Test - 06 (Total 50 MCQs)</p>
+            </div>
+        </div>
+        <div class="header-controls">
+            <div class="timer-box">⏱ समय: <span id="timer">60:00</span></div>
+            <button class="btn btn-back" onclick="resetTest()">↺ Reset</button>
+            <button class="btn btn-print" onclick="window.print()">🖨 Print / PDF</button>
+            <button class="btn btn-submit" id="submitBtn" onclick="submitTest()">✔ Submit Test</button>
+        </div>
+    </header>
 
-function submitTest(auto=false){
- if(submitted)return;
- submitted=true;
- clearInterval(timerId);
- let correct=0,attempted=0;
- questions.forEach((q,i)=>{
-  const selected=document.querySelector(`input[name="q${i}"]:checked`);
-  if(selected)attempted++;
-  if(selected && Number(selected.value)===q.a)correct++;
-  q.o.forEach((_,j)=>{
-   const label=document.getElementById(`opt${i}_${j}`);
-   const input=label.querySelector("input");
-   input.disabled=true;
-   if(j===q.a)label.classList.add("correct");
-   if(selected && Number(selected.value)===j && j!==q.a)label.classList.add("wrong");
-  });
-  document.getElementById("exp"+i).style.display="block";
- });
- const wrong=attempted-correct;
- const unanswered=questions.length-attempted;
- const result=document.getElementById("result");
- result.style.display="block";
- result.innerHTML=`
-  <h2>${auto?"समय समाप्त / Time Up":"टेस्ट परिणाम / Test Result"}</h2>
-  <div class="score">${correct} / ${questions.length}</div>
-  <p><b>सही उत्तर / Correct:</b> ${correct}</p>
-  <p><b>गलत उत्तर / Wrong:</b> ${wrong}</p>
-  <p><b>अनुत्तरित / Unanswered:</b> ${unanswered}</p>
-  <p><b>प्रतिशत / Percentage:</b> ${(correct/questions.length*100).toFixed(2)}%</p>
-  <p>हरे रंग में सही उत्तर और लाल रंग में गलत चुना गया उत्तर दिखाया गया है। सभी व्याख्याएँ प्रश्नों के नीचे हैं।</p>`;
- document.getElementById("submitTop").disabled=true;
- document.getElementById("submitBottom").disabled=true;
- result.scrollIntoView({behavior:"smooth",block:"start"});
-}
-function startTimer(){
- timerId=setInterval(()=>{
-  if(submitted)return;
-  remaining--;
-  const m=Math.floor(remaining/60),s=remaining%60;
-  document.getElementById("time").textContent=String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
-  if(remaining<=0)submitTest(true);
- },1000);
-}
-function goBack(){
- if(history.length>1)history.back();
- else location.href="../../../index.html";
-}
-renderQuiz();
-startTimer();
-</script>
+    <div class="sub-bar">
+        <div><strong>पाठ्यक्रम:</strong> MPPSC नवीन पाठ्यक्रम (2024-2027) — यूनिट 6 संपूर्ण कवरेज</div>
+        <div class="marking-scheme">
+            <span class="pos-mark">सही उत्तर: +2.00 अंक</span>
+            <span class="neg-mark">गलत उत्तर: -0.66 अंक (1/3 Negative)</span>
+            <span>कुल अंक: 100</span>
+        </div>
+    </div>
+
+    <div class="main-container">
+        <div class="questions-area">
+            <div id="scoreBanner" class="score-banner">
+                <h2>📊 परीक्षा परिणाम विश्लेषण (Test-6 Score Card)</h2>
+                <div class="score-grid">
+                    <div class="score-stat"><span class="val" id="totalScore">0.00</span><span class="lbl">कुल प्राप्तांक (/ 100)</span></div>
+                    <div class="score-stat"><span class="val" id="correctCount" style="color:#4ade80;">0</span><span class="lbl">सही उत्तर (+2)</span></div>
+                    <div class="score-stat"><span class="val" id="wrongCount" style="color:#f87171;">0</span><span class="lbl">गलत उत्तर (-0.66)</span></div>
+                    <div class="score-stat"><span class="val" id="unattemptedCount">50</span><span class="lbl">अनुत्तरित प्रश्न</span></div>
+                    <div class="score-stat"><span class="val" id="accuracyPct">0%</span><span class="lbl">सटीकता (Accuracy)</span></div>
+                </div>
+            </div>
+
+            <div id="questionsContainer"></div>
+        </div>
+
+        <aside class="sidebar-palette">
+            <div class="palette-title">Question Palette (प्रश्नावली स्थिति)</div>
+            <div class="legend">
+                <div class="legend-item"><span class="dot dot-ans"></span> उत्तरित (<span id="ansCounter">0</span>)</div>
+                <div class="legend-item"><span class="dot dot-unans"></span> शेष (<span id="remCounter">50</span>)</div>
+            </div>
+            <div class="palette-grid" id="paletteGrid"></div>
+        </aside>
+    </div>
+
+    <script>
+        const quizData = [{"q": "मध्य प्रदेश की अर्थव्यवस्था के संदर्भ में, राज्य के सकल घरेलू उत्पाद (GSDP) में प्रचलित भावों (Current Prices) पर प्रति व्यक्ति आय की गणना किस संस्था द्वारा की जाती है?", "options": ["आर्थिक एवं सांख्यिकी संचालनालय, मध्य प्रदेश", "मध्य प्रदेश राज्य नीति एवं योजना आयोग", "वित्त विभाग, मध्य प्रदेश शासन", "भारतीय रिजर्व बैंक (भोपाल क्षेत्रीय कार्यालय)"], "ans": 0, "exp": "मध्य प्रदेश में राज्य आय (GSDP, NSDP) और प्रति व्यक्ति आय के आधिकारिक अनुमान 'आर्थिक एवं सांख्यिकी संचालनालय, मध्य प्रदेश' द्वारा राष्ट्रीय सांख्यिकी कार्यालय (NSO) के दिशा-निर्देशों के अनुरूप जारी किए जाते हैं।"}, {"q": "जनगणना 2011 के अनुसार, मध्य प्रदेश के निम्नलिखित जिलों को उनके लिंगानुपात (Sex Ratio) के घटते क्रम (सर्वाधिक से कम की ओर) में व्यवस्थित कीजिए:\n1. बालाघाट\n2. अलीराजपुर\n3. मंडला\n4. डिंडोरी", "options": ["1 - 2 - 3 - 4", "1 - 3 - 2 - 4", "3 - 1 - 4 - 2", "1 - 2 - 4 - 3"], "ans": 0, "exp": "जनगणना 2011 के अनुसार मध्य प्रदेश में सर्वाधिक लिंगानुपात वाले शीर्ष चार जिलों का घटता क्रम इस प्रकार है: बालाघाट (1021), अलीराजपुर (1011), मंडला (1008) और डिंडोरी (1002)। इन चारों जिलों में लिंगानुपात 1000 से अधिक है।"}, {"q": "संयुक्त राष्ट्र के सतत विकास लक्ष्यों (SDGs) के अंतर्गत, 'SDG-8' किस विषय से संबंधित है?", "options": ["सस्ती और स्वच्छ ऊर्जा (Affordable and Clean Energy)", "सभ्य कार्य और आर्थिक विकास (Decent Work and Economic Growth)", "उद्योग, नवाचार और बुनियादी ढांचा (Industry, Innovation and Infrastructure)", "असमानताओं में कमी (Reduced Inequalities)"], "ans": 1, "exp": "सतत विकास लक्ष्य-8 (SDG-8) 'सभ्य कार्य और आर्थिक विकास' (Decent Work and Economic Growth) से संबंधित है, जो समावेशी और सतत आर्थिक विकास, पूर्ण उत्पादक रोजगार और सभी के लिए सम्मानजनक कार्य को बढ़ावा देता है। (SDG-7 स्वच्छ ऊर्जा, SDG-9 उद्योग व नवाचार, SDG-10 असमानताओं में कमी से है)।"}, {"q": "मध्य प्रदेश में कृषि क्षेत्र के विकास के लिए 'भावांतर भुगतान योजना' (Bhavantar Bhugtan Yojana) किस वर्ष प्रारंभ की गई थी?", "options": ["2015", "2017", "2019", "2021"], "ans": 1, "exp": "मध्य प्रदेश सरकार द्वारा किसानों को कृषि उपज का उचित मूल्य दिलाने और मंडी में न्यूनतम समर्थन मूल्य (MSP) से कम कीमत मिलने पर अंतर की राशि सीधे उनके खाते में अंतरित करने हेतु अक्टूबर 2017 में 'भावांतर भुगतान योजना' शुरू की गई थी।"}, {"q": "मध्य प्रदेश के 'एक जिला-एक उत्पाद' (ODOP) कार्यक्रम के अंतर्गत निम्नलिखित में से कौन-सा युग्म सही सुमेलित नहीं है?", "options": ["बुरहानपुर — केला (Banana)", "रतलाम — रतलामी सेव एवं नमकीन", "सीहोर — लकड़ी के खिलौने एवं हस्तशिल्प", "शाजापुर — चंदेरी साड़ी"], "ans": 3, "exp": "चंदेरी साड़ी अशोकनगर जिले का प्रमुख उत्पाद है। शाजापुर जिले का चयन ODOP योजना के अंतर्गत मुख्यतः प्याज/संतरा प्रसंस्करण उत्पादों के लिए किया गया है, जबकि बुरहानपुर (केला), रतलाम (नमकीन) और सीहोर (लकड़ी के खिलौने-बुदनी) सही सुमेलित हैं।"}, {"q": "मध्य प्रदेश में औद्योगिक विकास को गति देने हेतु स्थापित 'पीथमपुर औद्योगिक क्षेत्र' (जिसे भारत का डेट्रॉइट कहा जाता है) किस जिले की सीमा में स्थित है?", "options": ["इंदौर", "धार", "देवास", "उज्जैन"], "ans": 1, "exp": "पीथमपुर ऑटोमोबाइल और फार्मास्युटिकल हब भौगोलिक और प्रशासनिक रूप से मध्य प्रदेश के 'धार' जिले में स्थित है, हालांकि यह इंदौर महानगर क्षेत्र के अत्यधिक निकट है।"}, {"q": "मध्य प्रदेश में सूक्ष्म, लघु और मध्यम उद्यम (MSME) विभाग का गठन किस वर्ष किया गया था?", "options": ["5 अप्रैल 2016", "1 नवंबर 2010", "15 अगस्त 2018", "2 अक्टूबर 2014"], "ans": 0, "exp": "मध्य प्रदेश शासन द्वारा राज्य में MSME क्षेत्र को विशेष प्रोत्साहन देने के लिए वाणिज्य, उद्योग एवं रोजगार विभाग से पृथक करते हुए 5 अप्रैल 2016 को स्वतंत्र 'सूक्ष्म, लघु और मध्यम उद्यम विभाग' का गठन किया गया था।"}, {"q": "मध्य प्रदेश में 'अटल प्रोग्रेस-वे' (चंबल एक्सप्रेस-वे) किन तीन राज्यों को आपस में जोड़ने वाली प्रमुख अधोसंरचना परियोजना है?", "options": ["मध्य प्रदेश, राजस्थान और उत्तर प्रदेश", "मध्य प्रदेश, महाराष्ट्र और गुजरात", "मध्य प्रदेश, छत्तीसगढ़ और ओडिशा", "मध्य प्रदेश, राजस्थान और हरियाणा"], "ans": 0, "exp": "अटल प्रोग्रेस-वे (पूर्व नाम चंबल एक्सप्रेस-वे) चंबल नदी के समानांतर प्रस्तावित एक महत्वपूर्ण ग्रीनफील्ड एक्सप्रेस-वे है जो मध्य प्रदेश (श्योपुर, मुरैना, भिंड) को राजस्थान (कोटा) और उत्तर प्रदेश (इटावा) से जोड़ता है।"}, {"q": "बौद्धिक संपदा अधिकार (IPR) के अंतर्गत, मध्य प्रदेश के किस उत्पाद को सर्वप्रथम भौगोलिक संकेतक (GI Tag) प्रदान किया गया था?", "options": ["चंदेरी साड़ी (Chanderi Saree)", "महेश्वरी साड़ी (Maheshwari Saree)", "कड़कनाथ मुर्गा (Kadaknath Chicken)", "बाघ प्रिंट (Bagh Print)"], "ans": 0, "exp": "अशोकनगर जिले की विश्व प्रसिद्ध हस्तनिर्मित 'चंदेरी साड़ी' को वर्ष 2005-06 में मध्य प्रदेश का पहला भौगोलिक संकेतक (GI Tag) प्राप्त हुआ था।"}, {"q": "भारत में किसी अर्थव्यवस्था की 'संवृद्धि दर' (Economic Growth Rate) को मापने के लिए सबसे उपयुक्त संकेतक कौन-सा माना जाता है?", "options": ["स्थिर कीमतों पर प्रति व्यक्ति वास्तविक आय (Real Per Capita Income at Constant Prices)", "प्रचलित कीमतों पर सकल राष्ट्रीय उत्पाद (Nominal GNP)", "थोक मूल्य सूचकांक (WPI) में वार्षिक वृद्धि", "कुल मुद्रा आपूर्ति (M3) में वृद्धि"], "ans": 0, "exp": "स्थिर कीमतों पर प्रति व्यक्ति वास्तविक आय (Real Per Capita Income) मुद्रास्फीति के प्रभाव और जनसंख्या वृद्धि दोनों को समायोजित करती है, इसलिए यह जीवन स्तर में वास्तविक सुधार और आर्थिक संवृद्धि का सर्वश्रेष्ठ सूचक है।"}, {"q": "भारत में कृषि विपणन सुधारों के अंतर्गत 'राष्ट्रीय कृषि बाजार' (e-NAM) पोर्टल कब लॉन्च किया गया था?", "options": ["14 अप्रैल 2016", "1 जुलाई 2017", "2 अक्टूबर 2015", "25 दिसंबर 2018"], "ans": 0, "exp": "प्रधानमंत्री द्वारा डॉ. बी. आर. अम्बेडकर की जयंती पर 14 अप्रैल 2016 को 'राष्ट्रीय कृषि बाजार' (e-NAM) का शुभारंभ किया गया, जो एक अखिल भारतीय इलेक्ट्रॉनिक ट्रेडिंग पोर्टल है और मौजूदा APMC मंडियों को एकीकृत करता है।"}, {"q": "भारत में 'उत्पादन से जुड़ी प्रोत्साहन योजना' (Production Linked Incentive - PLI Scheme) का मुख्य उद्देश्य क्या है?", "options": ["घरेलू विनिर्माण को बढ़ावा देना, आयात पर निर्भरता कम करना और वैश्विक आपूर्ति श्रृंखला में भारत की हिस्सेदारी बढ़ाना", "केवल सरकारी उपक्रमों का निजीकरण करना", "कृषि ऋण पर ब्याज अनुदान प्रदान करना", "छोटे व्यापारियों को मुफ्त बिजली उपलब्ध कराना"], "ans": 0, "exp": "PLI योजना (प्रारंभ मार्च 2020) का उद्देश्य भारत में विनिर्माण क्षमताओं को विश्व स्तरीय बनाना, कंपनियों को भारत में निर्मित वस्तुओं की वृद्धिशील बिक्री (Incremental Sales) पर वित्तीय प्रोत्साहन देना तथा रोजगार सृजन करना है।"}, {"q": "भारतीय रिजर्व बैंक (RBI) की स्थापना किस आयोग की सिफारिशों के आधार पर की गई थी?", "options": ["हिल्टन यंग कमीशन (Royal Commission on Indian Currency and Finance, 1926)", "सरकारिया आयोग", "रंगराजन समिति", "मालेगाम समिति"], "ans": 0, "exp": "भारतीय रिजर्व बैंक की स्थापना हिल्टन यंग कमीशन (1926) की सिफारिशों पर 'भारतीय रिजर्व बैंक अधिनियम, 1934' के प्रावधानों के तहत 1 अप्रैल 1935 को की गई थी। 1 जनवरी 1949 को इसका राष्ट्रीयकरण हुआ।"}, {"q": "मौद्रिक नीति के मात्रात्मक उपकरणों (Quantitative Instruments) में निम्नलिखित में से कौन-सा शामिल नहीं है?", "options": ["नैतिक दबाव (Moral Suasion)", "नकद आरक्षित अनुपात (CRR)", "खुले बाजार की क्रियाएं (Open Market Operations - OMO)", "स्थायी जमा सुविधा (Standing Deposit Facility - SDF)"], "ans": 0, "exp": "CRR, SLR, रेपो दर, OMO और SDF साख नियंत्रण के मात्रात्मक (Quantitative) उपकरण हैं जो अर्थव्यवस्था में मुद्रा की कुल मात्रा को प्रभावित करते हैं; जबकि 'नैतिक दबाव' (Moral Suasion), सीमांत आवश्यकता (Margin Requirement) और साख की राशनिंग गुणात्मक (Qualitative) उपकरण हैं।"}, {"q": "भारत में 'क्षेत्रीय ग्रामीण बैंकों' (Regional Rural Banks - RRBs) में पूंजी स्वामित्व का अनुपात (केंद्र सरकार : प्रायोजक बैंक : राज्य सरकार) क्रमशः क्या होता है?", "options": ["50% : 35% : 15%", "60% : 25% : 15%", "50% : 25% : 25%", "70% : 20% : 10%"], "ans": 0, "exp": "नरसिम्हम कार्यसमूह की सिफारिश पर 2 अक्टूबर 1975 को स्थापित क्षेत्रीय ग्रामीण बैंकों (RRBs) की अधिकृत पूंजी में केंद्र सरकार की हिस्सेदारी 50%, प्रायोजक वाणिज्यिक बैंक की 35% तथा संबंधित राज्य सरकार की 15% होती है।"}, {"q": "भारतीय प्रतिभूति एवं विनिमय बोर्ड (SEBI) द्वारा विनियमित 'म्यूचुअल फंड्स' (Mutual Funds) के संदर्भ में 'NAV' का पूर्ण रूप क्या है?", "options": ["Net Asset Value (निवल परिसंपत्ति मूल्य)", "National Annual Valuation", "Net Allocation Volume", "New Asset Venture"], "ans": 0, "exp": "NAV (Net Asset Value) म्यूचुअल फंड की प्रति यूनिट बाजार कीमत को दर्शाता है। इसकी गणना फंड की कुल परिसंपत्तियों के मूल्य में से देयताओं को घटाकर तथा कुल बकाया यूनिटों की संख्या से भाग देकर की जाती है।"}, {"q": "गैर-बैंकिंग वित्तीय कंपनियों (NBFCs) के विनियमन हेतु RBI द्वारा लागू 'स्केल-आधारित विनियमन' (Scale-Based Regulation - SBR) ढांचे में NBFCs को कितने स्तरों (Layers) में वर्गीकृत किया गया है?", "options": ["दो स्तरों में", "तीन स्तरों में", "चार स्तरों (Base, Middle, Upper और Top Layer) में", "पाँच स्तरों में"], "ans": 2, "exp": "RBI ने NBFCs के आकार, गतिविधि और प्रणालीगत जोखिम के आधार पर स्केल-आधारित विनियमन (SBR) ढांचा लागू किया है, जिसमें चार स्तर हैं: बेस लेयर (NBFC-BL), मिडिल लेयर (NBFC-ML), अपर लेयर (NBFC-UL) और टॉप लेयर (NBFC-TL)।"}, {"q": "विदेश व्यापार नीति (FTP) के अंतर्गत, भारतीय निर्यातकों को अंतरराष्ट्रीय बाजार में प्रतिस्पर्धी बनाने और केंद्रीय व राज्य करों की प्रतिपूर्ति करने हेतु कौन-सी प्रमुख योजना संचालित है?", "options": ["RoDTEP (Remission of Duties and Taxes on Exported Products)", "PM-KUSUM", "SWAMITVA योजना", "UDAY योजना"], "ans": 0, "exp": "निर्यात किए गए उत्पादों पर शुल्क और करों की छूट (RoDTEP) योजना 1 जनवरी 2021 से लागू की गई थी, जो WTO के नियमों के अनुरूप निर्यातकों को उन अंतर्निहित करों व शुल्कों (जैसे ईंधन कर, मंडी टैक्स, बिजली शुल्क) की प्रतिपूर्ति करती है जो अन्य योजनाओं में वापस नहीं होते।"}, {"q": "जब किसी देश की मुद्रा का मूल्य बाजार शक्तियों (मांग और आपूर्ति) के बजाय सरकार या केंद्रीय बैंक द्वारा जानबूझकर अन्य विदेशी मुद्राओं की तुलना में कम किया जाता है, तो इस प्रक्रिया को क्या कहते हैं?", "options": ["अवमूल्यन (Devaluation)", "मूल्यह्रास (Depreciation)", "अधिमूल्यन (Revaluation)", "विमुद्रीकरण (Demonetization)"], "ans": 0, "exp": "स्थिर विनिमय दर प्रणाली के अंतर्गत सरकार या केंद्रीय बैंक द्वारा आधिकारिक रूप से घरेलू मुद्रा का बाह्य मूल्य घटाना 'अवमूल्यन' (Devaluation) कहलाता है, जिससे निर्यात सस्ते और आयात महंगे हो जाते हैं। बाजार शक्तियों से मूल्य गिरने को 'मूल्यह्रास' (Depreciation) कहते हैं।"}, {"q": "G-20 के संदर्भ में 'ट्रॉइका' (Troika) शब्द का क्या अर्थ है?", "options": ["पिछला, वर्तमान और अगला G-20 अध्यक्ष देश का समूह", "G-20 के तीन सबसे बड़े अर्थव्यवस्था वाले देश", "विश्व बैंक, IMF और WTO का संयुक्त मंच", "G-20 के तीन स्थायी सचिवालय कार्यालय"], "ans": 0, "exp": "G-20 का कोई स्थायी सचिवालय नहीं है, इसलिए इसकी कार्यप्रणाली में निरंतरता बनाए रखने के लिए 'ट्रॉइका' (Troika) व्यवस्था होती है, जिसमें पिछला अध्यक्ष देश, वर्तमान अध्यक्ष देश और आगामी अध्यक्ष देश शामिल होते हैं (जैसे 2023 में इंडोनेशिया, भारत और ब्राजील)।"}, {"q": "दक्षिण एशियाई मुक्त व्यापार क्षेत्र (SAFTA) समझौता, जिस पर सार्क (SAARC) देशों ने हस्ताक्षर किए थे, किस वर्ष से प्रभावी हुआ?", "options": ["2004", "2006", "2008", "2010"], "ans": 1, "exp": "दक्षिण एशियाई मुक्त व्यापार क्षेत्र (SAFTA) समझौते पर जनवरी 2004 में इस्लामाबाद में आयोजित 12वें सार्क शिखर सम्मेलन में हस्ताक्षर किए गए थे और यह 1 जनवरी 2006 से लागू हुआ।"}, {"q": "निम्नलिखित में से कौन-सा देश दक्षिण-पूर्व एशियाई राष्ट्रों के संगठन (ASEAN) का सदस्य नहीं है?", "options": ["ब्रुनेई दारुस्सलाम", "लाओस", "कंबोडिया", "पापुआ न्यू गिनी"], "ans": 3, "exp": "आसियान (ASEAN) के 10 सदस्य देश हैं: इंडोनेशिया, मलेशिया, फिलीपींस, सिंगापुर, थाईलैंड, ब्रुनेई, वियतनाम, लाओस, म्यांमार और कंबोडिया (तथा तिमोर-लेस्ते को सैद्धांतिक स्वीकृति मिली है)। पापुआ न्यू गिनी आसियान का सदस्य नहीं है (यह APEC का सदस्य है)।"}, {"q": "मध्य प्रदेश की अर्थव्यवस्था में 'मुख्यमंत्री लाड़ली बहना योजना' के तहत पात्र विवाहित महिलाओं को प्रारंभ में कितनी मासिक आर्थिक सहायता से शुरुआत की गई थी?", "options": ["1,000 रुपये प्रतिमाह", "1,500 रुपये प्रतिमाह", "2,000 रुपये प्रतिमाह", "500 रुपये प्रतिमाह"], "ans": 0, "exp": "मध्य प्रदेश में महिलाओं के आर्थिक स्वावलंबन और स्वास्थ्य-पोषण स्तर में सुधार हेतु वर्ष 2023 में 'मुख्यमंत्री लाड़ली बहना योजना' की शुरुआत 1,000 रुपये प्रतिमाह से की गई थी, जिसे बाद में बढ़ाकर 1,250 रुपये प्रतिमाह कर दिया गया।"}, {"q": "जनगणना 2011 के अनुसार, मध्य प्रदेश का जनसंख्या घनत्व (Population Density) कितना है?", "options": ["236 व्यक्ति प्रति वर्ग किमी", "382 व्यक्ति प्रति वर्ग किमी", "196 व्यक्ति प्रति वर्ग किमी", "265 व्यक्ति प्रति वर्ग किमी"], "ans": 0, "exp": "जनगणना 2011 के अनुसार मध्य प्रदेश का औसत जनसंख्या घनत्व 236 व्यक्ति प्रति वर्ग किलोमीटर है (जो राष्ट्रीय औसत 382 से कम है)। राज्य में सर्वाधिक जनसंख्या घनत्व भोपाल (855) और न्यूनतम डिंडोरी (94) का है।"}, {"q": "मध्य प्रदेश में 'इंदिरा सागर बहुउद्देशीय परियोजना' किस नदी पर स्थित है और इसकी विद्युत उत्पादन क्षमता कितनी है?", "options": ["नर्मदा नदी — 1,000 मेगावाट", "चंबल नदी — 500 मेगावाट", "सोन नदी — 400 मेगावाट", "बेतवा नदी — 600 मेगावाट"], "ans": 0, "exp": "इंदिरा सागर परियोजना मध्य प्रदेश के खंडवा जिले के पुनासा में नर्मदा नदी पर निर्मित है। इसकी कुल जलविद्युत उत्पादन क्षमता 1,000 मेगावाट (125 MW × 8 इकाइयाँ) है।"}, {"q": "मध्य प्रदेश के निम्नलिखित में से किस स्थान पर 'रक्षा मंत्रालय' के अधीन 'हैवी व्हीकल फैक्ट्री / व्हीकल फैक्ट्री' (Vehicle Factory) और 'गन कैरिज फैक्ट्री' (GCF) स्थित हैं?", "options": ["जबलपुर", "ग्वालियर", "कटनी", "सतना"], "ans": 0, "exp": "जबलपुर मध्य प्रदेश में रक्षा उत्पादन का प्रमुख केंद्र है, जहाँ व्हीकल फैक्ट्री जबलपुर (VFJ), गन कैरिज फैक्ट्री (GCF), ग्रे आयरन फाउंड्री और ऑर्डनेंस फैक्ट्री खमरिया स्थित हैं।"}, {"q": "मध्य प्रदेश में 'एकीकृत बाल विकास सेवा' (ICDS) के अंतर्गत आंगनवाड़ी सेवाओं के माध्यम से किन सतत विकास लक्ष्यों (SDGs) की प्राप्ति में सीधा योगदान दिया जाता है?", "options": ["SDG-2 (शून्य भुखमरी) और SDG-3 (अच्छा स्वास्थ्य एवं कल्याण)", "SDG-13 (जलवायु कार्रवाई) और SDG-14 (जलीय जीवन)", "SDG-7 (स्वच्छ ऊर्जा) और SDG-9 (उद्योग)", "SDG-16 (शांति व न्याय) और SDG-17 (साझेदारी)"], "ans": 0, "exp": "ICDS योजना 0-6 वर्ष के बच्चों, गर्भवती और धात्री महिलाओं को पूरक पोषण, टीकाकरण और स्वास्थ्य जांच प्रदान करती है, जो सीधे तौर पर SDG-2 (कुपोषण समाप्ति) और SDG-3 (मातृ एवं शिशु मृत्यु दर में कमी) को पूरा करती है।"}, {"q": "भारत में 'राजकोषीय घाटा' (Fiscal Deficit) किसके बराबर होता है?", "options": ["कुल व्यय और उधार को छोड़कर कुल प्राप्तियों के बीच का अंतर", "राजस्व व्यय और राजस्व प्राप्तियों के बीच का अंतर", "प्राथमिक घाटा और ब्याज भुगतान का अंतर", "पूंजीगत व्यय और पूंजीगत प्राप्तियों का अंतर"], "ans": 0, "exp": "राजकोषीय घाटा (Fiscal Deficit) सरकार के कुल व्यय (राजस्व + पूंजीगत) और उधारों को छोड़कर कुल प्राप्तियों (राजस्व प्राप्तियां + ऋणों की वसूली + विनिवेश) के बीच का अंतर होता है। यह सरकार की कुल उधार आवश्यकताओं को दर्शाता है।"}, {"q": "भारतीय अर्थव्यवस्था में 'गिग इकॉनमी' (Gig Economy) शब्द का क्या आशय है?", "options": ["एक ऐसी श्रम बाजार प्रणाली जो अस्थायी, लचीले और डिजिटल प्लेटफॉर्म आधारित कार्यों (जैसे फ्रीलांसर, डिलीवरी पार्टनर) पर आधारित है", "केवल भारी उद्योगों पर आधारित अर्थव्यवस्था", "ग्रामीण वस्तु-विनिमय प्रणाली", "सार्वजनिक क्षेत्र के बैंकों का विलय"], "ans": 0, "exp": "गिग इकॉनमी (Gig Economy) में स्थायी पूर्णकालिक कर्मचारियों के स्थान पर अल्पकालिक अनुबंधों, फ्रीलांसिंग और ऐप-आधारित ऑन-डिमांड सेवाओं (जैसे कैब ड्राइवर, फूड डिलीवरी, फ्रीलांस टेक वर्कर) के माध्यम से कार्य किया जाता है।"}, {"q": "भारतीय रिजर्व बैंक (RBI) द्वारा जारी 'रिवर्स रेपो दर' (Reverse Repo Rate) में वृद्धि करने पर बैंकिंग प्रणाली की तरलता (Liquidity) पर क्या प्रभाव पड़ता है?", "options": ["तरलता में कमी आती है क्योंकि बैंक अपना अतिरिक्त धन RBI के पास जमा करने के लिए प्रोत्साहित होते हैं", "तरलता में भारी वृद्धि होती है", "तरलता पर कोई प्रभाव नहीं पड़ता है", "वाणिज्यिक बैंकों का CRR शून्य हो जाता है"], "ans": 0, "exp": "जब RBI रिवर्स रेपो दर बढ़ाता है, तो वाणिज्यिक बैंकों को RBI के पास अपना अतिरिक्त धन जमा करने पर अधिक ब्याज मिलता है। परिणामस्वरूप बैंक बाजार में कम ऋण देते हैं और तरलता (Liquidity) अवशोषित हो जाती है।"}, {"q": "भारत में 'वाणिज्यिक बैंकों' की गैर-निष्पादित परिसंपत्तियों (NPAs) की समस्या के समाधान हेतु स्थापित 'राष्ट्रीय परिसंपत्ति पुनर्निर्माण कंपनी लिमिटेड' (NARCL) को सामान्यतः किस नाम से जाना जाता है?", "options": ["बैड बैंक (Bad Bank)", "शैडो बैंक (Shadow Bank)", "पेमेंट्स बैंक (Payments Bank)", "स्मॉल फाइनेंस बैंक (SFB)"], "ans": 0, "exp": "बैंकों के फंसे हुए बड़े कर्जों (Stressed Assets/NPAs) को खरीदकर उनका समाधान करने के लिए सरकार द्वारा 'राष्ट्रीय परिसंपत्ति पुनर्निर्माण कंपनी लिमिटेड' (NARCL) की स्थापना की गई है, जिसे प्रचलित भाषा में 'बैड बैंक' (Bad Bank) कहा जाता है।"}, {"q": "भारतीय प्रतिभूति एवं विनिमय बोर्ड (SEBI) के संदर्भ में 'आस्बा' (ASBA - Applications Supported by Blocked Amount) प्रणाली का मुख्य लाभ क्या है?", "options": ["IPO में आवेदन करने पर निवेशक की राशि उसके बैंक खाते में ही ब्लॉक रहती है और केवल शेयर आवंटन होने पर ही कटती है", "निवेशकों को बिना किसी KYC के शेयर खरीदने की अनुमति मिलती है", "विदेशी निवेशकों को कर मुक्त लाभ मिलता है", "शेयर बाजार में होने वाले नुकसान की भरपाई SEBI करता है"], "ans": 0, "exp": "ASBA (Applications Supported by Blocked Amount) SEBI द्वारा शुरू की गई एक प्रक्रिया है जिसके तहत IPO आवेदन राशि निवेशक के बैंक खाते से तुरंत नहीं निकलती बल्कि केवल ब्लॉक (Freeze) होती है और शेयर आवंटित होने पर ही डेबिट होती है; इससे धन सुरक्षित रहता है और उस पर ब्याज भी मिलता रहता है।"}, {"q": "विदेश व्यापार के अंतर्गत 'विशेष आर्थिक क्षेत्र' (Special Economic Zone - SEZ) अधिनियम भारत की संसद द्वारा किस वर्ष पारित किया गया था?", "options": ["2000", "2005", "2008", "2012"], "ans": 1, "exp": "भारत में निर्यात को बढ़ावा देने, विदेशी निवेश आकर्षित करने और विश्व स्तरीय बुनियादी ढांचा विकसित करने के लिए संसद द्वारा 'विशेष आर्थिक क्षेत्र अधिनियम, 2005' (SEZ Act, 2005) पारित किया गया, जो फरवरी 2006 से लागू हुआ।"}, {"q": "मध्य प्रदेश का प्रथम 'विशेष आर्थिक क्षेत्र' (SEZ) कहाँ स्थापित किया गया था?", "options": ["पीथमपुर (धार)", "मंडीदीप (रायसेन)", "गोविंदपुरा (भोपाल)", "मालनपुर (भिंड)"], "ans": 0, "exp": "मध्य प्रदेश का पहला और देश का पहला ग्रीनफील्ड विशेष आर्थिक क्षेत्र (SEZ) धार जिले के पीथमपुर में स्थापित किया गया था। इसके अतिरिक्त इंदौर (क्रिस्टल आईटी पार्क) और छिंदवाड़ा में भी SEZ अधिसूचित हैं।"}, {"q": "मध्य प्रदेश राज्य नीति एवं योजना आयोग (पूर्व में राज्य योजना मंडल) का पदेन अध्यक्ष कौन होता है?", "options": ["राज्यपाल", "मुख्यमंत्री", "वित्त मंत्री", "मुख्य सचिव"], "ans": 1, "exp": "मध्य प्रदेश राज्य योजना मंडल का गठन 24 अक्टूबर 1972 को किया गया था, जिसका नाम बदलकर अब 'मध्य प्रदेश राज्य नीति एवं योजना आयोग' कर दिया गया है। राज्य के मुख्यमंत्री इसके पदेन अध्यक्ष होते हैं।"}, {"q": "मध्य प्रदेश में 'पंडित दीनदयाल उपाध्याय श्रमोदय आवासीय विद्यालय' योजना का मुख्य उद्देश्य क्या है?", "options": ["पंजीकृत निर्माण श्रमिकों के बच्चों को निःशुल्क एवं गुणवत्तापूर्ण आवासीय शिक्षा प्रदान करना", "केवल औद्योगिक श्रमिकों को पेंशन देना", "ग्रामीण युवाओं को विदेश में रोजगार दिलाना", "बंद पड़े कारखानों का पुनरुद्धार करना"], "ans": 0, "exp": "मध्य प्रदेश भवन एवं अन्य संनिर्माण कर्मकार कल्याण मंडल के अंतर्गत पंजीकृत श्रमिकों के मेधावी बच्चों को सीबीएसई पाठ्यक्रम पर आधारित निःशुल्क आधुनिक आवासीय शिक्षा देने हेतु भोपाल, इंदौर, जबलपुर और ग्वालियर में श्रमोदय विद्यालय स्थापित किए गए हैं।"}, {"q": "भारत में 'बेसल मानदंड' (Basel Norms) किस क्षेत्र से संबंधित अंतरराष्ट्रीय नियामक मानक हैं?", "options": ["बैंकिंग क्षेत्र में जोखिम प्रबंधन और पूंजी पर्याप्तता", "पर्यावरण और कार्बन उत्सर्जन व्यापार", "दूरसंचार स्पेक्ट्रम नीलामी", "खाद्य सुरक्षा और मानक"], "ans": 0, "exp": "बेसल मानदंड (Basel I, II, III) स्विट्जरलैंड के बेसल शहर में स्थित 'बैंकिंग पर्यवेक्षण पर बेसल समिति' (BCBS) द्वारा जारी किए गए अंतरराष्ट्रीय बैंकिंग नियम हैं, जिनका उद्देश्य बैंकों की पूंजी पर्याप्तता (CAR) और वित्तीय संकट झेलने की क्षमता को मजबूत करना है।"}, {"q": "भारत में 'मौद्रिक नीति' (Monetary Policy) का मुख्य वैधानिक लक्ष्य (Primary Objective) क्या है?", "options": ["विकास के उद्देश्य को ध्यान में रखते हुए मूल्य स्थिरता (Price Stability) बनाए रखना", "केवल विदेशी मुद्रा भंडार को अधिकतम करना", "सरकारी बजट घाटे की पूर्ण भरपाई करना", "शेयर बाजार के सूचकांक को नियंत्रित करना"], "ans": 0, "exp": "संशोधित RBI अधिनियम 1934 के अनुसार, मौद्रिक नीति का प्राथमिक उद्देश्य विकास के लक्ष्य को ध्यान में रखते हुए मूल्य स्थिरता बनाए रखना है। इसके तहत केंद्र सरकार ने RBI के परामर्श से 4% (+/- 2% सहनशीलता बैंड अर्थात 2% से 6%) का मुद्रास्फीति लक्ष्य निर्धारित किया है।"}, {"q": "भारत में 'सॉवरेन गोल्ड बॉन्ड' (Sovereign Gold Bond - SGB) योजना के अंतर्गत बॉन्ड किसके द्वारा जारी किए जाते हैं?", "options": ["भारत सरकार की ओर से भारतीय रिजर्व बैंक (RBI) द्वारा", "भारतीय प्रतिभूति एवं विनिमय बोर्ड (SEBI) द्वारा", "विश्व स्वर्ण परिषद (World Gold Council) द्वारा", "भारतीय स्टेट बैंक (SBI) द्वारा"], "ans": 0, "exp": "सॉवरेन गोल्ड बॉन्ड (SGB) भौतिक सोने के विकल्प के रूप में सरकारी प्रतिभूतियां हैं जो ग्राम सोने में अंकित होती हैं। इन्हें भारत सरकार की ओर से भारतीय रिजर्व बैंक (RBI) द्वारा जारी किया जाता है और इन पर 2.50% वार्षिक निश्चित ब्याज भी मिलता है।"}, {"q": "अंतरराष्ट्रीय व्यापार में 'डंपिंग' (Dumping) से क्या तात्पर्य है?", "options": ["किसी देश द्वारा अपने उत्पाद को घरेलू बाजार मूल्य या उत्पादन लागत से भी कम कीमत पर विदेशी बाजार में निर्यात करना", "कचरे को समुद्र में फेंकना", "विदेशी मुद्रा को देश से बाहर भेजना", "आयात पर 100% प्रतिबंध लगाना"], "ans": 0, "exp": "डंपिंग एक अनुचित व्यापार प्रथा है जिसमें कोई निर्यातक देश किसी वस्तु को अपने घरेलू बाजार की कीमत से कम (या लागत से कम) मूल्य पर दूसरे देश में बेचता है, ताकि वहां के घरेलू उद्योगों को समाप्त कर बाजार पर एकाधिकार किया जा सके। इससे बचने के लिए आयातित देश 'एंटी-डंपिंग ड्यूटी' लगाता है।"}, {"q": "निम्नलिखित में से किस शहर में 'सार्क कृषि केंद्र' (SAARC Agriculture Centre - SAC) स्थित है?", "options": ["ढाका (बांग्लादेश)", "काठमांडू (नेपाल)", "नई दिल्ली (भारत)", "कोलंबो (श्रीलंका)"], "ans": 0, "exp": "सार्क कृषि केंद्र (SAC) की स्थापना वर्ष 1988 में ढाका (बांग्लादेश) में की गई थी, जो सार्क का पहला क्षेत्रीय केंद्र है और सदस्य देशों के बीच कृषि अनुसंधान एवं सूचना के आदान-प्रदान को बढ़ावा देता है।"}, {"q": "आसियान (ASEAN) के तीन मुख्य स्तंभ (Three Pillars of ASEAN Community) कौन-से हैं?", "options": ["राजनीतिक-सुरक्षा समुदाय, आर्थिक समुदाय और सामाजिक-सांस्कृतिक समुदाय", "कृषि समुदाय, अंतरिक्ष समुदाय और परमाणु समुदाय", "वित्तीय समुदाय, न्यायिक समुदाय और खेल समुदाय", "व्यापार समुदाय, पर्यटन समुदाय और पर्यावरणीय समुदाय"], "ans": 0, "exp": "आसियान समुदाय (ASEAN Community) तीन परस्पर जुड़े स्तंभों पर आधारित है: (1) आसियान राजनीतिक-सुरक्षा समुदाय (APSC), (2) आसियान आर्थिक समुदाय (AEC), और (3) आसियान सामाजिक-सांस्कृतिक समुदाय (ASCC)।"}, {"q": "मध्य प्रदेश की 'कृषि कर्मण पुरस्कार' उपलब्धियों के संबंध में कौन-सा कथन सही है?", "options": ["मध्य प्रदेश को खाद्यान्न और विशेषकर गेहूं व दलहन उत्पादन में उत्कृष्ट प्रदर्शन के लिए लगातार सात बार यह पुरस्कार प्राप्त हुआ है", "मध्य प्रदेश को यह पुरस्कार केवल कपास उत्पादन के लिए मिला है", "यह पुरस्कार विश्व बैंक द्वारा प्रदान किया जाता है", "मध्य प्रदेश को आज तक एक भी कृषि कर्मण पुरस्कार नहीं मिला है"], "ans": 0, "exp": "मध्य प्रदेश ने कृषि उत्पादन, सिंचाई विस्तार और खाद्यान्न उत्पादकता में ऐतिहासिक वृद्धि दर्ज करते हुए भारत सरकार द्वारा प्रदत्त प्रतिष्ठित 'कृषि कर्मण पुरस्कार' लगातार 7 बार जीतकर राष्ट्रीय कीर्तिमान स्थापित किया है।"}, {"q": "मध्य प्रदेश में 'मृगनयनी एम्पोरियम' किस संस्था द्वारा संचालित किया जाता है, जो राज्य के हस्तशिल्प और हथकरघा उत्पादों को बढ़ावा देता है?", "options": ["मध्य प्रदेश लघु उद्योग निगम (MPLUN)", "मध्य प्रदेश औद्योगिक विकास निगम (MPIDC)", "मध्य प्रदेश राज्य सहकारी विपणन संघ (MARKFED)", "मध्य प्रदेश खादी एवं ग्रामोद्योग बोर्ड"], "ans": 0, "exp": "'मृगनयनी' मध्य प्रदेश सरकार का आधिकारिक एम्पोरियम ब्रांड है जिसका संचालन 'मध्य प्रदेश लघु उद्योग निगम' (MPLUN) द्वारा किया जाता है। इसके माध्यम से चंदेरी, महेश्वरी, बाघ प्रिंट, गोंड पेंटिंग आदि उत्पादों का देश-विदेश में विक्रय किया जाता है।"}, {"q": "जनगणना 2011 के अनुसार, मध्य प्रदेश में न्यूनतम अनुसूचित जनजाति (ST) जनसंख्या प्रतिशत किस जिले में है?", "options": ["भिंड", "मुरैना", "दतिया", "उज्जैन"], "ans": 0, "exp": "जनगणना 2011 के अनुसार मध्य प्रदेश में न्यूनतम अनुसूचित जनजाति (ST) प्रतिशत तथा न्यूनतम ST जनसंख्या वाला जिला 'भिंड' (0.4%) है, जबकि सर्वाधिक ST प्रतिशत अलीराजपुर (89.0%) और सर्वाधिक ST जनसंख्या धार जिले में है।"}, {"q": "भारतीय अर्थव्यवस्था में 'लॉरेंज वक्र' (Lorenz Curve) और 'गिनी गुणांक' (Gini Coefficient) का उपयोग किसके मापन के लिए किया जाता है?", "options": ["आय और धन के वितरण की असमानता (Income Inequality)", "मुद्रास्फीति और बेरोजगारी के बीच संबंध", "कर की दर और कर राजस्व के बीच संबंध", "आर्थिक विकास और पर्यावरणीय क्षरण के बीच संबंध"], "ans": 0, "exp": "लॉरेंज वक्र (मैक्स ओ. लॉरेंज द्वारा 1905 में विकसित) किसी देश में आय या संपत्ति के वितरण की असमानता को ग्राफ पर दर्शाता है, तथा इसी पर आधारित 'गिनी गुणांक' (0 से 1 के बीच) असमानता की मात्रा को मापता है।"}, {"q": "भारत में 'न्यूनतम समर्थन मूल्य' (MSP) के अंतर्गत वर्तमान में कुल कितनी फसलों (अनिवार्य फसलों) के लिए सरकार द्वारा MSP की घोषणा की जाती है?", "options": ["14 फसलें", "18 फसलें", "22 फसलें (तथा गन्ने के लिए FRP)", "28 फसलें"], "ans": 2, "exp": "भारत सरकार CACP की सिफारिश पर 22 अनिवार्य फसलों (14 खरीफ, 6 रबी और 2 अन्य वाणिज्यिक फसलें) के लिए न्यूनतम समर्थन मूल्य (MSP) तथा गन्ने के लिए 'उचित और लाभकारी मूल्य' (FRP) की घोषणा करती है।"}, {"q": "बैंकिंग शब्दावली में 'कॉल मनी मार्केट' (Call Money Market) क्या है?", "options": ["एक अंतर-बैंक अल्पकालिक मुद्रा बाजार जहाँ बैंक 1 दिन (Overnight) से लेकर 14 दिनों के लिए धन उधार लेते और देते हैं", "टेलीफोन पर शेयर खरीदने की सुविधा", "ग्राहकों द्वारा बैंक कॉल सेंटर से ऋण मांगने की प्रक्रिया", "दीर्घकालिक आवास ऋण बाजार"], "ans": 0, "exp": "कॉल मनी मार्केट (मुद्रा बाजार का भाग) में वाणिज्यिक बैंक अपनी दैनिक नकदी आवश्यकताओं (जैसे CRR बनाए रखने) को पूरा करने के लिए 1 दिन (Call Money) या 2 से 14 दिनों (Notice Money) के लिए बिना किसी संपार्श्विक (Collateral) के आपस में धन उधार लेते-देते हैं।"}, {"q": "भारतीय पूंजी बाजार में 'बुल' (Bull - तेजड़िया) और 'बियर' (Bear - मंदड़िया) शब्दों का संबंध किससे है?", "options": ["शेयर बाजार में कीमतों के बढ़ने या घटने की अपेक्षा रखने वाले निवेशकों/सटोरियों से", "कृषि मंडी में पशु व्यापार से", "विदेशी मुद्रा भंडार के प्रकारों से", "बैंकों के विलय की प्रक्रिया से"], "ans": 0, "exp": "शेयर बाजार में 'बुल' (तेजड़िया) उस निवेशक को कहते हैं जो भविष्य में शेयरों की कीमतें बढ़ने की उम्मीद से खरीदारी करता है, जबकि 'बियर' (मंदड़िया) कीमतें गिरने की आशंका से शेयरों की बिकवाली करता है।"}, {"q": "G-20 की स्थापना किस वर्ष और किस प्रमुख घटना के परिणामस्वरूप हुई थी?", "options": ["1999 में एशियाई वित्तीय संकट (1997-98) के बाद", "1945 में द्वितीय विश्व युद्ध के बाद", "2008 में वैश्विक मंदी के बाद", "1991 में शीत युद्ध की समाप्ति के बाद"], "ans": 0, "exp": "1990 के दशक के अंत में आए एशियाई वित्तीय संकट (1997-98) के बाद वैश्विक आर्थिक और वित्तीय स्थिरता पर चर्चा हेतु प्रमुख विकसित और उभरती अर्थव्यवस्थाओं के वित्त मंत्रियों एवं केंद्रीय बैंक गवर्नरों के मंच के रूप में वर्ष 1999 में G-20 की स्थापना की गई थी। 2008 से इसमें राष्ट्राध्यक्षों का शिखर सम्मेलन शुरू हुआ।"}];
+        const optionLetters = ['A', 'B', 'C', 'D'];
+        let userAnswers = new Array(quizData.length).fill(null);
+        let isSubmitted = false;
+        let timeRemaining = 60 * 60;
+        let timerInterval;
+
+        function initPortal() {
+            const qContainer = document.getElementById('questionsContainer');
+            const pGrid = document.getElementById('paletteGrid');
+            qContainer.innerHTML = '';
+            pGrid.innerHTML = '';
+
+            quizData.forEach((item, idx) => {
+                const pBtn = document.createElement('button');
+                pBtn.className = 'p-btn';
+                pBtn.id = `pbtn-${idx}`;
+                pBtn.innerText = idx + 1;
+                pBtn.onclick = () => {
+                    document.getElementById(`qcard-${idx}`).scrollIntoView({ behavior: 'smooth' });
+                };
+                pGrid.appendChild(pBtn);
+
+                const card = document.createElement('div');
+                card.className = 'q-card';
+                card.id = `qcard-${idx}`;
+
+                let optsHtml = '';
+                item.options.forEach((opt, oIdx) => {
+                    optsHtml += `
+                        <label class="option-item" id="opt-${idx}-${oIdx}">
+                            <input type="radio" name="q${idx}" value="${oIdx}" onchange="selectOption(${idx}, ${oIdx})">
+                            <span class="opt-label">(${optionLetters[oIdx]})</span>
+                            <span class="opt-text">${opt}</span>
+                        </label>
+                    `;
+                });
+
+                card.innerHTML = `
+                    <div class="q-header">
+                        <span class="q-num">प्रश्न ${idx + 1} / ${quizData.length}</span>
+                        <button class="clear-btn" onclick="clearSelection(${idx})">चयन हटाएँ (Clear)</button>
+                    </div>
+                    <div class="q-text">${item.q}</div>
+                    <div class="options-list">${optsHtml}</div>
+                    <div class="exp-box" id="exp-${idx}">
+                        <strong>✔ सही उत्तर: (${optionLetters[item.ans]}) ${item.options[item.ans]}</strong>
+                        <span><strong>विस्तृत व्याख्या:</strong> ${item.exp}</span>
+                    </div>
+                `;
+                qContainer.appendChild(card);
+            });
+
+            startTimer();
+        }
+
+        function selectOption(qIdx, oIdx) {
+            if (isSubmitted) return;
+            userAnswers[qIdx] = oIdx;
+            document.getElementById(`pbtn-${qIdx}`).classList.add('answered');
+            updateCounts();
+        }
+
+        function clearSelection(qIdx) {
+            if (isSubmitted) return;
+            userAnswers[qIdx] = null;
+            const radios = document.getElementsByName(`q${qIdx}`);
+            radios.forEach(r => r.checked = false);
+            document.getElementById(`pbtn-${qIdx}`).classList.remove('answered');
+            updateCounts();
+        }
+
+        function updateCounts() {
+            const answered = userAnswers.filter(a => a !== null).length;
+            document.getElementById('ansCounter').innerText = answered;
+            document.getElementById('remCounter').innerText = quizData.length - answered;
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                if (timeRemaining <= 0) {
+                    clearInterval(timerInterval);
+                    submitTest(true);
+                    return;
+                }
+                timeRemaining--;
+                const mins = Math.floor(timeRemaining / 60);
+                const secs = timeRemaining % 60;
+                document.getElementById('timer').innerText = 
+                    `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+            }, 1000);
+        }
+
+        function submitTest(auto = false) {
+            if (isSubmitted) return;
+            if (!auto && !confirm('क्या आप वाकई टेस्ट सबमिट करना चाहते हैं?')) return;
+
+            isSubmitted = true;
+            clearInterval(timerInterval);
+            document.getElementById('submitBtn').disabled = true;
+            document.getElementById('submitBtn').style.opacity = '0.6';
+
+            let correct = 0;
+            let wrong = 0;
+            let unattempted = 0;
+
+            quizData.forEach((item, idx) => {
+                const uAns = userAnswers[idx];
+                const cAns = item.ans;
+                const pBtn = document.getElementById(`pbtn-${idx}`);
+
+                const radios = document.getElementsByName(`q${idx}`);
+                radios.forEach(r => r.disabled = true);
+
+                document.getElementById(`opt-${idx}-${cAns}`).classList.add('correct-opt');
+
+                if (uAns === null) {
+                    unattempted++;
+                } else if (uAns === cAns) {
+                    correct++;
+                    pBtn.classList.add('answered');
+                } else {
+                    wrong++;
+                    document.getElementById(`opt-${idx}-${uAns}`).classList.add('wrong-opt');
+                    pBtn.classList.remove('answered');
+                    pBtn.classList.add('p-wrong');
+                }
+
+                document.getElementById(`exp-${idx}`).style.display = 'block';
+            });
+
+            const rawScore = (correct * 2) - (wrong * (2 / 3));
+            const attempted = correct + wrong;
+            const accuracy = attempted > 0 ? ((correct / attempted) * 100).toFixed(1) : 0;
+
+            document.getElementById('totalScore').innerText = rawScore.toFixed(2);
+            document.getElementById('correctCount').innerText = correct;
+            document.getElementById('wrongCount').innerText = wrong;
+            document.getElementById('unattemptedCount').innerText = unattempted;
+            document.getElementById('accuracyPct').innerText = `${accuracy}%`;
+
+            const banner = document.getElementById('scoreBanner');
+            banner.style.display = 'block';
+            banner.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function resetTest() {
+            if (!confirm('क्या आप टेस्ट रीसेट करके पुनः प्रारंभ करना चाहते हैं?')) return;
+            isSubmitted = false;
+            userAnswers = new Array(quizData.length).fill(null);
+            timeRemaining = 60 * 60;
+            document.getElementById('submitBtn').disabled = false;
+            document.getElementById('submitBtn').style.opacity = '1';
+            document.getElementById('scoreBanner').style.display = 'none';
+            updateCounts();
+            initPortal();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        window.onload = initPortal;
+    </script>
 </body>
 </html>
