@@ -1,145 +1,560 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MPPSC MCQ Hub | Unit 1 Test 19 - Very Hard</title>
-<style>
-*{box-sizing:border-box}
-html,body{margin:0;padding:0;width:100%;font-family:Arial,"Noto Sans Devanagari",sans-serif;color:#172033}
-body{background:#edf1f6}
-header{background:#164f86;color:white;padding:12px 5px;text-align:center}
-.brand{display:flex;align-items:center;justify-content:center;gap:10px}
-.logo{width:46px;height:46px;object-fit:contain;background:white;border-radius:50%;padding:3px}
-h1{font-size:21px;margin:2px}
-header p{margin:5px;font-size:14px}
-main{width:100%;max-width:none;margin:auto;padding:5px}
-.toolbar{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0}
-button{border:0;border-radius:6px;padding:11px 14px;font-size:15px;font-weight:bold;cursor:pointer}
-.back{background:#555;color:white}
-.print{background:#137c55;color:white}
-.submit{background:#b91c1c;color:white}
-button:disabled{opacity:.55;cursor:not-allowed}
-.timer{background:#fff3cd;border:1px solid #e1c66a;border-radius:7px;padding:10px;text-align:center;font-weight:bold}
-.instructions{background:white;padding:10px;border:1px solid #d8e0e9;border-radius:7px;margin:8px 0;line-height:1.6;font-size:14px}
-.question{background:white;border:1px solid #d4dce6;border-radius:7px;margin:8px 0;padding:12px}
-.qtitle{font-weight:bold;line-height:1.65;margin-bottom:10px}
-.option{display:block;border:1px solid #d7dee8;border-radius:6px;padding:9px;margin:6px 0;line-height:1.55;cursor:pointer}
-.option input{accent-color:#164f86;margin-right:7px}
-.option.correct{background:#d8f5df!important;border-color:#218838;color:#145523}
-.option.wrong{background:#ffe0e0!important;border-color:#c62828;color:#8c1515}
-.explanation{display:none;background:#eff7ff;border-left:4px solid #164f86;padding:10px;margin-top:10px;line-height:1.7}
-#result{display:none;background:white;border:2px solid #164f86;border-radius:8px;padding:15px;margin:12px 0;text-align:center}
-#result h2{color:#164f86}
-.score{font-size:28px;font-weight:bold}
-@media print{header,.toolbar,.timer,.instructions,footer{display:none!important}main{padding:0}.question{break-inside:avoid;box-shadow:none}.explanation{display:block!important}}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MPPSC Prelims 2027 Portal - Unit-1 Test-19</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #f0f2f5;
+            color: #1f2937;
+            width: 100%;
+            min-height: 100vh;
+        }
+        .top-header {
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+            color: #ffffff;
+            padding: 14px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            border-bottom: 4px solid #f59e0b;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        .portal-brand {
+            display: flex;
+            flex-direction: column;
+        }
+        .portal-title {
+            font-size: 1.35rem;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            color: #fbbf24;
+        }
+        .portal-subtitle {
+            font-size: 0.9rem;
+            color: #e2e8f0;
+            margin-top: 2px;
+        }
+        .header-controls {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .timer-box {
+            background: #dc2626;
+            color: #fff;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            border: 1px solid #fca5a5;
+            min-width: 135px;
+            text-align: center;
+        }
+        .btn {
+            padding: 9px 16px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.92rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .btn-back {
+            background-color: #475569;
+            color: #fff;
+        }
+        .btn-back:hover { background-color: #334155; }
+        .btn-print {
+            background-color: #0284c7;
+            color: #fff;
+        }
+        .btn-print:hover { background-color: #0369a1; }
+        .btn-reset {
+            background-color: #d97706;
+            color: #fff;
+        }
+        .btn-reset:hover { background-color: #b45309; }
+        .btn-submit {
+            background-color: #16a34a;
+            color: #fff;
+            font-size: 1rem;
+            padding: 9px 20px;
+        }
+        .btn-submit:hover { background-color: #15803d; }
+
+        .marking-bar {
+            background-color: #eff6ff;
+            border-bottom: 1px solid #bfdbfe;
+            padding: 10px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            font-size: 0.9rem;
+            color: #1e3a8a;
+            font-weight: 600;
+        }
+
+        .scorecard-panel {
+            display: none;
+            background: #ffffff;
+            margin: 16px 20px;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 6px solid #16a34a;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+        .scorecard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 14px;
+            margin-top: 14px;
+        }
+        .stat-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            padding: 14px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        .stat-val {
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-top: 4px;
+        }
+
+        .main-container {
+            display: flex;
+            width: 100%;
+            padding: 16px 20px;
+            gap: 20px;
+            align-items: flex-start;
+        }
+        .questions-column {
+            flex: 1;
+            min-width: 0;
+        }
+        .palette-column {
+            width: 310px;
+            background: #ffffff;
+            border-radius: 10px;
+            padding: 16px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 84px;
+            border: 1px solid #e5e7eb;
+        }
+        .palette-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #1e3a8a;
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #e5e7eb;
+            display: flex;
+            justify-content: space-between;
+        }
+        .palette-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+        .pal-btn {
+            padding: 8px 0;
+            border: 1px solid #cbd5e1;
+            background: #f8fafc;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 0.88rem;
+            cursor: pointer;
+            color: #334155;
+            transition: 0.15s;
+        }
+        .pal-btn:hover {
+            border-color: #2563eb;
+        }
+        .pal-btn.attempted {
+            background-color: #2563eb;
+            color: #ffffff;
+            border-color: #1d4ed8;
+        }
+        .pal-btn.correct-pal {
+            background-color: #16a34a !important;
+            color: #fff !important;
+            border-color: #15803d !important;
+        }
+        .pal-btn.wrong-pal {
+            background-color: #dc2626 !important;
+            color: #fff !important;
+            border-color: #b91c1c !important;
+        }
+        .legend-box {
+            font-size: 0.82rem;
+            color: #475569;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            border-top: 1px solid #e5e7eb;
+            padding-top: 10px;
+        }
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 3px;
+            display: inline-block;
+        }
+
+        .q-card {
+            background: #ffffff;
+            border-radius: 10px;
+            padding: 20px 24px;
+            margin-bottom: 18px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+            border: 1px solid #e5e7eb;
+            scroll-margin-top: 90px;
+        }
+        .q-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        .q-badge {
+            background: #1e3a8a;
+            color: #ffffff;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+        .q-marks {
+            font-size: 0.82rem;
+            color: #64748b;
+            font-weight: 600;
+        }
+        .q-text {
+            font-size: 1.08rem;
+            font-weight: 600;
+            line-height: 1.6;
+            color: #111827;
+            margin-bottom: 16px;
+        }
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .opt-label {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 12px 16px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            background-color: #ffffff;
+            line-height: 1.5;
+            font-size: 0.98rem;
+        }
+        .opt-label:hover {
+            background-color: #f1f5f9;
+            border-color: #3b82f6;
+        }
+        .opt-label input[type="radio"] {
+            margin-top: 4px;
+            transform: scale(1.2);
+            accent-color: #1d4ed8;
+            cursor: pointer;
+        }
+        .opt-correct {
+            background-color: #dcfce7 !important;
+            border-color: #16a34a !important;
+            color: #14532d !important;
+            font-weight: 700;
+        }
+        .opt-wrong {
+            background-color: #fee2e2 !important;
+            border-color: #dc2626 !important;
+            color: #7f1d1d !important;
+            font-weight: 600;
+        }
+        .explanation-box {
+            display: none;
+            margin-top: 16px;
+            padding: 14px 18px;
+            background-color: #fffbeb;
+            border-left: 4px solid #f59e0b;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            line-height: 1.65;
+            color: #334155;
+        }
+        .explanation-title {
+            font-weight: 800;
+            color: #b45309;
+            margin-bottom: 4px;
+            display: block;
+        }
+
+        @media (max-width: 900px) {
+            .main-container {
+                flex-direction: column;
+            }
+            .palette-column {
+                width: 100%;
+                position: static;
+            }
+        }
+        @media print {
+            .top-header, .palette-column, .btn {
+                display: none !important;
+            }
+            .main-container {
+                padding: 0;
+            }
+            .q-card {
+                break-inside: avoid;
+                box-shadow: none;
+                border: 1px solid #ccc;
+            }
+            .explanation-box {
+                display: block !important;
+            }
+        }
+    </style>
 </head>
 <body>
-<header style="background:#111;color:white;border-bottom:4px solid #d71920">
- <div class="brand">
-  <img class="logo" src="../../../mppsc-logo.jpg" alt="MPPSC Logo" onerror="this.style.display='none'">
-  <div><h1 style="color:#ff4040">MPPSC PORTAL</h1><p>MPPSC Prelims 2026 | मध्य प्रदेश सामान्य अध्ययन</p><p><b>UNIT 1 — TEST 19 | 50 VERY HARD MCQs</b></p><p><b>VERY HARD Level | 50 MCQs</b></p></div>
- </div>
-</header>
-<main>
- <div class="toolbar">
-  <button class="back" onclick="goBack()">← Back</button>
-  <button class="print" onclick="window.print()">PDF / Print</button>
-  <button class="submit" id="submitTop" onclick="submitTest()">Submit Test</button>
- </div>
- <div class="timer">⏱ समय / Time Remaining: <span id="time">60:00</span></div>
- <div class="instructions">
-  <b>निर्देश / Instructions:</b> कुल 50 प्रश्न। प्रत्येक प्रश्न के लिए एक विकल्प चुनें।
-  Submit करने के बाद स्कोर, सही उत्तर, गलत उत्तर और सभी प्रश्नों की व्याख्या दिखाई देगी।
-  <br>50 questions. Select one option per question. Correct answers are distributed across A, B, C and D.
- </div>
- <div id="quiz"></div>
- <div id="result"></div>
- <div class="toolbar">
-  <button class="submit" id="submitBottom" onclick="submitTest()">Submit Test</button>
-  <button class="print" onclick="window.print()">PDF / Print</button>
- </div>
-</main>
-<footer style="text-align:center;padding:12px;color:#526174;font-size:13px">mppscportal.in | MPPSC Prelims Practice</footer>
-<script>
-const questions = [{"q":"मध्य प्रदेश के भौतिक प्रदेशों के संदर्भ में मालवा पठार की प्रमुख भू-आकृतिक विशेषता कौन-सी है?","o":["लावा-निर्मित बेसाल्टी सतह और काली मिट्टी के व्यापक क्षेत्र","मुख्यतः नवीन जलोढ़ मैदान","हिमानी निक्षेपों से निर्मित उच्चभूमि","समुद्री तटीय अपरदन से बना पठार"],"a":0,"e":"मालवा पठार का बड़ा भाग दक्कन ट्रैप के बेसाल्ट से बना है; अपक्षय से काली मिट्टी विकसित हुई।"},{"q":"नर्मदा घाटी की रैखिक संरचना का सबसे उपयुक्त भूवैज्ञानिक स्पष्टीकरण क्या है?","o":["केवल हिमानी घाटी निर्माण","समुद्री ज्वार द्वारा निर्मित घाटी","भ्रंश/रिफ्ट-संबंधी संरचनात्मक अवनमन के साथ नदी का प्रवाह","पूर्णतः पवन निक्षेप से बनी घाटी"],"a":2,"e":"नर्मदा घाटी एक प्रमुख संरचनात्मक गर्त/रिफ्ट-जैसी पट्टी से संबद्ध मानी जाती है।"},{"q":"चंबल क्षेत्र में गहरी बीहड़ स्थलाकृति बनने में कौन-सी प्रक्रिया सबसे निर्णायक रही है?","o":["हिमानी प्लकिंग","अवसादी सतहों पर तीव्र गली अपरदन और अपवाह का संकेंद्रण","समुद्री तरंग अपरदन","ज्वालामुखीय राख का तात्कालिक निक्षेप"],"a":1,"e":"चंबल अंचल में बहते जल द्वारा गली अपरदन ने बीहड़ विकसित किए हैं।"},{"q":"मध्य प्रदेश की प्रमुख नदियों में नर्मदा और सोन के प्रवाह-दिशा संबंधी अंतर का सही कथन कौन-सा है?","o":["दोनों मुख्यतः पश्चिम की ओर बहती हैं","नर्मदा पूर्व और सोन पश्चिम की ओर बहती है","दोनों का उद्गम अरब सागर में है","नर्मदा मुख्यतः पश्चिम की ओर और सोन पूर्व/उत्तर-पूर्व की ओर बहती है"],"a":3,"e":"नर्मदा पश्चिमवाहिनी नदी है, जबकि सोन अमरकंटक क्षेत्र से निकलकर गंगा तंत्र की ओर बहती है।"},{"q":"नर्मदा नदी का मुहाना किस प्रकार का है?","o":["विशाल त्रिकोणीय डेल्टा","हिमानी झील","ज्वारनदमुख/एस्चुअरी, न कि विशाल डेल्टा","अंतःस्थलीय लवणीय झील"],"a":2,"e":"नर्मदा अरब सागर में खंभात की खाड़ी के निकट एस्चुअरी के रूप में मिलती है।"},{"q":"तवा नदी के नर्मदा से संगम का क्षेत्र किस बड़े जल-प्रबंधन संदर्भ में महत्त्वपूर्ण है?","o":["तवा बाँध और नर्मदा घाटी की सिंचाई/जलाशय व्यवस्था","गंगा डेल्टा का निर्माण","हिमालयी हिमनद अध्ययन","कच्छ के रण का ज्वारीय विस्तार"],"a":0,"e":"तवा बाँध मध्य प्रदेश की प्रमुख जल परियोजनाओं में है और तवा नर्मदा की सहायक नदी है।"},{"q":"बेतवा नदी का उद्गम सामान्यतः मध्य प्रदेश के किस भौगोलिक क्षेत्र से जोड़ा जाता है?","o":["सतपुड़ा के दक्षिणी ढाल से","अरावली के पश्चिमी भाग से","बघेलखंड के सोन घाटी तल से","रायसेन जिले के विंध्यन/मालवा-सीमांत उच्चभूमि क्षेत्र से"],"a":3,"e":"बेतवा का उद्गम रायसेन जिले के निकट विंध्यन उच्चभूमि में माना जाता है।"},{"q":"केन नदी के भू-आकृतिक महत्त्व का एक प्रमुख पक्ष क्या है?","o":["थार में अंतःस्थलीय झील बनाना","बुंदेलखंड के पठारी क्षेत्र में गहरी घाटियों और चट्टानी प्रवाह-खंडों का निर्माण","गंगा का डेल्टा बनाना","तटीय लैगून बनाना"],"a":1,"e":"केन नदी बुंदेलखंड के कठोर चट्टानी भूभाग से गुजरती है और घाटी/चट्टानी प्रवाह के लिए जानी जाती है।"},{"q":"मध्य प्रदेश में काली मिट्टी का कृषि-महत्त्व मुख्यतः किस गुण-समूह से जुड़ा है?","o":["अत्यधिक अम्लीयता और अत्यल्प चिकनी अंश","चिकनी बनावट, नमी धारण क्षमता और सूखने पर दरारें पड़ना","स्थायी जलभराव और रेतीली बनावट","केवल जैविक पीट की अधिकता"],"a":1,"e":"काली मिट्टी में चिकनी खनिज सामग्री और नमी धारण क्षमता अधिक होती है; सूखने पर दरारें पड़ सकती हैं।"},{"q":"लाल-पीली मिट्टी का रंग सामान्यतः किस प्रक्रिया से संबंधित है?","o":["केवल समुद्री नमक जमाव से","शुद्ध चूना-पत्थर के सफेद चूर्ण से","हिमानी सिल्ट में नीले खनिजों से","लौह यौगिकों के ऑक्सीकरण और कम/मध्यम ह्यूमस की स्थिति से"],"a":3,"e":"लौह ऑक्साइड लालिमा देते हैं; पीले रंग का संबंध जलयोजित लौह यौगिकों से हो सकता है।"},{"q":"मध्य प्रदेश में वर्षा की स्थानिक विविधता समझाने में कौन-सा संयोजन सबसे उपयुक्त है?","o":["मानसूनी पवनों का मार्ग, स्थलाकृति और बंगाल की खाड़ी/अरब सागर शाखाओं का प्रभाव","केवल अक्षांश","केवल मिट्टी का रंग","केवल दिन की लंबाई"],"a":0,"e":"मानसून शाखाओं और स्थलाकृति के कारण राज्य के विभिन्न भागों में वर्षा का वितरण अलग होता है।"},{"q":"मध्य प्रदेश में दक्षिण-पश्चिम मानसून की वापसी सामान्यतः किस मौसम-परिवर्तन से जुड़ती है?","o":["सर्दियों में हिमपात का राज्यव्यापी आरंभ","ग्रीष्मकालीन लू का तत्काल चरम","वर्षा में कमी, आकाश साफ होना और दिन-रात के तापांतर में बढ़ोतरी","स्थायी समुद्री बाढ़"],"a":2,"e":"मानसून वापसी के बाद आर्द्रता और वर्षा घटती है तथा आकाश अधिक साफ हो सकता है।"},{"q":"पचमढ़ी और आसपास की ऊँचाई का स्थानीय जलवायु पर प्रभाव किस रूप में दिख सकता है?","o":["समुद्र तल से नीचे होने के कारण अधिक तापमान","स्थायी हिमावरण","मानसूनी प्रभाव का पूर्ण अभाव","ऊँचाई के कारण अपेक्षाकृत कम तापमान और स्थानीय वर्षा-पैटर्न में अंतर"],"a":3,"e":"सतपुड़ा की ऊँचाई तापमान को प्रभावित करती है और स्थानीय वर्षा/वनस्पति में भिन्नता पैदा करती है।"},{"q":"सतपुड़ा और विंध्य श्रेणियों के बीच नर्मदा घाटी का भौगोलिक स्थान किस कथन से ठीक व्यक्त होता है?","o":["यह हिमालय और अरावली के बीच स्थित है","यह दोनों उच्चभूमियों के बीच एक प्रमुख निम्न संरचनात्मक गलियारा है","यह समुद्रतटीय मैदान है","यह गंगा-ब्रह्मपुत्र डेल्टा का हिस्सा है"],"a":1,"e":"नर्मदा घाटी सतपुड़ा और विंध्य उच्चभूमियों के बीच स्थित प्रमुख भौगोलिक गलियारा है।"},{"q":"कूनो परिदृश्य में बड़े मांसाहारी वन्यजीव संरक्षण की चुनौती का मूल कारण क्या है?","o":["केवल समुद्री जल की कमी","हिमनदों का पिघलना","पर्याप्त आवास, शिकार-आधार, मानव-वन्यजीव संपर्क और दीर्घकालीन निगरानी का समन्वय","कोरल रीफ का क्षरण"],"a":2,"e":"बड़े मांसाहारियों के संरक्षण में आवास की गुणवत्ता, शिकार प्रजातियाँ, समुदाय और निगरानी सभी अहम हैं।"},{"q":"कान्हा के घासस्थलीय आवास संरक्षण में बारहसिंगा के संदर्भ में कौन-सा प्रबंधन सिद्धांत महत्त्वपूर्ण है?","o":["घासभूमि की गुणवत्ता और जल-स्तर/दलदली घासस्थलों का प्रबंधन","घासभूमि को पूरी तरह बंद छत्र वाले वन में बदलना","सभी जलस्रोत हटाना","घासस्थल में बाहरी चराई अनियंत्रित छोड़ना"],"a":0,"e":"हार्ड-ग्राउंड बारहसिंगा के लिए घासभूमि और दलदली/नमी वाले आवासों का उचित प्रबंधन आवश्यक है।"},{"q":"पन्ना टाइगर रिजर्व का केन नदी से संबंध संरक्षण की दृष्टि से क्यों उल्लेखनीय है?","o":["यह पूरी तरह समुद्री द्वीप है","नदी घाटी, वन्यजीव आवास और प्रस्तावित/संबद्ध जल परियोजनाओं के प्रभावों का प्रश्न","यहाँ कोई नदी नहीं बहती","यह हिमालयी हिमनद क्षेत्र है"],"a":1,"e":"केन नदी पन्ना परिदृश्य से जुड़ी है; नदी-आधारित परियोजनाओं और जैव-विविधता के संबंध पर विशेष ध्यान दिया जाता है।"},{"q":"सतपुड़ा परिदृश्य में गलियारों का संरक्षण क्यों आवश्यक है?","o":["वन्यजीवों को केवल एक छोटे बाड़े में रखने के लिए","नदियों का प्रवाह रोकने के लिए","मानव बस्तियों को वन में स्थानांतरित करने के लिए","खंडित आवासों के बीच वन्यजीवों की आवाजाही और आनुवंशिक संपर्क बनाए रखने के लिए"],"a":3,"e":"वन गलियारे अलग-अलग आवासों के बीच आवाजाही और आबादी के संपर्क को बनाए रखने में मदद करते हैं।"},{"q":"मध्य प्रदेश में संरक्षित क्षेत्र और जैवमंडल आरक्षित क्षेत्र में मूल अंतर क्या है?","o":["दोनों हमेशा समान कानूनी श्रेणी हैं","जैवमंडल आरक्षित क्षेत्र केवल शहरी उद्यान होता है","जैवमंडल आरक्षित क्षेत्र संरक्षण के साथ शोध/सतत उपयोग के व्यापक परिदृश्य को समेट सकता है","संरक्षित क्षेत्र में वन्यजीव संरक्षण नहीं होता"],"a":2,"e":"बायोस्फीयर रिजर्व का परिदृश्य व्यापक हो सकता है और उसमें कोर, बफर व संक्रमण क्षेत्र की अवधारणा होती है।"},{"q":"वन्यजीव गणना में कैमरा ट्रैप से प्राप्त फोटो-आधारित पहचान का सबसे महत्त्वपूर्ण उपयोग क्या है?","o":["व्यक्तिगत पहचान योग्य प्रजातियों में उपस्थिति, गतिविधि और आबादी अनुमान के लिए डेटा देना","वर्षा की मात्रा सीधे मापना","मिट्टी का pH तय करना","नदी की गहराई मापना"],"a":0,"e":"कैमरा ट्रैप विशेषकर बाघ जैसे पहचान योग्य पैटर्न वाले जीवों की निगरानी में उपयोगी हैं।"},{"q":"मानव-वन्यजीव संघर्ष कम करने के लिए कौन-सा उपाय सबसे अधिक समेकित दृष्टिकोण दर्शाता है?","o":["सभी वन्यजीवों को बिना अध्ययन हटाना","स्थानीय लोगों को सूचना न देना","सभी वन गलियारे बंद करना","पूर्व चेतावनी, स्थानीय भागीदारी, मुआवजा-प्रक्रिया, आवास प्रबंधन और सुरक्षित व्यवहार का संयोजन"],"a":3,"e":"संघर्ष प्रबंधन के लिए तकनीकी, सामाजिक और पारिस्थितिक उपायों का संयुक्त उपयोग बेहतर है।"},{"q":"मध्य प्रदेश की कृषि में सोयाबीन के प्रसार को किस कृषि-जलवायु संयोजन ने बढ़ावा दिया?","o":["ठंडे टुंड्रा क्षेत्र और स्थायी हिम","समुद्री ज्वारीय मिट्टी","मानसूनी वर्षा, काली मिट्टी वाले क्षेत्र और खरीफ फसल प्रणाली","रेगिस्तानी ओएसिस की सिंचाई"],"a":2,"e":"मालवा जैसे क्षेत्रों में मानसूनी परिस्थितियाँ और काली मिट्टी सोयाबीन उत्पादन के लिए अनुकूल हैं।"},{"q":"सोयाबीन-गेहूँ फसल चक्र की स्थिरता के लिए कौन-सा जोखिम विशेष रूप से प्रासंगिक है?","o":["समुद्री लवणता का दैनिक ज्वार","वर्षा की अनिश्चितता, मिट्टी की नमी और पोषक तत्त्वों का असंतुलित प्रबंधन","स्थायी हिम-ढाल","ज्वालामुखीय गैसों का जमाव"],"a":1,"e":"सोयाबीन-गेहूँ प्रणाली में वर्षा, मिट्टी की नमी और पोषक तत्त्व प्रबंधन उत्पादन को प्रभावित करते हैं।"},{"q":"कृषि में सूक्ष्म सिंचाई का जल-बचत प्रभाव किस स्थिति में सीमित हो सकता है?","o":["यदि सिंचाई कार्यक्रम, रखरखाव और फसल-जल आवश्यकता के अनुसार संचालन न हो","यदि खेत में पानी की जरूरत हो","यदि पाइपों में दबाव सही हो","यदि किसान मिट्टी की नमी देखते हों"],"a":0,"e":"तकनीक का लाभ उचित डिजाइन, रखरखाव और फसल की जरूरत के अनुसार उपयोग पर निर्भर करता है।"},{"q":"मध्य प्रदेश के कृषि-आधारित क्षेत्रीय विकास में मंडी अवसंरचना की भूमिका का सबसे सही आकलन क्या है?","o":["मंडी होने से मौसम जोखिम समाप्त हो जाता है","मंडी फसल विविधीकरण को हमेशा रोकती है","बाजार तक पहुँच और मूल्य खोज बेहतर कर सकती है, पर परिणाम परिवहन, प्रतिस्पर्धा और भंडारण पर भी निर्भर हैं","मंडी का कीमतों से कोई संबंध नहीं"],"a":2,"e":"मंडी बाजार पहुँच में सहायक है, लेकिन वास्तविक लाभ प्रतिस्पर्धा, भंडारण और परिवहन जैसे कारकों पर निर्भर करते हैं।"},{"q":"किसान उत्पादक संगठन (FPO) का संभावित आर्थिक लाभ मुख्यतः किससे आता है?","o":["केवल भूमि का स्वामित्व स्वतः बढ़ जाना","मौसम को नियंत्रित करना","सभी उत्पादन लागतों का शून्य हो जाना","सामूहिक खरीद-बिक्री, सौदेबाजी और बाजार/प्रसंस्करण तक बेहतर पहुँच"],"a":3,"e":"FPO सामूहिक पैमाने और सौदेबाजी के जरिए इनपुट व बाजार तक पहुँच बेहतर कर सकते हैं।"},{"q":"काली मिट्टी वाले क्षेत्र में जलभराव और अपर्याप्त निकास का जोखिम क्यों गंभीर हो सकता है?","o":["मिट्टी में कोई महीन कण नहीं होते","चिकनी बनावट के कारण पानी का धीमा अवशोषण/निकास जड़ क्षेत्र में वायु की कमी पैदा कर सकता है","काली मिट्टी हमेशा अत्यधिक रेतीली होती है","वहाँ वर्षा का प्रभाव नहीं होता"],"a":1,"e":"चिकनी काली मिट्टी में खराब निकास जलभराव और जड़ों में ऑक्सीजन की कमी का कारण बन सकता है।"},{"q":"मृदा अपरदन नियंत्रण में समोच्च जुताई का मुख्य सिद्धांत क्या है?","o":["ढाल के समोच्चों के साथ जुताई कर सतही बहाव की गति और लंबाई घटाना","ढाल की दिशा में गहरी नालियाँ बनाना","सभी वनस्पति हटाना","खेत को लगातार नंगा रखना"],"a":0,"e":"समोच्च जुताई ढाल पर बहाव को धीमा कर मिट्टी के कटाव को कम कर सकती है।"},{"q":"जलागम प्रबंधन में ‘रिज-टू-वैली’ दृष्टिकोण का क्रम क्या दर्शाता है?","o":["केवल नदी के मुहाने से ऊपर जाना","केवल गहरे कुओं की खुदाई","जलागम सीमा की उपेक्षा करना","ऊपरी ढाल/रिज से उपचार शुरू कर क्रमशः निचले हिस्सों तक जाना"],"a":3,"e":"रिज-टू-वैली में ऊपरी जलग्रहण भागों पर पहले काम कर बहाव और कटाव को क्रमशः नियंत्रित किया जाता है।"},{"q":"भूजल पुनर्भरण संरचना का स्थान चुनते समय सबसे महत्त्वपूर्ण आधार कौन-सा है?","o":["केवल सड़क से दूरी","केवल गाँव की आबादी","स्थानीय भूविज्ञान, जलभृत, ढाल, मिट्टी और सतही बहाव की स्थिति","केवल संरचना का आकार"],"a":2,"e":"पुनर्भरण की प्रभावशीलता स्थानीय जलभृत और स्थलाकृति सहित कई भौतिक कारकों पर निर्भर करती है।"},{"q":"नदी बेसिन के जल बजट में ‘रनऑफ’ का अर्थ क्या है?","o":["वह पानी जो सतह/उपसतह से बहकर जलधारा या निकास की ओर जाता है","वाष्पोत्सर्जन से हवा में गया पानी","मिट्टी में स्थायी रूप से बंधा खनिज","केवल बादलों में मौजूद जलवाष्प"],"a":0,"e":"रनऑफ वर्षा या हिम-पिघलन का वह भाग है जो सतही या निकट-सतही बहाव के रूप में निकलता है।"},{"q":"खनन क्षेत्र में अम्लीय खान-जल (acid mine drainage) का जोखिम किस प्रक्रिया से पैदा हो सकता है?","o":["शुद्ध क्वार्ट्ज का वाष्पीकरण","सल्फाइड खनिजों का ऑक्सीकरण, जिससे अम्लता और घुलित धातुओं की मात्रा बढ़ सकती है","केवल मिट्टी में नाइट्रोजन स्थिरीकरण","वर्षा जल का शुद्ध आसवन"],"a":1,"e":"सल्फाइड खनिजों के ऑक्सीकरण से अम्लीय जल बन सकता है, जो धातुओं को घोलकर जल-गुणवत्ता बिगाड़ता है।"},{"q":"कोयला-आधारित ऊर्जा परियोजना के पर्यावरणीय आकलन में केवल संयंत्र-सीमा तक अध्ययन क्यों अपर्याप्त है?","o":["प्रदूषण केवल चिमनी से होता है","कोयले का परिवहन पर्यावरण पर असर नहीं डालता","ईंधन खनन, परिवहन, राख निपटान, जल उपयोग और संचयी क्षेत्रीय प्रभाव भी महत्त्वपूर्ण हैं","राख पूरी तरह गायब हो जाती है"],"a":2,"e":"जीवन-चक्र और संचयी प्रभावों में खनन से लेकर राख प्रबंधन तक पूरी आपूर्ति-श्रृंखला देखी जाती है।"},{"q":"खनिज संसाधन और खनिज भंडार (reserve) में तकनीकी अंतर क्या है?","o":["दोनों हमेशा पूर्णतः समान हैं","भंडार का भूविज्ञान से संबंध नहीं","संसाधन केवल पानी के लिए शब्द है","संसाधन व्यापक भूवैज्ञानिक उपस्थिति है; भंडार का हिस्सा आर्थिक/तकनीकी रूप से निकाला जा सकने योग्य सिद्ध होता है"],"a":3,"e":"खनिज संसाधन का हर भाग वर्तमान आर्थिक और तकनीकी परिस्थितियों में लाभकारी भंडार नहीं होता।"},{"q":"औद्योगिक क्लस्टर में साझा अपशिष्ट-शोधन संयंत्र (CETP) का उद्देश्य क्या है?","o":["उद्योगों को बिना उपचार अपशिष्ट छोड़ने देना","कई इकाइयों के अपशिष्ट जल को साझा प्रणाली में निर्धारित मानकों के अनुसार उपचारित करना","केवल पेयजल बोतलबंद करना","वायु प्रदूषण को सीधे मापना"],"a":1,"e":"CETP छोटे/मध्यम उद्योगों के अपशिष्ट जल के साझा उपचार के लिए बनाया जाता है।"},{"q":"वायु गुणवत्ता में PM2.5 का स्वास्थ्य-संबंधी महत्त्व PM10 से अलग क्यों है?","o":["छोटे कण फेफड़ों के गहरे हिस्सों तक पहुँच सकते हैं और कुछ रक्तप्रवाह तक पहुँचने का जोखिम रखते हैं","PM2.5 हमेशा दृश्य रूप से बड़ा होता है","PM10 गैस है, कण नहीं","दोनों का आकार समान है"],"a":0,"e":"PM2.5 के छोटे आकार के कारण वह श्वसन तंत्र में गहराई तक प्रवेश कर सकता है।"},{"q":"जलाशय में यूट्रोफिकेशन की प्रक्रिया किससे तेज हो सकती है?","o":["पानी में पोषक तत्त्वों का पूर्ण अभाव","केवल जल का पारदर्शी होना","नाइट्रोजन/फॉस्फोरस पोषक तत्त्वों के अत्यधिक प्रवाह से शैवाल वृद्धि और घुलित ऑक्सीजन में गिरावट","जलाशय का तापमान स्थिर रहना"],"a":2,"e":"अधिक पोषक तत्त्व शैवाल वृद्धि को बढ़ाते हैं; अपघटन से घुलित ऑक्सीजन घट सकती है।"},{"q":"जैव-विविधता के ‘एज इफेक्ट’ का अर्थ क्या है?","o":["सिर्फ समुद्र की लहरों का प्रभाव","आवास के किनारों पर पर्यावरणीय दशाओं और प्रजाति-संरचना में बदलाव","किसी प्रजाति का विलुप्त होना ही","मिट्टी में खनिजों की आयु"],"a":1,"e":"खंडित वन के किनारों पर प्रकाश, ताप, हवा और प्रजातियों की संरचना भीतर के वन से अलग हो सकती है।"},{"q":"आक्रामक विदेशी प्रजाति का स्थानीय पारितंत्र पर प्रभाव किस स्थिति में अधिक हो सकता है?","o":["जब वह केवल नियंत्रित बगीचे में सीमित हो","जब उसका प्रजनन न हो","जब वह स्थानीय प्रजातियों से कोई संसाधन साझा न करे","जब वह तेजी से फैलकर संसाधनों के लिए प्रतिस्पर्धा करे और प्राकृतिक शत्रु सीमित हों"],"a":3,"e":"कुछ आक्रामक प्रजातियाँ तेज प्रसार और सीमित प्राकृतिक नियंत्रण के कारण स्थानीय जैव-विविधता को प्रभावित करती हैं।"},{"q":"पर्यावरणीय प्रवाह (environmental flow) की अवधारणा किससे संबंधित है?","o":["नदी के पारिस्थितिक कार्यों और जीव-जगत को बनाए रखने हेतु आवश्यक प्रवाह व्यवस्था","नदी में हर समय अधिकतम बाढ़ छोड़ना","केवल बाँध की बिजली उत्पादन क्षमता","शहर में नल का दबाव"],"a":0,"e":"पर्यावरणीय प्रवाह नदी की पारिस्थितिकी और उससे जुड़े समुदायों के लिए जरूरी मात्रा/समय/गुणवत्ता को ध्यान में रखता है।"},{"q":"जलवायु परिवर्तन के संदर्भ में ‘अनुकूलन’ और ‘शमन’ का सही अंतर क्या है?","o":["दोनों का अर्थ केवल वृक्षारोपण है","अनुकूलन प्रभावों के अनुसार तैयारी/समायोजन है; शमन ग्रीनहाउस गैस उत्सर्जन या उनके स्रोत घटाना है","अनुकूलन उत्सर्जन बढ़ाता है और शमन मौसम पूर्वानुमान है","दोनों केवल आपदा के बाद राहत हैं"],"a":1,"e":"अनुकूलन प्रभावों से निपटता है, जबकि शमन जलवायु परिवर्तन के कारणों यानी उत्सर्जन/सिंक पर काम करता है।"},{"q":"शहरी बाढ़ के जोखिम में ‘अभेद्य सतहों’ की वृद्धि कैसे योगदान देती है?","o":["भूजल हमेशा तत्काल बढ़ जाता है","नालों की क्षमता स्वतः बढ़ती है","जल का भूमि में अवशोषण घटता है और सतही बहाव तेजी से बढ़ता है","वर्षा की तीव्रता समाप्त हो जाती है"],"a":2,"e":"कंक्रीट/डामर जैसी सतहें रिसाव घटाती हैं और कम समय में अधिक बहाव नालों तक पहुँचाती हैं।"},{"q":"किसी नदी में BOD का ऊँचा स्तर सामान्यतः किसका संकेत है?","o":["जैव-अपघटनीय कार्बनिक पदार्थों के विघटन हेतु सूक्ष्मजीवों की ऑक्सीजन माँग अधिक होना","पानी में ऑक्सीजन की हमेशा अधिकता","जल में कोई कार्बनिक पदार्थ न होना","केवल कठोरता बढ़ना"],"a":0,"e":"उच्च BOD कार्बनिक प्रदूषण और उसके अपघटन के लिए अधिक जैव-रासायनिक ऑक्सीजन माँग का संकेत है।"},{"q":"वन आवरण और वृक्ष आवरण में सर्वेक्षणीय अंतर क्या है?","o":["दोनों शब्द हर सर्वेक्षण में बिल्कुल समान हैं","वृक्ष आवरण केवल कृषि भूमि को दर्शाता है","वन आवरण में कोई परिभाषा नहीं होती","वन आवरण उपग्रह/परिभाषित कैनोपी मानदंड से भूमि क्षेत्र को दर्शाता है; वृक्ष आवरण में छोटे अलग-थलग वृक्ष समूह भी शामिल हो सकते हैं"],"a":3,"e":"वन आवरण और वृक्ष आवरण की परिभाषाएँ व गणना पद्धतियाँ अलग हो सकती हैं; आँकड़ों की तुलना में परिभाषा देखना जरूरी है।"},{"q":"सतत पर्यटन के लिए वहन क्षमता (carrying capacity) का आकलन क्यों जरूरी है?","o":["पर्यटकों की संख्या असीमित करने के लिए","केवल टिकट की कीमत तय करने के लिए","आगंतुकों की ऐसी सीमा/प्रबंधन तय करने के लिए जिससे पर्यावरण, स्थानीय जीवन और अनुभव पर अस्वीकार्य दबाव न पड़े","सभी स्थानीय निवासियों को हटाने के लिए"],"a":2,"e":"वहन क्षमता पर्यावरणीय और सामाजिक सीमाओं के भीतर पर्यटन को प्रबंधित करने का उपकरण है।"},{"q":"मध्य प्रदेश के पठारी क्षेत्र में पवन ऊर्जा संभाव्यता का आकलन केवल औसत हवा की गति से क्यों नहीं हो सकता?","o":["हवा की गति अप्रासंगिक है","हवा की दिशा/वितरण, टर्बुलेंस, ऊँचाई, ग्रिड संपर्क, भूमि और पर्यावरणीय बाधाएँ भी निर्णायक हैं","केवल मिट्टी का रंग पर्याप्त है","ग्रिड तक पहुँच का कोई महत्त्व नहीं"],"a":1,"e":"परियोजना की व्यवहार्यता में संसाधन के साथ तकनीकी, पर्यावरणीय और ग्रिड कारक भी शामिल होते हैं।"},{"q":"सौर ऊर्जा परियोजना में भूमि उपयोग संघर्ष घटाने का एक व्यावहारिक तरीका क्या हो सकता है?","o":["उपयुक्त बंजर/कम-उपयोग वाली भूमि, रूफटॉप या एग्री-वोल्टाइक विकल्पों का संदर्भानुकूल आकलन","हर परियोजना को अनिवार्यतः घने प्राकृतिक वन में लगाना","जलाशयों को भरकर भूमि बनाना","कृषि भूमि पर बिना परामर्श कब्जा करना"],"a":0,"e":"रूफटॉप, उपयुक्त भूमि चयन और एग्री-वोल्टाइक विकल्प स्थानीय परिस्थितियों के अनुसार संघर्ष कम कर सकते हैं।"},{"q":"आपदा जोखिम में ‘जोखिम’ (risk) को केवल खतरे (hazard) के बराबर मानना क्यों गलत है?","o":["खतरा और जोखिम हमेशा समान होते हैं","कमजोरी का कोई महत्त्व नहीं","जोखिम केवल जनसंख्या का दूसरा नाम है","जोखिम खतरे के साथ exposure, vulnerability और क्षमता पर भी निर्भर करता है"],"a":3,"e":"आपदा जोखिम खतरे, उसके संपर्क में मौजूद लोगों/संपत्तियों और उनकी संवेदनशीलता/क्षमता के संयोजन से बनता है।"},{"q":"सूखा प्रबंधन में मौसमीय, कृषि और जलवैज्ञानिक सूखे के बीच अंतर क्यों उपयोगी है?","o":["तीनों हमेशा एक ही दिन शुरू होते हैं","तीनों अलग संकेतकों और समय-अंतराल से पहचाने जाते हैं, इसलिए प्रतिक्रिया भी अलग हो सकती है","कृषि सूखे का मिट्टी की नमी से संबंध नहीं","जलवैज्ञानिक सूखा केवल तापमान है"],"a":1,"e":"मौसमीय सूखा वर्षा की कमी, कृषि सूखा मिट्टी/फसल नमी की कमी और जलवैज्ञानिक सूखा जलस्रोतों के घटने से जुड़ा है।"},{"q":"स्थानीय जल-सुरक्षा योजना में जल माँग प्रबंधन को आपूर्ति-वृद्धि के साथ जोड़ने का कारण क्या है?","o":["जल माँग हमेशा स्थिर रहती है","रिसाव का कोई आर्थिक प्रभाव नहीं","केवल नए स्रोत बनाना पर्याप्त नहीं; दक्षता, रिसाव नियंत्रण और माँग-व्यवहार भी दीर्घकालीन संतुलन तय करते हैं","पुनर्भरण और उपयोग का कोई संबंध नहीं"],"a":2,"e":"दीर्घकालीन जल सुरक्षा के लिए आपूर्ति, दक्षता और मांग के प्रबंधन को एक साथ देखना आवश्यक है।"}];
-let submitted=false;
-let remaining=3600;
-let timerId=null;
 
-function renderQuiz(){
- const root=document.getElementById("quiz");
- root.innerHTML="";
- questions.forEach((q,i)=>{
-  const card=document.createElement("section");
-  card.className="question";
-  card.id="qcard"+i;
-  let html=`<div class="qtitle">Q${i+1}. ${q.q}</div>`;
-  q.o.forEach((option,j)=>{
-   html+=`<label class="option" id="opt${i}_${j}">
-    <input type="radio" name="q${i}" value="${j}">
-    <b>${String.fromCharCode(65+j)}.</b> ${option}
-   </label>`;
-  });
-  html+=`<div class="explanation" id="exp${i}">
-   <b>सही उत्तर / Correct Answer:</b> ${String.fromCharCode(65+q.a)}. ${q.o[q.a]}
-   <br><b>व्याख्या / Explanation:</b> ${q.e}
-  </div>`;
-  card.innerHTML=html;
-  root.appendChild(card);
- });
-}
+    <header class="top-header">
+        <div class="portal-brand">
+            <div class="portal-title">MPPSC PRELIMS 2027 PORTAL</div>
+            <div class="portal-subtitle">Unit-1: भारत का इतिहास एवं भारतीय ज्ञान परंपरा | Mock Test - 19 (50 High-Probability MCQs)</div>
+        </div>
+        <div class="header-controls">
+            <div class="timer-box" id="timerDisplay">समय: 60:00</div>
+            <button class="btn btn-back" onclick="window.history.back()">← Back</button>
+            <button class="btn btn-reset" onclick="resetTest()">Reset Test</button>
+            <button class="btn btn-print" onclick="window.print()">Print / PDF</button>
+            <button class="btn btn-submit" id="submitBtn" onclick="submitTest()">Submit Test</button>
+        </div>
+    </header>
 
-function submitTest(auto=false){
- if(submitted)return;
- submitted=true;
- clearInterval(timerId);
- let correct=0,attempted=0;
- questions.forEach((q,i)=>{
-  const selected=document.querySelector(`input[name="q${i}"]:checked`);
-  if(selected)attempted++;
-  if(selected && Number(selected.value)===q.a)correct++;
-  q.o.forEach((_,j)=>{
-   const label=document.getElementById(`opt${i}_${j}`);
-   const input=label.querySelector("input");
-   input.disabled=true;
-   if(j===q.a)label.classList.add("correct");
-   if(selected && Number(selected.value)===j && j!==q.a)label.classList.add("wrong");
-  });
-  document.getElementById("exp"+i).style.display="block";
- });
- const wrong=attempted-correct;
- const unanswered=questions.length-attempted;
- const result=document.getElementById("result");
- result.style.display="block";
- result.innerHTML=`
-  <h2>${auto?"समय समाप्त / Time Up":"टेस्ट परिणाम / Test Result"}</h2>
-  <div class="score">${correct} / ${questions.length}</div>
-  <p><b>सही उत्तर / Correct:</b> ${correct}</p>
-  <p><b>गलत उत्तर / Wrong:</b> ${wrong}</p>
-  <p><b>अनुत्तरित / Unanswered:</b> ${unanswered}</p>
-  <p><b>प्रतिशत / Percentage:</b> ${(correct/questions.length*100).toFixed(2)}%</p>
-  <p>हरे रंग में सही उत्तर और लाल रंग में गलत चुना गया उत्तर दिखाया गया है। सभी व्याख्याएँ प्रश्नों के नीचे हैं।</p>`;
- document.getElementById("submitTop").disabled=true;
- document.getElementById("submitBottom").disabled=true;
- result.scrollIntoView({behavior:"smooth",block:"start"});
-}
-function startTimer(){
- timerId=setInterval(()=>{
-  if(submitted)return;
-  remaining--;
-  const m=Math.floor(remaining/60),s=remaining%60;
-  document.getElementById("time").textContent=String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
-  if(remaining<=0)submitTest(true);
- },1000);
-}
-function goBack(){
- if(history.length>1)history.back();
- else location.href="../../../index.html";
-}
-renderQuiz();
-startTimer();
-</script>
+    <div class="marking-bar">
+        <span>कुल प्रश्न: 50 | अधिकतम अंक: 100 | समय अवधि: 60 मिनट</span>
+        <span>अंकन योजना: सही उत्तर +2.00 अंक | गलत उत्तर -0.66 अंक (1/3 Negative Marking)</span>
+    </div>
+
+    <div class="scorecard-panel" id="scorecardPanel">
+        <h2 style="color:#14532d; font-size:1.3rem;">परीक्षा परिणाम एवं स्कोरकार्ड (MPPSC Prelims 2027 - Unit 1 Test 19)</h2>
+        <div class="scorecard-grid">
+            <div class="stat-card">
+                <div>कुल प्राप्तांक (Net Score)</div>
+                <div class="stat-val" id="netScore" style="color:#1e3a8a;">0.00 / 100</div>
+            </div>
+            <div class="stat-card">
+                <div>सही उत्तर (+2.00)</div>
+                <div class="stat-val" id="correctCount" style="color:#16a34a;">0</div>
+            </div>
+            <div class="stat-card">
+                <div>गलत उत्तर (-0.66)</div>
+                <div class="stat-val" id="wrongCount" style="color:#dc2626;">0</div>
+            </div>
+            <div class="stat-card">
+                <div>अनुत्तरित (Unattempted)</div>
+                <div class="stat-val" id="unattemptedCount" style="color:#64748b;">50</div>
+            </div>
+            <div class="stat-card">
+                <div>सटीकता (Accuracy)</div>
+                <div class="stat-val" id="accuracyVal" style="color:#d97706;">0%</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="main-container">
+        <div class="questions-column" id="questionsContainer"></div>
+
+        <aside class="palette-column">
+            <div class="palette-title">
+                <span>Question Palette</span>
+                <span id="attemptedCounter">0 / 50</span>
+            </div>
+            <div class="palette-grid" id="paletteGrid"></div>
+            <div class="legend-box">
+                <div class="legend-item"><span class="dot" style="background:#2563eb;"></span> उत्तर दिया गया (Answered)</div>
+                <div class="legend-item"><span class="dot" style="background:#f8fafc; border:1px solid #cbd5e1;"></span> अनुत्तरित (Not Answered)</div>
+                <div class="legend-item"><span class="dot" style="background:#16a34a;"></span> सही उत्तर (Submit के बाद)</div>
+                <div class="legend-item"><span class="dot" style="background:#dc2626;"></span> गलत उत्तर (Submit के बाद)</div>
+            </div>
+            <button class="btn btn-submit" style="width:100%; margin-top:14px;" onclick="submitTest()">Submit Final Test</button>
+        </aside>
+    </div>
+
+    <script>
+        const quizData = [{"q": "भारतीय ज्ञान परंपरा के अंतर्गत 'ऋग्वेद' के किस सूक्त में वाणी (वाक् शक्ति) की सर्वोच्च आध्यात्मिक और सृजनात्मक महत्ता का प्रतिपादन महर्षि अम्भृण की पुत्री 'वाक् अम्भृणी' द्वारा किया गया है?", "opts": ["देवी सूक्त (वाक् सूक्त)", "पुरुष सूक्त", "नासदीय सूक्त", "सूर्य सूक्त"], "ans": 0, "exp": "ऋग्वेद के दशम मंडल का 125वाँ सूक्त 'वाक् सूक्त' या 'देवी सूक्त' कहलाता है, जिसकी द्रष्टा ऋषिका 'वाक् अम्भृणी' हैं। इसमें चेतना और वाणी को समस्त ब्रह्मांड की आधारभूत शक्ति के रूप में वर्णित किया गया है।"}, {"q": "प्राचीन भारतीय न्याय एवं वैशेषिक परंपरा के अतिरिक्त 'अद्वैत वेदांत' के किस महान आचार्य ने प्रस्थानत्रयी (उपनिषद, ब्रह्मसूत्र और भगवद्गीता) पर भाष्य लिखकर अद्वैत दर्शन को सुदृढ़ आधार प्रदान किया?", "opts": ["आदि शंकराचार्य", "रामानुजाचार्य", "माधवाचार्य", "वल्लभाचार्य"], "ans": 0, "exp": "आदि शंकराचार्य (788–820 ई.) ने उपनिषदों, बादरायण के ब्रह्मसूत्र और श्रीमद्भगवद्गीता (प्रस्थानत्रयी) पर सर्वप्रथम प्रामाणिक भाष्य लिखकर अद्वैत वेदांत की स्थापना की। उनके गुरु गोविंद भगवत्पाद थे।"}, {"q": "सिंधु घाटी सभ्यता के किस पुरास्थल से 'कपास की खेती के विश्व के प्राचीनतम साक्ष्य' प्राप्त हुए हैं, जिसके कारण यूनानियों ने कपास को 'सिंडन' (Sindon - सिंधु की उपज) कहा?", "opts": ["मेहरगढ़ (प्राक्-हड़प्पा एवं हड़प्पा स्तर)", "कालीबंगा", "रोपड़", "बनावली"], "ans": 0, "exp": "बलूचिस्तान स्थित मेहरगढ़ से लगभग 5000 ईसा पूर्व के कपास के रेशों और बीजों के प्राचीनतम साक्ष्य मिले हैं तथा मोहनजोदड़ो से सूती वस्त्र का टुकड़ा मिला है। विश्व को सर्वप्रथम कपास की खेती का ज्ञान देने का श्रेय सिंधु सभ्यता के निवासियों को ही जाता है।"}, {"q": "वैदिक काल में प्रचलित 'ऋणत्रय' (तीन प्रकार के ऋण, जिनसे उऋण होना प्रत्येक गृहस्थ का कर्तव्य माना गया है) में निम्नलिखित में से कौन-सा सम्मिलित नहीं है?", "opts": ["देव ऋण", "ऋषि ऋण", "पितृ ऋण", "राज ऋण"], "ans": 3, "exp": "तैत्तिरीय संहिता और शतपथ ब्राह्मण के अनुसार प्रत्येक मनुष्य जन्म के साथ तीन ऋणों से बंधा होता है: 1. देव ऋण (यज्ञ-उपासना द्वारा मुक्ति), 2. ऋषि ऋण (वेदाध्ययन और ज्ञान प्रसार द्वारा मुक्ति) तथा 3. पितृ ऋण (धर्मानुकूल संतानोत्पत्ति और श्राद्ध द्वारा मुक्ति)। 'राज ऋण' इसका हिस्सा नहीं है।"}, {"q": "जैन धर्म के 'तीर्थंकरों' और उनके प्रतीक चिह्नों (लांछन) के संदर्भ में निम्नलिखित में से कौन-सा युग्म सही सुमेलित नहीं है?", "opts": ["ऋषभदेव (प्रथम) – वृषभ (बैल)", "अजितनाथ (द्वितीय) – हाथी", "पार्श्वनाथ (तेईसवें) – सर्प (फण)", "महावीर स्वामी (चौबीसवें) – अश्व (घोड़ा)"], "ans": 3, "exp": "24वें तीर्थंकर वर्धमान महावीर का प्रतीक चिह्न 'सिंह' (Lion) है, जबकि 'अश्व' (घोड़ा) तृतीय तीर्थंकर संभवनाथ का प्रतीक चिह्न है। शेष तीनों युग्म सही सुमेलित हैं।"}, {"q": "बौद्ध धर्म के किस ग्रंथ में गौतम बुद्ध के जीवन के अंतिम दिनों, कुशीनगर में महापरिनिर्वाण और उनके अस्थि-अवशेषों के आठ भागों में विभाजन का विस्तृत वर्णन मिलता है?", "opts": ["महापरिनिब्बान सुत्त (दीघ निकाय)", "धम्मपद", "विनय पिटक", "अंगुत्तर निकाय"], "ans": 0, "exp": "सुत्त पिटक के 'दीघ निकाय' के अंतर्गत संकलित 'महापरिनिब्बान सुत्त' में बुद्ध की अंतिम यात्रा, वैशाली में अंतिम वर्षावास, पावा में चुंद के यहाँ भोजन, कुशीनगर में महापरिनिर्वाण तथा आठ स्तूपों के निर्माण का सजीव विवरण है।"}, {"q": "छठी शताब्दी ईसा पूर्व के 'वत्स महाजनपद' (प्रयागराज और कौशाम्बी क्षेत्र) के किस प्रसिद्ध राजा को अवंति के शासक चंडप्रद्योत ने बंदी बना लिया था, जिसे बाद में उसकी पुत्री वासवदत्ता से प्रेम विवाह कर मुक्त कराया गया?", "opts": ["उदयन", "प्रसेनजित", "अजातशत्रु", "बिम्बिसार"], "ans": 0, "exp": "वत्स महाजनपद (राजधानी: कौशाम्बी) के पौरव वंशी राजा उदयन और अवंति की राजकुमारी वासवदत्ता की प्रणय कथा पर महाकवि भास ने प्रसिद्ध संस्कृत नाटक 'स्वप्नवासवदत्तम्' की रचना की थी।"}, {"q": "मौर्य प्रशासन में 'अर्थशास्त्र' के अनुसार 18 प्रमुख अधिकारियों ('तीर्थों') में से 'अंतपाल' (Antapala) और 'दुर्गपाल' (Durgapala) के कार्य क्रमशः क्या थे?", "opts": ["सीमावर्ती दुर्गों का रक्षक एवं देश के भीतरी दुर्गों का प्रबंधक", "राजकोष का अध्यक्ष एवं न्याय प्रमुख", "वन संपदा नियंत्रक एवं कर अधिकारी", "विदेशी राजदूत एवं गुप्तचर प्रमुख"], "ans": 0, "exp": "कौटिल्य के अर्थशास्त्र में वर्णित 18 तीर्थों में 'अंतपाल' साम्राज्य की सीमाओं पर स्थित किलों और सीमा सुरक्षा का प्रभारी था, जबकि 'दुर्गपाल' साम्राज्य के आंतरिक भागों में स्थित राजकीय किलों का अधीक्षक होता था।"}, {"q": "सम्राट अशोक के किस शिलालेख में उसने मनुष्य और पशुओं दोनों के लिए चिकित्सा व्यवस्था (अस्पताल), औषधीय जड़ी-बूटियों के रोपण तथा मार्गों के किनारे कुएँ खुदवाने और छायादार वृक्ष लगवाने का उल्लेख किया है?", "opts": ["प्रथम शिलालेख", "द्वितीय शिलालेख", "चौथा शिलालेख", "नवम शिलालेख"], "ans": 1, "exp": "अशोक के द्वितीय (2रे) वृहद शिलालेख में न केवल अपने साम्राज्य बल्कि सीमावर्ती स्वतंत्र दक्षिण भारतीय राज्यों (चोल, पांड्य, सतियपुत्र, केरलपुत्र) तथा ताम्रपर्णी (श्रीलंका) तक में मनुष्य और पशु चिकित्सा की व्यवस्था करने का उल्लेख है।"}, {"q": "प्राचीन भारत में 'पतंजलि' के महाभाष्य के अतिरिक्त किस विद्वान ने 'चन्द्रव्याकरण' की रचना की, जो बौद्ध विद्वानों के बीच अत्यंत लोकप्रिय संस्कृत व्याकरण ग्रंथ बना?", "opts": ["चन्द्रगोमिन", "हेमचंद्र", "अमरसिंह", "कात्यायन"], "ans": 0, "exp": "5वीं शताब्दी के प्रसिद्ध बौद्ध वैयाकरण चन्द्रगोमिन ने 'चन्द्रव्याकरण' की रचना की, जिसमें पाणिनि के सूत्रों को सरल और संक्षिप्त रूप में प्रस्तुत किया गया।"}, {"q": "गुप्त शासक 'कुमारगुप्त प्रथम' (महेंद्रादित्य) के शासनकाल के संदर्भ में निम्नलिखित में से कौन-सा कथन सत्य है?", "opts": ["गुप्त शासकों में सर्वाधिक अभिलेख (लगभग 18 अभिलेख) कुमारगुप्त प्रथम के प्राप्त हुए हैं तथा उन्होंने नालंदा महाविहार की स्थापना की", "उन्होंने सबसे पहले चाँदी के सिक्के चलाए", "उन्होंने हूण राजा तोरमाण को पराजित किया", "उनकी राजधानी कन्नौज थी"], "ans": 0, "exp": "कुमारगुप्त प्रथम (415–455 ई.) का शासनकाल शांति और समृद्धि का काल था। गुप्त राजाओं में सर्वाधिक अभिलेख (जैसे मंदसौर, बिलसड़, दामोदरपुर आदि) इन्हीं के हैं तथा इन्होंने ही बिहार में नालंदा विश्वविद्यालय की स्थापना की और मयूर शैली के चाँदी के सिक्के चलाए।"}, {"q": "गुप्तकालीन साहित्य में महाकवि 'भारवि' ने किस प्रसिद्ध संस्कृत महाकाव्य की रचना की, जो महाभारत के वनपर्व की कथा (अर्जुन और किरात वेशधारी शिव के युद्ध) पर आधारित है और 'बृहत्त्रयी' का प्रथम महाकाव्य माना जाता है?", "opts": ["किरातार्जुनीयम्", "शिशुपालवधम्", "नैषधीयचरितम्", "रघुवंशम्"], "ans": 0, "exp": "संस्कृत साहित्य की महाकाव्य 'बृहत्त्रयी' में तीन महाकाव्य आते हैं: 1. भारवि कृत 'किरातार्जुनीयम्', 2. माघ कृत 'शिशुपालवधम्' तथा 3. श्रीहर्ष कृत 'नैषधीयचरितम्'।"}, {"q": "हर्षवर्धन के शासनकाल में नालंदा विश्वविद्यालय के भरण-पोषण (खर्च) के लिए सम्राट हर्ष ने कितने गाँवों का राजस्व दान में दिया था, जिसका उल्लेख ह्वेनसांग ने किया है?", "opts": ["50 गाँव", "100 गाँव (बाद में बढ़ाकर 200 गाँव)", "500 गाँव", "25 गाँव"], "ans": 1, "exp": "चीनी यात्री ह्वेनसांग और उसके जीवनीकार ह्विली के अनुसार सम्राट हर्षवर्धन ने नालंदा महाविहार के भिक्षुओं के भोजन, वस्त्र और शैक्षणिक व्यय के लिए 100 गाँवों (इत्सिंग के अनुसार 200 गाँवों) की आय स्थायी रूप से दान कर दी थी।"}, {"q": "दक्षिण भारत के चोल मंदिरों की वास्तुकला की सबसे विशिष्ट विशेषता 'विमान' (Vimana) और 'गोपुरम' (Gopuram) क्या थे?", "opts": ["विमान: गर्भगृह के ऊपर निर्मित बहुमंजिला पिरामिडनुमा शिखर; गोपुरम: मंदिर परिसर के विशाल अलंकृत प्रवेश द्वार", "विमान: मंदिर का जलाशय; गोपुरम: यज्ञ वेदी", "विमान: नृत्य मंडप; गोपुरम: पुजारियों का निवास", "विमान: मुख्य मूर्ति; गोपुरम: ध्वज स्तंभ"], "ans": 0, "exp": "द्रविड़ स्थापत्य कला में मुख्य गर्भगृह के ऊपर बने ऊँचे पिरामिडनुमा शिखर को 'विमान' (जैसे तंजौर के बृहदीश्वर मंदिर का विमान) तथा चहारदीवारी के भव्य प्रवेश द्वारों को 'गोपुरम' कहा जाता है।"}, {"q": "दिल्ली सल्तनत में 'इल्तुतमिश' द्वारा निर्मित प्रमुख स्थापत्य कृतियों में निम्नलिखित में से कौन-सी सम्मिलित नहीं है?", "opts": ["कुतुबमीनार की शेष तीन मंजिलों का निर्माण पूरा कराना", "सुल्तानगढ़ी का मकबरा (भारत में तुर्कों द्वारा निर्मित प्रथम मकबरा)", "हौज-ए-शम्सी और शम्सी ईदगाह (बदायूँ)", "अलाई दरवाजा (दिल्ली)"], "ans": 3, "exp": "दिल्ली के 'अलाई दरवाजा' का निर्माण अलाउद्दीन खिलजी ने 1311 ई. में करवाया था। इल्तुतमिश ने अपने पुत्र नासिरुद्दीन महमूद की स्मृति में भारत का पहला मकबरा 'सुल्तानगढ़ी' (1231 ई.) बनवाया और कुतुबमीनार को पूर्ण कराया।"}, {"q": "सुल्तान गयासुद्दीन बलबन ने राजत्व के सिद्धांत को ऊँचा उठाने के लिए स्वयं को किस प्रसिद्ध पौराणिक ईरानी (तुर्क) नायक का वंशज घोषित किया, जिसका उल्लेख फिरदौसी के 'शाहनामा' में मिलता है?", "opts": ["अफरासियाब", "रुस्तम", "सोहराब", "कैखुसरो"], "ans": 0, "exp": "बलबन ने अपने दरबार की कुलीनता और रक्त की शुद्धता पर बल देते हुए स्वयं को फिरदौसी के 'शाहनामा' में वर्णित महान तुर्क योद्धा 'अफरासियाब' का वंशज घोषित किया और निम्न कुल के व्यक्तियों से मिलना बंद कर दिया।"}, {"q": "मुहम्मद बिन तुगलक ने अपने शासनकाल के अंतिम वर्षों में विद्रोहों को दबाने के लिए गुजरात और सिंध (थट्टा) का अभियान किया। मार्च 1351 में थट्टा के निकट सुल्तान की मृत्यु पर किस इतिहासकार ने लिखा—'अंततः सुल्तान को प्रजा से और प्रजा को सुल्तान से मुक्ति मिल गई'?", "opts": ["अब्दुल कादिर बदायूँनी", "जियाउद्दीन बरनी", "इब्नबतूता", "अमीर खुसरो"], "ans": 0, "exp": "मुगलकालीन इतिहासकार अब्दुल कादिर बदायूँनी ने अपनी पुस्तक 'मुंतखब-उत-तवारीख' में मुहम्मद बिन तुगलक की विरोधाभासी नीतियों और 1351 ई. में थट्टा (सिंध) में उनकी मृत्यु पर यह प्रसिद्ध टिप्पणी लिखी थी।"}, {"q": "विजयनगर साम्राज्य के 'तुलुव वंश' के संस्थापक कौन थे, जिनके पुत्र महान शासक कृष्णदेवराय थे?", "opts": ["वीर नरसिंह", "नरसा नायक", "सालुव नरसिंह", "तिरुमल"], "ans": 0, "exp": "नरसा नायक के पुत्र 'वीर नरसिंह' ने 1505 ई. में सालुव वंश के अंतिम शासक इम्माडि नरसिंह की हत्या कर विजयनगर में तीसरे राजवंश 'तुलुव वंश' की स्थापना की। 1509 ई. में उनके अनुज कृष्णदेवराय शासक बने।"}, {"q": "भक्ति आंदोलन के किस संत ने 'द्वैताद्वैत' (भेदाभेद) दर्शन का प्रतिपादन किया तथा राधा-कृष्ण की युगल उपासना ('सनकादि संप्रदाय') को लोकप्रिय बनाया?", "opts": ["निम्बार्काचार्य", "रामानुजाचार्य", "वल्लभाचार्य", "माधवाचार्य"], "ans": 0, "exp": "दक्षिण भारत (बेल्लारी) में जन्मे और वृंदावन को अपनी कर्मभूमि बनाने वाले निम्बार्काचार्य ने 'द्वैताद्वैतवाद' (भेदाभेद) दर्शन प्रस्तुत किया और 'सनक संप्रदाय' (निम्बार्क संप्रदाय) की स्थापना की।"}, {"q": "शेरशाह सूरी ने अपने 5 वर्षों के संक्षिप्त शासनकाल (1540–1545 ई.) में यातायात और संचार व्यवस्था को सुदृढ़ करने के लिए चार प्रमुख सड़कों का निर्माण कराया, जिनमें सबसे लंबी सड़क 'सड़क-ए-आजम' (जिसे बाद में अंग्रेजों ने ग्रैंड ट्रंक रोड कहा) कहाँ से कहाँ तक जाती थी?", "opts": ["सोनारगाँव (बंगाल) से पेशावर (सिंधु नदी) तक", "आगरा से बुरहानपुर तक", "आगरा से जोधपुर व चित्तौड़ तक", "लाहौर से मुल्तान तक"], "ans": 0, "exp": "शेरशाह सूरी द्वारा निर्मित 'सड़क-ए-आजम' पूर्वी बंगाल के सोनारगाँव से शुरू होकर आगरा, दिल्ली और लाहौर होते हुए पश्चिमोत्तर में पेशावर तक जाती थी। उन्होंने यात्रियों की सुविधा हेतु प्रत्येक दो कोस (लगभग 8 किमी) पर 'सरायों' का निर्माण कराया, जिन्हें कानूनगो ने 'साम्राज्य की धमनियाँ' कहा है।"}, {"q": "मुगल सम्राट अकबर के शासनकाल में 'टोडरमल' के नेतृत्व में भू-राजस्व सुधारों के अंतर्गत भूमि को उर्वरता के आधार पर कितने वर्गों में विभाजित किया गया था?", "opts": ["चार वर्गों में (पोलज, परती, चाचर और बंजर)", "दो वर्गों में (सिंचित और असिंचित)", "तीन वर्गों में (उत्तम, मध्यम और निम्न)", "पाँच वर्गों में"], "ans": 0, "exp": "आइन-ए-अकबरी के अनुसार भूमि को चार भागों में बांटा गया था: 1. पोलज (जिस पर प्रतिवर्ष खेती होती थी), 2. परती या परौती (उर्वरता पाने के लिए 1–2 वर्ष खाली छोड़ी गई भूमि), 3. चाचर (3–4 वर्ष खाली रही भूमि) तथा 4. बंजर (5 वर्ष या अधिक से बिना जोती गई भूमि)।"}, {"q": "मुगल काल में 'तख्त-ए-ताऊस' (मयूर सिंहासन) का निर्माण किस मुगल बादशाह ने करवाया था और इसके प्रमुख शिल्पकार कौन थे?", "opts": ["शाहजहाँ; बेबादल खान", "अकबर; उस्ताद अहमद लाहौरी", "जहाँगीर; अबुल हसन", "औरंगजेब; मंसूर"], "ans": 0, "exp": "मुगल सम्राट शाहजहाँ ने रत्नजड़ित मयूर सिंहासन (तख्त-ए-ताऊस) का निर्माण मुख्य शिल्पकार 'बेबादल खान' के निर्देशन में करवाया था, जिसमें विश्व प्रसिद्ध कोहिनूर हीरा भी जड़ा गया था।"}, {"q": "1674 ई. में रायगढ़ के किले में छत्रपति शिवाजी का वैदिक रीति से राज्याभिषेक किस प्रसिद्ध काशी के विद्वान पंडित ने संपन्न कराया था?", "opts": ["गंगाभट्ट (विश्वेश्वर भट्ट)", "निश्चलपुरी गोस्वामी", "समर्थ रामदास", "मोरोपंत पिंगले"], "ans": 0, "exp": "6 जून 1674 को रायगढ़ दुर्ग में काशी के महान शास्त्रज्ञ पंडित गंगाभट्ट ने शिवाजी का भव्य राज्याभिषेक संपन्न कराया, जिसके बाद शिवाजी ने 'छत्रपति' और 'हेंदव धर्मोद्धारक' की उपाधि धारण की। बाद में सितंबर 1674 में तांत्रिक विधि से निश्चलपुरी गोस्वामी ने पुनः राज्याभिषेक किया।"}, {"q": "1773 के 'रेगुलेटिंग एक्ट' की कमियों को दूर करने के लिए ब्रिटिश संसद द्वारा पारित 'संशोधनात्मक अधिनियम, 1781' (Act of Settlement, 1781) का मुख्य उद्देश्य क्या था?", "opts": ["गवर्नर-जनरल एवं उसकी परिषद तथा कलकत्ता के सर्वोच्च न्यायालय (Supreme Court) के क्षेत्राधिकारों को स्पष्ट रूप से परिभाषित एवं पृथक करना", "कंपनी का शासन समाप्त करना", "बंगाल में स्थायी बंदोबस्त लागू करना", "दिल्ली को राजधानी बनाना"], "ans": 0, "exp": "1773 के एक्ट में गवर्नर-जनरल परिषद और सुप्रीम कोर्ट की शक्तियों के बीच टकराव उत्पन्न हो गया था। 1781 के 'एक्ट ऑफ सेटलमेंट' ने गवर्नर-जनरल परिषद और राजस्व मामलों को सर्वोच्च न्यायालय के अधिकार क्षेत्र से बाहर कर दिया।"}, {"q": "1809 ई. में महाराजा रणजीत सिंह और ब्रिटिश ईस्ट इंडिया कंपनी (चार्ल्स मेटकाफ) के मध्य हुई 'अमृतसर की संधि' में दोनों राज्यों की सीमा किस नदी को निर्धारित किया गया?", "opts": ["सतलुज नदी", "रावी नदी", "सिंधु नदी", "व्यास नदी"], "ans": 0, "exp": "25 अप्रैल 1809 को महाराजा रणजीत सिंह और लॉर्ड मिंटो के दूत चार्ल्स मेटकाफ के बीच 'अमृतसर की संधि' हुई, जिसके तहत 'सतलुज नदी' को सिख राज्य और ब्रिटिश साम्राज्य की पूर्वी सीमा तय किया गया तथा रणजीत सिंह को सतलुज के उत्तर-पश्चिम में विस्तार की छूट मिली।"}, {"q": "1833 के चार्टर अधिनियम की किस धारा (Section) में यह ऐतिहासिक प्रावधान किया गया कि 'धर्म, जन्मस्थान, वंश या रंग के आधार पर किसी भी भारतीय को कंपनी के अधीन किसी पद या सेवा से वंचित नहीं किया जाएगा'?", "opts": ["धारा 87 (Section 87)", "धारा 13", "धारा 53", "धारा 101"], "ans": 0, "exp": "1833 के चार्टर एक्ट की 'धारा 87' में योग्यता को ही सरकारी सेवाओं का आधार बनाने की घोषणा की गई, जो आगे चलकर भारत के संवैधानिक विकास में समानता के सिद्धांत का आधार बनी।"}, {"q": "1857 के विद्रोह के दौरान ब्रिटिश सरकार द्वारा 'रानी लक्ष्मीबाई' की वीरता पर किस अंग्रेज सेनापति ने कहा था—'यहाँ सोई हुई महिला विद्रोहियों में एकमात्र मर्द (अकेली पुरुष) थी'?", "opts": ["जनरल सर ह्यूरोज", "सर कॉलिन कैम्पबेल", "जनरल नील", "जॉन निकोलसन"], "ans": 0, "exp": "झाँसी और ग्वालियर में रानी लक्ष्मीबाई के अदम्य साहस और रणकौशल का सामना करने वाले ब्रिटिश कमांडर जनरल ह्यूरोज ने 17 जून 1858 को कोटा की सराय (ग्वालियर) में रानी के बलिदान के बाद यह श्रद्धांजलि दी थी।"}, {"q": "1875 ई. में स्थापित 'आर्य समाज' का मुख्यालय 1877 ई. में बम्बई से किस शहर में स्थानांतरित किया गया था, जहाँ से इसका सर्वाधिक विस्तार उत्तर भारत में हुआ?", "opts": ["लाहौर", "दिल्ली", "अजमेर", "हरिद्वार"], "ans": 0, "exp": "स्वामी दयानंद सरस्वती ने 1875 ई. में बम्बई में आर्य समाज की स्थापना की और 1877 ई. में इसका मुख्यालय 'लाहौर' में स्थापित किया, जहाँ आर्य समाज के सिद्धांतों को अंतिम रूप दिया गया।"}, {"q": "1885 ई. में भारतीय राष्ट्रीय कांग्रेस की स्थापना के समय भारत के वायसराय लॉर्ड डफरिन ने कांग्रेस का उपहास उड़ाते हुए उसे किस शब्दावली से संबोधित किया था?", "opts": ["सूक्ष्मदर्शी अल्पसंख्यकों (Microscopic Minority) का प्रतिनिधित्व करने वाली संस्था", "एक देशद्रोही संगठन", "लड़खड़ाती हुई संस्था", "केवल किसानों की भीड़"], "ans": 0, "exp": "प्रारंभ में लॉर्ड डफरिन ने कांग्रेस को 'सेफ्टी वाल्व' के रूप में देखा था, किंतु जब कांग्रेस ने ब्रिटिश नीतियों की आलोचना शुरू की, तो डफरिन ने 1888 में इसे जनता के 'एक सूक्ष्मदर्शी अल्पसंख्यक वर्ग' का प्रतिनिधि कहकर खारिज करने का प्रयास किया।"}, {"q": "1905 के बंगाल विभाजन के विरोध में स्वदेशी आंदोलन के दौरान रवींद्रनाथ टैगोर ने किस नवीन संस्था की स्थापना की थी, जो बाद में 1921 ई. में 'विश्वभारती विश्वविद्यालय' बनी?", "opts": ["शांतिनिकेतन (ब्रह्मचर्याश्रम)", "बंगाल नेशनल कॉलेज", "हिंदू कॉलेज", "इंडियन सोसाइटी ऑफ ओरिएंटल आर्ट"], "ans": 0, "exp": "गुरुदेव रवींद्रनाथ टैगोर ने 1901 ई. में बोलपुर (पश्चिम बंगाल) में 'शांतिनिकेतन' आश्रम विद्यालय की स्थापना की, जो स्वदेशी शिक्षा का आदर्श केंद्र बना और 1921 ई. में इसे 'विश्वभारती' अंतरराष्ट्रीय विश्वविद्यालय का रूप दिया गया।"}, {"q": "1908 ई. में 'इंडियन सोशियोलॉजिस्ट' पत्रिका के संपादक तथा लंदन में 'इंडिया हाउस' के संस्थापक कौन थे, जिन्होंने भारतीय छात्रों को क्रांतिकारी राष्ट्रवाद के लिए प्रेरित किया?", "opts": ["श्यामजी कृष्ण वर्मा", "लाला हरदयाल", "मदनलाल ढींगरा", "वीरेंद्रनाथ चट्टोपाध्याय"], "ans": 0, "exp": "गुजरात के कच्छ (मांडवी) में जन्मे श्यामजी कृष्ण वर्मा ने 1905 ई. में लंदन में 'इंडियन होमरूल सोसाइटी' और 'इंडिया हाउस' की स्थापना की तथा 'द इंडियन सोशियोलॉजिस्ट' समाचार पत्र का प्रकाशन किया। वी.डी. सावरकर, मदनलाल ढींगरा और लाला हरदयाल इंडिया हाउस के प्रमुख सदस्य थे।"}, {"q": "1916 ई. के 'लखनऊ अधिवेशन' में बाल गंगाधर तिलक ने किस ऐतिहासिक नारे का उद्घोष किया था, जो भारतीय स्वतंत्रता संग्राम का अमर मंत्र बन गया?", "opts": ["स्वराज मेरा जन्मसिद्ध अधिकार है और मैं इसे लेकर रहूँगा", "तुम मुझे खून दो, मैं तुम्हें आजादी दूँगा", "करो या मरो", "जय जवान, जय किसान"], "ans": 0, "exp": "1916 ई. के लखनऊ कांग्रेस अधिवेशन में लोकमान्य बाल गंगाधर तिलक ने ऐतिहासिक गर्जना की—'स्वराज मेरा जन्मसिद्ध अधिकार है और मैं इसे लेकर रहूँगा' (Swaraj is my birthright and I shall have it)।"}, {"q": "1919 ई. के जलियाँवाला बाग हत्याकांड के पश्चात वायसराय की कार्यकारिणी परिषद (Viceroy's Executive Council) की सदस्यता से किस भारतीय सदस्य ने विरोध स्वरूप त्यागपत्र दे दिया था?", "opts": ["सर शंकरन नायर (C. Sankaran Nair)", "तेज बहादुर सप्रू", "सत्येंद्र प्रसन्न सिन्हा", "एम.आर. जयकर"], "ans": 0, "exp": "पंजाब में मार्शल लॉ के अत्याचारों और जलियाँवाला बाग नरसंहार के विरोध में सर सी. शंकरन नायर ने वायसराय लॉर्ड चेम्सफोर्ड की कार्यकारिणी परिषद से इस्तीफा दे दिया था।"}, {"q": "1922 ई. के कांग्रेस के 'गया अधिवेशन' में विधान परिषदों में प्रवेश ('परिवर्तनवादी' बनाम 'अपरिवर्तनवादी') के प्रश्न पर मतभेद होने के समय कांग्रेस के अध्यक्ष कौन थे?", "opts": ["चित्तरंजन दास (सी.आर. दास)", "मोतीलाल नेहरू", "हकीम अजमल खान", "डॉ. राजेंद्र प्रसाद"], "ans": 0, "exp": "दिसंबर 1922 के गया अधिवेशन की अध्यक्षता चित्तरंजन दास ने की थी। जब राजगोपालाचारी और वल्लभभाई पटेल जैसे 'अपरिवर्तनवादियों' ने विधान परिषदों में प्रवेश का प्रस्ताव अस्वीकार कर दिया, तो सी.आर. दास ने अध्यक्ष पद से त्यागपत्र देकर 1 जनवरी 1923 को मोतीलाल नेहरू के साथ 'स्वराज पार्टी' बनाई।"}, {"q": "1928 ई. में 'हिंदुस्तान सोशलिस्ट रिपब्लिकन एसोसिएशन' (HSRA) के क्रांतिकारियों भगत सिंह, चंद्रशेखर आजाद और राजगुरु ने लाला लाजपत राय पर लाठीचार्ज करने वाले किस ब्रिटिश पुलिस अधिकारी की लाहौर में गोली मारकर हत्या की थी?", "opts": ["जे.पी. सांडर्स (सहायक पुलिस अधीक्षक)", "जेम्स स्कॉट (पुलिस अधीक्षक)", "जनरल रेजिनाल्ड डायर", "कर्जन वायली"], "ans": 0, "exp": "17 दिसंबर 1928 को लाहौर में क्रांतिकारियों का निशाना पुलिस अधीक्षक जेम्स स्कॉट था, किंतु पहचान में चूक होने के कारण सहायक पुलिस अधीक्षक जॉन प्वाइंट्ज़ सांडर्स (J.P. Saunders) मारा गया। इसे ही 'लाहौर षड्यंत्र केस' कहा गया।"}, {"q": "23 मार्च 1931 को लाहौर सेंट्रल जेल में किन तीन अमर शहीदों को एक साथ फाँसी दी गई थी, जिसकी स्मृति में प्रतिवर्ष 23 मार्च को 'शहीद दिवस' मनाया जाता है?", "opts": ["भगत सिंह, सुखदेव और राजगुरु", "रामप्रसाद बिस्मिल, अशफाकउल्ला खान और रोशन सिंह", "खुदीराम बोस, प्रफुल्ल चाकी और सूर्य सेन", "चंद्रशेखर आजाद, भगत सिंह और बटुकेश्वर दत्त"], "ans": 0, "exp": "लाहौर षड्यंत्र केस में विशेष न्यायाधिकरण के फैसले के बाद निर्धारित तिथि 24 मार्च से एक दिन पहले ही 23 मार्च 1931 की शाम को भगत सिंह, सुखदेव थापर और शिवराम राजगुरु को लाहौर जेल में फाँसी दी गई।"}, {"q": "1935 ई. के भारत सरकार अधिनियम के तहत 'अखिल भारतीय संघ' (All India Federation) अस्तित्व में क्यों नहीं आ सका?", "opts": ["क्योंकि देसी रियासतों ने इस संघ में शामिल होने के लिए सहमति पत्र (Instrument of Accession) पर हस्ताक्षर नहीं किए", "क्योंकि ब्रिटिश संसद ने इसे रद्द कर दिया था", "क्योंकि द्वितीय विश्व युद्ध 1935 में शुरू हो गया था", "क्योंकि गांधीजी ने इसका समर्थन किया था"], "ans": 0, "exp": "1935 के अधिनियम के तहत संघ का गठन तभी संभव था जब देसी रियासतों की कम से कम आधी जनसंख्या वाले राज्य संघ में शामिल हों, किंतु रियासतों के राजाओं ने अपनी संप्रभुता कम होने के डर से इसमें शामिल होने से मना कर दिया।"}, {"q": "1940 ई. में मुस्लिम लीग के किस अधिवेशन में पहली बार 'पृथक मुस्लिम राष्ट्र (पाकिस्तान प्रस्ताव)' का औपचारिक प्रस्ताव पारित किया गया था, जिसका प्रारूप सिकंदर हयात खान ने तैयार किया और फजलुल हक ने प्रस्तुत किया?", "opts": ["लाहौर अधिवेशन (मार्च 1940)", "इलाहाबाद अधिवेशन (1930)", "कराची अधिवेशन (1943)", "लखनऊ अधिवेशन (1937)"], "ans": 0, "exp": "22–24 मार्च 1940 को मुहम्मद अली जिन्ना की अध्यक्षता में आयोजित मुस्लिम लीग के लाहौर अधिवेशन में 'द्वि-राष्ट्र सिद्धांत' के आधार पर स्वतंत्र मुस्लिम राज्यों के निर्माण का ऐतिहासिक प्रस्ताव पारित किया गया।"}, {"q": "1942 ई. में 'आजाद हिंद फौज' (Indian National Army - INA) के गठन का प्रथम विचार किस भारतीय सैन्य अधिकारी के मन में आया था, जिन्होंने मलाया में जापानी सेना के समक्ष आत्मसमर्पण करने वाले भारतीय युद्धबंदियों को संगठित किया?", "opts": ["कैप्टन मोहन सिंह", "सुभाष चंद्र बोस", "शाहनवाज खान", "प्रीतम सिंह"], "ans": 0, "exp": "ब्रिटिश भारतीय सेना की 1/14 पंजाब रेजिमेंट के अधिकारी कैप्टन मोहन सिंह ने दिसंबर 1941 में जापानी मेजर फुजिवारा और ज्ञानी प्रीतम सिंह के सहयोग से भारतीय युद्धबंदियों को मिलाकर 'आजाद हिंद फौज' (INA) की प्रथम डिवीजन का गठन किया। बाद में जुलाई 1943 में रासबिहारी बोस ने इसकी कमान नेताजी सुभाष चंद्र बोस को सौंपी।"}, {"q": "1946 ई. में संविधान सभा की प्रमुख समितियों और उनके अध्यक्षों के युग्मों में से कौन-सा सही सुमेलित नहीं है?", "opts": ["प्रारूप समिति (Drafting Committee) – डॉ. बी.आर. अम्बेडकर", "संघ शक्ति समिति – पं. जवाहरलाल नेहरू", "प्रांतीय संविधान समिति – सरदार वल्लभभाई पटेल", "संचालन समिति – आचार्य जे.बी. कृपलानी"], "ans": 3, "exp": "संविधान सभा की 'संचालन समिति' (Steering Committee) और 'प्रक्रिया नियम समिति' के अध्यक्ष 'डॉ. राजेंद्र प्रसाद' थे, जबकि आचार्य जे.बी. कृपलानी 'मौलिक अधिकार उप-समिति' के अध्यक्ष थे। शेष तीनों युग्म पूर्णतः सही सुमेलित हैं।"}, {"q": "भारतीय ज्ञान परंपरा के अंतर्गत 'षोडश महाजनपदों' में से किस महाजनपद की राजधानी 'कौशाम्बी' थी, जो बौद्ध और जैन दोनों धर्मों का प्रसिद्ध केंद्र था?", "opts": ["वत्स", "कोशल", "मगध", "कुरु"], "ans": 0, "exp": "यमुना नदी के तट पर स्थित कौशाम्बी 'वत्स महाजनपद' की राजधानी थी, जहाँ उदयन के शासनकाल में बौद्ध भिक्षु पिंडोला भारद्वाज ने उदयन को बौद्ध धर्म में दीक्षित किया था।"}, {"q": "प्राचीन भारतीय चिकित्सा एवं रसायन विज्ञान परंपरा में किस आचार्य को 'भारतीय रसायन शास्त्र (Indian Alchemy & Metallurgy) का जनक' माना जाता है, जिन्होंने 'रसरत्नाकर' ग्रंथ की रचना की?", "opts": ["नागार्जुन", "चरक", "सुश्रुत", "वराहमिहिर"], "ans": 0, "exp": "बौद्ध दार्शनिक एवं वैज्ञानिक आचार्य नागार्जुन ने धातुकर्म और रसायन विज्ञान पर 'रसरत्नाकर' नामक ग्रंथ लिखा, जिसमें पारे (Mercury) के भस्म बनाने और धातुओं के शोधन की विधियों का वर्णन है।"}, {"q": "सिंधु घाटी सभ्यता में किस स्थान से 'शतरंज (Chess) के समान खेल का बोर्ड', 'दिशा सूचक यंत्र (कुतुबनुमा)' तथा 'फारस की खाड़ी की बटन जैसी मुहर' के साक्ष्य प्राप्त हुए हैं?", "opts": ["लोथल", "हड़प्पा", "कालीबंगा", "धौलावीरा"], "ans": 0, "exp": "प्रमुख बंदरगाह नगर लोथल से फारस की खाड़ी की गोलाकार मुहरें, मम्मी का मॉडल, चक्की के दो पाट, शतरंज के समान बिसात और हाथीदाँत का पैमाना (Scale) प्राप्त हुआ है।"}, {"q": "गुप्त काल में निर्मित 'उदयगिरि की गुफाएँ' (विदिशा, मध्य प्रदेश) किस धर्म से संबंधित हैं और यहाँ किस गुप्त सम्राट के सेनापति वीरसेन शैव का अभिलेख प्राप्त हुआ है?", "opts": ["हिंदू (वैष्णव एवं शैव) एवं जैन धर्म; चंद्रगुप्त द्वितीय 'विक्रमादित्य'", "केवल बौद्ध धर्म; समुद्रगुप्त", "आजीवक संप्रदाय; स्कंदगुप्त", "सिख धर्म; कुमारगुप्त"], "ans": 0, "exp": "विदिशा के निकट उदयगिरि की शैलकृत गुफाओं (विशेषतः गुफा संख्या 5 में भगवान विष्णु के वराह अवतार की विशाल प्रतिमा) का निर्माण चंद्रगुप्त द्वितीय के शासनकाल में हुआ। उनके संधिविग्रहिक (विदेश मंत्री) वीरसेन शैव ने यहाँ शिव गुफा का निर्माण कराया था।"}, {"q": "दिल्ली सल्तनत में 'सिकंदर लोदी' ने अपनी राजधानी दिल्ली से आगरा क्यों स्थानांतरित की थी?", "opts": ["राजस्थान के राजपूत शासकों, मालवा तथा पूर्वी भारत (जौनपुर व बंगाल) पर प्रभावी सैन्य एवं प्रशासनिक नियंत्रण रखने के लिए", "दिल्ली में प्लेग फैलने के कारण", "सिंधु नदी के मार्ग से व्यापार करने के लिए", "मंगोल आक्रमण के भय से"], "ans": 0, "exp": "सिकंदर लोदी ने 1504 ई. में आगरा की स्थापना की और 1506 ई. में उसे राजधानी बनाया ताकि वह बयाना, धौलपुर, ग्वालियर और राजस्थान के शासकों पर सीधा नियंत्रण रख सके।"}, {"q": "मुगल काल में 'अकबर' द्वारा प्रारंभ की गई 'सुलह-ए-कुल' (सर्वत्र शांति एवं सार्वभौमिक सहिष्णुता) की नीति के वैचारिक प्रतिपादक कौन थे?", "opts": ["अबुल फजल एवं शेख मुबारक", "अब्दुल कादिर बदायूँनी", "मुल्ला दो प्याजा", "शेख अहमद सरहिंदी"], "ans": 0, "exp": "शेख मुबारक और उनके पुत्र अबुल फजल ने 'सुलह-ए-कुल' की अवधारणा को दार्शनिक स्वरूप दिया, जिसका अर्थ था—सभी धर्मों और संप्रदायों के प्रति समान सम्मान, न्याय और शांतिपूर्ण सह-अस्तित्व, जहाँ राजा ईश्वर की छाया ('जिल्ल-ए-इलाही') होकर बिना भेदभाव के प्रजा की रक्षा करे।"}, {"q": "1784 ई. में कलकत्ता में 'एशियाटिक सोसाइटी ऑफ बंगाल' (Asiatic Society of Bengal) की स्थापना किस ब्रिटिश प्राच्यविद् ने की थी, जिन्होंने अभिज्ञानशाकुंतलम् और भगवद्गीता के अंग्रेजी अनुवाद को प्रोत्साहित किया?", "opts": ["सर विलियम जोन्स", "चार्ल्स विल्किंस", "जेम्स प्रिंसेप", "मैक्स मूलर"], "ans": 0, "exp": "कलकत्ता सुप्रीम कोर्ट के न्यायाधीश सर विलियम जोन्स ने 15 जनवरी 1784 को वारेन हेस्टिंग्स के सहयोग से 'एशियाटिक सोसाइटी ऑफ बंगाल' की स्थापना की। चार्ल्स विल्किंस ने भगवद्गीता का तथा विलियम जोन्स ने अभिज्ञानशाकुंतलम् और मनुस्मृति का अंग्रेजी अनुवाद किया।"}, {"q": "1857 के विद्रोह के दौरान 'असम' में विद्रोह का नेतृत्व किसने किया था, जिन्होंने अहोम राजकुमार कंदर्पेश्वर सिंह को राजा घोषित करने का प्रयास किया और जिन्हें 1858 में फाँसी दी गई?", "opts": ["दीवान मनीराम दत्त", "तीरत सिंह", "गोमधर कुँवर", "रानी गाइदिनल्यू"], "ans": 0, "exp": "असम के प्रसिद्ध देशभक्त एवं चाय बागान उद्यमी दीवान मनीराम दत्त ने 1857 के विद्रोह का नेतृत्व किया और अहोम राजवंश की पुनर्स्थापना का प्रयास किया। फरवरी 1858 में जोरहाट में उन्हें सार्वजनिक रूप से फाँसी दे दी गई।"}, {"q": "1920 के दशक में केरल के 'वाइकोम सत्याग्रह' (Vaikom Satyagraha, 1924–25) का मुख्य उद्देश्य क्या था?", "opts": ["त्रावणकोर के वाइकोम मंदिर के चारों ओर की सड़कों पर निम्न जातियों (एझवा और पुलैया) के चलने और मंदिर प्रवेश के नागरिक अधिकार की प्राप्ति", "नमक कर समाप्त करना", "अंग्रेजी शराब की दुकानों पर धरना देना", "विदेशी वस्त्रों का बहिष्कार"], "ans": 0, "exp": "1924–25 में केरल में के. केलप्पन, टी.के. माधवन और पेरियार (ई.वी. रामास्वामी नायकर) के नेतृत्व में अस्पृश्यता और मंदिर मार्ग निषेध के विरुद्ध अहिंसक 'वाइकोम सत्याग्रह' चलाया गया, जिसे महात्मा गांधी ने भी समर्थन दिया।"}, {"q": "भारतीय स्वतंत्रता आंदोलन के दौरान किसने कहा था—'हमारी प्रणाली एक स्पंज की तरह काम करती है जो गंगा के किनारों से सभी अच्छी चीजों को सोख लेती है और टेम्स नदी के किनारों पर निचोड़ देती है'?", "opts": ["जॉन सुलिवन (मद्रास राजस्व बोर्ड के अध्यक्ष)", "दादाभाई नौरोजी", "आर.सी. दत्त", "महादेव गोविंद रानाडे"], "ans": 0, "exp": "ब्रिटिश अधिकारी जॉन सुलिवन ने स्वयं ब्रिटिश औपनिवेशिक आर्थिक शोषण (धन के निष्कासन) की वास्तविकता स्वीकार करते हुए गंगा और टेम्स नदियों का यह प्रसिद्ध उदाहरण दिया था।"}];
+        let userAnswers = new Array(quizData.length).fill(null);
+        let isSubmitted = false;
+        let timeRemaining = 60 * 60;
+        let timerInterval;
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                if (timeRemaining <= 0) {
+                    clearInterval(timerInterval);
+                    if (!isSubmitted) submitTest();
+                    return;
+                }
+                timeRemaining--;
+                const mins = Math.floor(timeRemaining / 60);
+                const secs = timeRemaining % 60;
+                document.getElementById('timerDisplay').textContent =
+                    `समय: ${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+            }, 1000);
+        }
+
+        function renderQuiz() {
+            const qContainer = document.getElementById('questionsContainer');
+            const pGrid = document.getElementById('paletteGrid');
+            qContainer.innerHTML = '';
+            pGrid.innerHTML = '';
+
+            const optLetters = ['A', 'B', 'C', 'D'];
+
+            quizData.forEach((item, index) => {
+                const palBtn = document.createElement('button');
+                palBtn.className = 'pal-btn';
+                palBtn.id = `pal-${index}`;
+                palBtn.textContent = index + 1;
+                palBtn.onclick = () => {
+                    document.getElementById(`q-card-${index}`).scrollIntoView({ behavior: 'smooth' });
+                };
+                pGrid.appendChild(palBtn);
+
+                const card = document.createElement('div');
+                card.className = 'q-card';
+                card.id = `q-card-${index}`;
+
+                let optionsHtml = '';
+                item.opts.forEach((opt, optIdx) => {
+                    optionsHtml += `
+                        <label class="opt-label" id="opt-label-${index}-${optIdx}">
+                            <input type="radio" name="q_${index}" value="${optIdx}" onchange="selectOption(${index}, ${optIdx})">
+                            <span><strong>(${optLetters[optIdx]})</strong> ${opt}</span>
+                        </label>
+                    `;
+                });
+
+                card.innerHTML = `
+                    <div class="q-header">
+                        <span class="q-badge">प्रश्न ${index + 1}</span>
+                        <span class="q-marks">+2.00 / -0.66 अंक</span>
+                    </div>
+                    <div class="q-text">${item.q}</div>
+                    <div class="options-list">${optionsHtml}</div>
+                    <div class="explanation-box" id="exp-${index}">
+                        <span class="explanation-title">सही उत्तर: (${optLetters[item.ans]}) | विस्तृत व्याख्या:</span>
+                        ${item.exp}
+                    </div>
+                `;
+                qContainer.appendChild(card);
+            });
+        }
+
+        function selectOption(qIndex, optIndex) {
+            if (isSubmitted) return;
+            userAnswers[qIndex] = optIndex;
+            const palBtn = document.getElementById(`pal-${qIndex}`);
+            palBtn.classList.add('attempted');
+            const attemptedTotal = userAnswers.filter(v => v !== null).length;
+            document.getElementById('attemptedCounter').textContent = `${attemptedTotal} / ${quizData.length}`;
+        }
+
+        function submitTest() {
+            if (isSubmitted) return;
+            isSubmitted = true;
+            clearInterval(timerInterval);
+
+            let correct = 0;
+            let wrong = 0;
+            let unattempted = 0;
+
+            quizData.forEach((item, index) => {
+                const selected = userAnswers[index];
+                const palBtn = document.getElementById(`pal-${index}`);
+                const expBox = document.getElementById(`exp-${index}`);
+                expBox.style.display = 'block';
+
+                const inputs = document.querySelectorAll(`input[name="q_${index}"]`);
+                inputs.forEach(inp => inp.disabled = true);
+
+                const correctLabel = document.getElementById(`opt-label-${index}-${item.ans}`);
+                correctLabel.classList.add('opt-correct');
+
+                if (selected === null) {
+                    unattempted++;
+                } else if (selected === item.ans) {
+                    correct++;
+                    palBtn.classList.add('correct-pal');
+                } else {
+                    wrong++;
+                    const wrongLabel = document.getElementById(`opt-label-${index}-${selected}`);
+                    wrongLabel.classList.add('opt-wrong');
+                    palBtn.classList.add('wrong-pal');
+                }
+            });
+
+            const rawScore = (correct * 2.0) - (wrong * 0.66);
+            const finalScore = rawScore.toFixed(2);
+            const attempted = correct + wrong;
+            const accuracy = attempted > 0 ? ((correct / attempted) * 100).toFixed(1) : '0.0';
+
+            document.getElementById('netScore').textContent = `${finalScore} / 100`;
+            document.getElementById('correctCount').textContent = correct;
+            document.getElementById('wrongCount').textContent = wrong;
+            document.getElementById('unattemptedCount').textContent = unattempted;
+            document.getElementById('accuracyVal').textContent = `${accuracy}%`;
+
+            const panel = document.getElementById('scorecardPanel');
+            panel.style.display = 'block';
+            panel.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function resetTest() {
+            isSubmitted = false;
+            userAnswers = new Array(quizData.length).fill(null);
+            timeRemaining = 60 * 60;
+            document.getElementById('timerDisplay').textContent = 'समय: 60:00';
+            document.getElementById('scorecardPanel').style.display = 'none';
+            document.getElementById('attemptedCounter').textContent = `0 / ${quizData.length}`;
+            renderQuiz();
+            startTimer();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        renderQuiz();
+        startTimer();
+    </script>
 </body>
 </html>
