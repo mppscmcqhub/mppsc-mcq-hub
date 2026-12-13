@@ -3,481 +3,250 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>P07T01 | MPPSC Paid Prelims</title>
-
+<title>MPPSC Prelims 2027 (Unit-7) - Test 1</title>
 <style>
-*{box-sizing:border-box}
-
-body{
-  margin:0;
-  font-family:Arial,"Noto Sans Devanagari",sans-serif;
-  background:#f1f5f9;
-  color:#172033;
-}
-
-header{
-  background:#1769aa;
-  color:white;
-  padding:14px 18px;
-  display:flex;
-  align-items:center;
-  gap:12px;
-}
-
-.logo{
-  width:48px;
-  height:48px;
-  border-radius:50%;
-  background:white;
-  color:#1769aa;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-weight:bold;
-  font-size:13px;
-  text-align:center;
-}
-
-.header-title{
-  font-size:20px;
-  font-weight:bold;
-}
-
-.container{
-  max-width:950px;
-  margin:auto;
-  padding:20px 15px 40px;
-}
-
-.back{
-  display:inline-block;
-  color:#1769aa;
-  text-decoration:none;
-  font-weight:bold;
-  margin-bottom:15px;
-}
-
-.hero{
-  background:white;
-  border-radius:14px;
-  padding:22px;
-  box-shadow:0 3px 12px rgba(0,0,0,.08);
-  margin-bottom:18px;
-}
-
-.hero h1{
-  margin:0 0 8px;
-  color:#1769aa;
-  font-size:25px;
-}
-
-.hero p{
-  margin:5px 0;
-}
-
-.badge{
-  display:inline-block;
-  background:#e53935;
-  color:white;
-  padding:6px 12px;
-  border-radius:20px;
-  font-size:13px;
-  font-weight:bold;
-  margin-top:8px;
-}
-
-.question{
-  background:white;
-  border-radius:14px;
-  padding:20px;
-  margin-bottom:16px;
-  box-shadow:0 3px 10px rgba(0,0,0,.07);
-}
-
-.qno{
-  color:#1769aa;
-  font-size:18px;
-  font-weight:bold;
-  margin-bottom:10px;
-}
-
-.hindi{
-  font-size:17px;
-  font-weight:bold;
-  line-height:1.6;
-}
-
-.english{
-  color:#555;
-  font-size:15px;
-  margin:7px 0 14px;
-  line-height:1.5;
-}
-
-.option{
-  display:block;
-  padding:11px 12px;
-  margin:8px 0;
-  border:1px solid #d5dce5;
-  border-radius:9px;
-  cursor:pointer;
-  background:#fafafa;
-}
-
-.option:hover{
-  background:#eef6ff;
-}
-
-.option input{
-  margin-right:9px;
-}
-
-.explanation{
-  display:none;
-  margin-top:15px;
-  padding:14px;
-  background:#eef8ff;
-  border-left:5px solid #1769aa;
-  border-radius:8px;
-}
-
-.explanation strong{
-  color:#1769aa;
-}
-
-.submit-wrap{
-  text-align:center;
-  margin-top:22px;
-}
-
-button{
-  border:0;
-  background:#1769aa;
-  color:white;
-  padding:13px 30px;
-  border-radius:8px;
-  font-size:17px;
-  font-weight:bold;
-  cursor:pointer;
-}
-
-button:hover{
-  background:#0d548b;
-}
-
-#result{
-  display:none;
-  background:white;
-  margin-top:20px;
-  padding:22px;
-  border-radius:14px;
-  text-align:center;
-  box-shadow:0 3px 12px rgba(0,0,0,.08);
-}
-
-.score{
-  font-size:27px;
-  color:#1769aa;
-  font-weight:bold;
-}
-
-.footer{
-  text-align:center;
-  color:#777;
-  margin-top:30px;
-  font-size:13px;
-}
+  :root {
+    --primary: #1a365d;
+    --secondary: #2b6cb0;
+    --accent: #d69e2e;
+    --bg: #f0f4f8;
+    --card: #ffffff;
+    --text: #1a202c;
+    --muted: #4a5568;
+    --border: #cbd5e0;
+    --success: #2f855a;
+    --danger: #c53030;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; overflow-x: hidden; }
+  body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+  header { width: 100%; background: linear-gradient(135deg, var(--primary), var(--secondary)); color: #fff; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
+  .brand h1 { font-size: 1.25rem; font-weight: 700; letter-spacing: 0.3px; }
+  .brand p { font-size: 0.85rem; opacity: 0.9; }
+  .controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .timer-box { background: rgba(255,255,255,0.18); padding: 6px 14px; border-radius: 6px; font-weight: 700; font-size: 1.05rem; border: 1px solid rgba(255,255,255,0.3); }
+  button { cursor: pointer; border: none; border-radius: 6px; padding: 8px 14px; font-weight: 600; font-size: 0.9rem; transition: all 0.2s; }
+  .btn-submit { background: #38a169; color: #fff; }
+  .btn-submit:hover { background: #2f855a; }
+  .btn-reset { background: #e53e3e; color: #fff; }
+  .btn-reset:hover { background: #c53030; }
+  .btn-print { background: #edf2f7; color: var(--primary); }
+  .btn-print:hover { background: #e2e8f0; }
+  .container { width: 100%; max-width: 100%; margin: 0; padding: 16px 20px; display: grid; grid-template-columns: 1fr 310px; gap: 18px; align-items: start; }
+  @media (max-width: 960px) { .container { grid-template-columns: 1fr; padding: 12px; } .sidebar { position: static !important; } }
+  .scorecard { display: none; background: var(--card); border-radius: 10px; padding: 20px; margin-bottom: 18px; border-left: 6px solid var(--secondary); box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+  .scorecard.active { display: block; }
+  .score-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-top: 14px; }
+  .stat-box { background: #f7fafc; padding: 12px; border-radius: 8px; border: 1px solid var(--border); text-align: center; }
+  .stat-box span { display: block; font-size: 0.82rem; color: var(--muted); }
+  .stat-box strong { font-size: 1.3rem; color: var(--primary); }
+  .q-card { background: var(--card); border-radius: 10px; padding: 20px; margin-bottom: 16px; border: 1px solid var(--border); box-shadow: 0 2px 5px rgba(0,0,0,0.04); }
+  .q-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; border-bottom: 1px solid #edf2f7; padding-bottom: 8px; }
+  .q-num { font-weight: 700; color: var(--secondary); font-size: 1rem; }
+  .btn-clear { background: #edf2f7; color: var(--muted); font-size: 0.8rem; padding: 4px 10px; }
+  .btn-clear:hover { background: #e2e8f0; color: var(--text); }
+  .q-text { font-size: 1.05rem; font-weight: 600; margin-bottom: 14px; white-space: pre-line; }
+  .options { display: flex; flex-direction: column; gap: 10px; }
+  .opt-label { display: flex; align-items: flex-start; gap: 10px; padding: 10px 14px; border: 1.5px solid var(--border); border-radius: 8px; cursor: pointer; transition: 0.15s; }
+  .opt-label:hover { background: #f7fafc; border-color: var(--secondary); }
+  .opt-label input { margin-top: 4px; accent-color: var(--secondary); }
+  .opt-label.correct { background: #f0fff4; border-color: var(--success); color: #22543d; font-weight: 600; }
+  .opt-label.wrong { background: #fff5f5; border-color: var(--danger); color: #742a2a; }
+  .explanation { display: none; margin-top: 14px; padding: 14px; background: #ebf8ff; border-left: 4px solid var(--secondary); border-radius: 6px; font-size: 0.95rem; color: #2c5282; }
+  .explanation.show { display: block; }
+  .sidebar { background: var(--card); border-radius: 10px; padding: 18px; border: 1px solid var(--border); position: sticky; top: 82px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+  .sidebar h3 { font-size: 1.05rem; color: var(--primary); margin-bottom: 10px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+  .legend { display: flex; gap: 10px; font-size: 0.78rem; margin-bottom: 12px; flex-wrap: wrap; }
+  .legend span { display: flex; align-items: center; gap: 4px; }
+  .dot { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+  .palette { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+  .p-btn { padding: 8px 0; text-align: center; border-radius: 6px; font-weight: 600; font-size: 0.85rem; background: #edf2f7; color: var(--text); border: 1px solid var(--border); }
+  .p-btn.answered { background: var(--secondary); color: #fff; border-color: var(--secondary); }
+  .p-btn.p-correct { background: var(--success); color: #fff; }
+  .p-btn.p-wrong { background: var(--danger); color: #fff; }
+  @media print {
+    header .controls, .sidebar, .btn-clear { display: none !important; }
+    .container { display: block; padding: 0; }
+    .explanation { display: block !important; }
+  }
 </style>
 </head>
-
 <body>
-
 <header>
-  <div class="logo">MP<br>PSC</div>
-  <div class="header-title">MPPSC MCQ Hub V14</div>
+  <div class="brand">
+    <h1>MPPSC Prelims 2027 (नवीन पाठ्यक्रम) — Unit-7: विज्ञान, पर्यावरण एवं स्वास्थ्य</h1>
+    <p>20-टेस्ट सीरीज | Test-1 | कुल प्रश्न: 50 | अंकन: +2.00 / -0.66 (1/3 ऋणात्मक)</p>
+  </div>
+  <div class="controls">
+    <div class="timer-box" id="timer">60:00</div>
+    <button class="btn-submit" id="submitBtn" onclick="submitTest()">Submit Test</button>
+    <button class="btn-reset" onclick="resetTest()">Reset</button>
+    <button class="btn-print" onclick="window.print()">Print / PDF</button>
+  </div>
 </header>
 
 <div class="container">
+  <main>
+    <div class="scorecard" id="scorecard">
+      <h2 style="color: var(--primary);">परीक्षा परिणाम एवं स्कोरकार्ड (Unit-7 Test-1)</h2>
+      <div class="score-grid">
+        <div class="stat-box"><span>शुद्ध प्राप्तांक (Net Score)</span><strong id="sc-net">0.00</strong></div>
+        <div class="stat-box"><span>सही उत्तर (+2.00)</span><strong id="sc-correct" style="color:var(--success)">0</strong></div>
+        <div class="stat-box"><span>गलत उत्तर (-0.66)</span><strong id="sc-wrong" style="color:var(--danger)">0</strong></div>
+        <div class="stat-box"><span>अनुत्तरित (Skipped)</span><strong id="sc-skip">50</strong></div>
+        <div class="stat-box"><span>सटीकता (Accuracy)</span><strong id="sc-acc">0%</strong></div>
+      </div>
+    </div>
+    <div id="questions-container"></div>
+  </main>
 
-<a class="back" href="../index.html">← Back to Unit 7</a>
-
-<div class="hero">
-  <h1>Paid Course MPPSC 2027</h1>
-  <p><strong>Unit 7:</strong> विज्ञान, पर्यावरण एवं स्वास्थ्य</p>
-  <p><strong>Test 01</strong> | <strong>Code: P07T01</strong></p>
-  <span class="badge">PAID PRELIMS TEST</span>
+  <aside class="sidebar">
+    <h3>प्रश्न पैलेट (Question Palette)</h3>
+    <div class="legend">
+      <span><i class="dot" style="background:#edf2f7;border:1px solid #cbd5e0;"></i> अनुत्तरित</span>
+      <span><i class="dot" style="background:#2b6cb0;"></i> उत्तरित</span>
+      <span><i class="dot" style="background:#2f855a;"></i> सही</span>
+      <span><i class="dot" style="background:#c53030;"></i> गलत</span>
+    </div>
+    <div class="palette" id="palette"></div>
+  </aside>
 </div>
-
-
-<!-- Q1 -->
-<div class="question">
-  <div class="qno">Q1. प्रश्न 1</div>
-
-  <div class="hindi">
-    प्रकाश संश्लेषण की प्रक्रिया में पौधे मुख्य रूप से किस गैस का उपयोग करते हैं?
-  </div>
-
-  <div class="english">
-    Which gas is mainly used by plants during the process of photosynthesis?
-  </div>
-
-  <label class="option">
-    <input type="radio" name="q1" value="A">
-    A. ऑक्सीजन / Oxygen
-  </label>
-
-  <label class="option">
-    <input type="radio" name="q1" value="B">
-    B. कार्बन डाइऑक्साइड / Carbon dioxide
-  </label>
-
-  <label class="option">
-    <input type="radio" name="q1" value="C">
-    C. नाइट्रोजन / Nitrogen
-  </label>
-
-  <label class="option">
-    <input type="radio" name="q1" value="D">
-    D. हाइड्रोजन / Hydrogen
-  </label>
-
-  <div class="explanation" id="exp1">
-    <strong>Correct Answer: B</strong><br><br>
-    <b>हिंदी:</b> प्रकाश संश्लेषण के दौरान हरे पौधे कार्बन डाइऑक्साइड और जल का उपयोग करके सूर्य के प्रकाश की उपस्थिति में भोजन का निर्माण करते हैं।<br><br>
-    <b>English:</b> During photosynthesis, green plants use carbon dioxide and water to produce food in the presence of sunlight.
-  </div>
-</div>
-
-
-<!-- Q2 -->
-<div class="question">
-  <div class="qno">Q2. प्रश्न 2</div>
-
-  <div class="hindi">
-    ओजोन परत मुख्य रूप से वायुमंडल की किस परत में पाई जाती है?
-  </div>
-
-  <div class="english">
-    In which layer of the atmosphere is the ozone layer mainly found?
-  </div>
-
-  <label class="option">
-    <input type="radio" name="q2" value="A">
-    A. क्षोभमंडल / Troposphere
-  </label>
-
-  <label class="option">
-    <input type="radio" name="q2" value="B">
-    B. समतापमंडल / Stratosphere
-  </label>
-
-  <label class="option">
-    <input type="radio" name="q2" value="C">
-    C. मध्यमंडल / Mesosphere
-  </label>
-
-  <label class="option">
-    <input type="radio" name="q2" value="D">
-    D. बहिर्मंडल / Exosphere
-  </label>
-
-  <div class="explanation" id="exp2">
-    <strong>Correct Answer: B</strong><br><br>
-    <b>हिंदी:</b> ओजोन की अधिकतम सांद्रता समतापमंडल में पाई जाती है। यह सूर्य की हानिकारक पराबैंगनी किरणों को अवशोषित करने में महत्वपूर्ण भूमिका निभाती है।<br><br>
-    <b>English:</b> The highest concentration of ozone is found in the stratosphere, where it plays an important role in absorbing harmful ultraviolet radiation from the Sun.
-  </div>
-</div>
-
-
-<!-- Q3 -->
-<div class="question">
-  <div class="qno">Q3. प्रश्न 3</div>
-
-  <div class="hindi">
-    मानव शरीर में रक्त का लाल रंग मुख्य रूप से किस पदार्थ के कारण होता है?
-  </div>
-
-  <div class="english">
-    The red colour of human blood is mainly due to which substance?
-  </div>
-
-  <label class="option">
-    <input type="radio" name="q3" value="A">
-    A. हीमोग्लोबिन / Haemoglobin
-  </label>
-
-  <label class="option">
-    <input type="radio" name="q3" value="B">
-    B. प्लाज्मा / Plasma
-  </label>
-
-  <label class="option">
-    <input type="radio" name="q3" value="C">
-    C. प्लेटलेट्स / Platelets
-  </label>
-
-  <label class="option">
-    <input type="radio" name="q3" value="D">
-    D. लिम्फ / Lymph
-  </label>
-
-  <div class="explanation" id="exp3">
-    <strong>Correct Answer: A</strong><br><br>
-    <b>हिंदी:</b> लाल रक्त कोशिकाओं में उपस्थित हीमोग्लोबिन रक्त को लाल रंग प्रदान करता है और ऑक्सीजन के परिवहन में महत्वपूर्ण भूमिका निभाता है।<br><br>
-    <b>English:</b> Haemoglobin present in red blood cells gives blood its red colour and plays an important role in transporting oxygen.
-  </div>
-</div>
-
-
-<!-- Q4 -->
-<div class="question">
-  <div class="qno">Q4. प्रश्न 4</div>
-
-  <div class="hindi">
-    जैव विविधता से क्या तात्पर्य है?
-  </div>
-
-  <div class="english">
-    What does biodiversity refer to?
-  </div>
-
-  <label class="option">
-    <input type="radio" name="q4" value="A">
-    A. केवल पौधों की संख्या / Number of plants only
-  </label>
-
-  <label class="option">
-    <input type="radio" name="q4" value="B">
-    B. जीवों की विविधता / Variety of living organisms
-  </label>
-
-  <label class="option">
-    <input type="radio" name="q4" value="C">
-    C. केवल जल की मात्रा / Amount of water only
-  </label>
-
-  <label class="option">
-    <input type="radio" name="q4" value="D">
-    D. केवल मिट्टी की विविधता / Variety of soil only
-  </label>
-
-  <div class="explanation" id="exp4">
-    <strong>Correct Answer: B</strong><br><br>
-    <b>हिंदी:</b> जैव विविधता से पृथ्वी पर पाए जाने वाले विभिन्न जीवों, उनकी प्रजातियों तथा पारिस्थितिक तंत्रों की विविधता का तात्पर्य है।<br><br>
-    <b>English:</b> Biodiversity refers to the variety of living organisms, their species and ecosystems found on Earth.
-  </div>
-</div>
-
-
-<!-- Q5 -->
-<div class="question">
-  <div class="qno">Q5. प्रश्न 5</div>
-
-  <div class="hindi">
-    विटामिन C की कमी से कौन-सा रोग होता है?
-  </div>
-
-  <div class="english">
-    Which disease is caused by deficiency of Vitamin C?
-  </div>
-
-  <label class="option">
-    <input type="radio" name="q5" value="A">
-    A. रतौंधी / Night blindness
-  </label>
-
-  <label class="option">
-    <input type="radio" name="q5" value="B">
-    B. स्कर्वी / Scurvy
-  </label>
-
-  <label class="option">
-    <input type="radio" name="q5" value="C">
-    C. रिकेट्स / Rickets
-  </label>
-
-  <label class="option">
-    <input type="radio" name="q5" value="D">
-    D. बेरी-बेरी / Beriberi
-  </label>
-
-  <div class="explanation" id="exp5">
-    <strong>Correct Answer: B</strong><br><br>
-    <b>हिंदी:</b> विटामिन C की कमी से स्कर्वी रोग हो सकता है। इसमें मसूड़ों से संबंधित समस्याएँ और घाव भरने में कठिनाई जैसे लक्षण देखे जा सकते हैं।<br><br>
-    <b>English:</b> Vitamin C deficiency can cause scurvy, which may involve gum problems and impaired wound healing.
-  </div>
-</div>
-
-
-<div class="submit-wrap">
-  <button onclick="submitTest()">Submit Test</button>
-</div>
-
-<div id="result">
-  <div class="score" id="scoreText"></div>
-  <p id="message"></p>
-</div>
-
-<div class="footer">
-  MPPSC MCQ Hub V14 • Paid Prelims • P07T01
-</div>
-
-</div>
-
 
 <script>
+const questions = [{"q": "विज्ञान की प्रमुख शाखाओं और उनके अध्ययन क्षेत्र के संबंध में निम्नलिखित में से कौन-सा युग्म सुमेलित नहीं है?", "options": ["पेडोलॉजी (Pedology) : मृदा निर्माण एवं प्रकारों का अध्ययन", "ऑर्निथोलॉजी (Ornithology) : पक्षियों का अध्ययन", "माइकोलॉजी (Mycology) : शैवालों का अध्ययन", "एंटोमोलॉजी (Entomology) : कीटों का अध्ययन"], "ans": 2, "exp": "'माइकोलॉजी' (Mycology) में कवकों (Fungi) का अध्ययन किया जाता है, जबकि शैवालों (Algae) के अध्ययन को 'फाइकोलॉजी' (Phycology) कहा जाता है। शेष सभी युग्म सही सुमेलित हैं।"}, {"q": "भौतिक विज्ञान के किस सिद्धांत के आधार पर ऑप्टिकल फाइबर (प्रकाशिक तंतु) संचार प्रणाली कार्य करती है?", "options": ["पूर्ण आंतरिक परावर्तन (Total Internal Reflection)", "प्रकाश का विवर्तन (Diffraction)", "प्रकाश का प्रकीर्णन (Scattering)", "प्रकाश का ध्रुवण (Polarization)"], "ans": 0, "exp": "ऑप्टिकल फाइबर 'पूर्ण आंतरिक परावर्तन' (Total Internal Reflection) के सिद्धांत पर कार्य करता है, जिसमें प्रकाश संकेत बिना ऊर्जा हानि के तीव्र गति से लंबी दूरी तक संचरित होते हैं।"}, {"q": "निम्नलिखित में से किस पदार्थ को 'क्विक सिल्वर' (Quick Silver) के नाम से जाना जाता है, जो सामान्य ताप पर द्रव अवस्था में पाया जाने वाला एकमात्र धात्विक तत्व है?", "options": ["ब्रोमीन", "गैलियम", "सीज़ियम", "पारा (Mercury)"], "ans": 3, "exp": "पारा (Mercury - Hg) को 'क्विक सिल्वर' कहा जाता है। यह कमरे के तापमान पर द्रव अवस्था में रहने वाली एकमात्र धातु है, जबकि ब्रोमीन द्रव अवस्था में रहने वाली अधातु है।"}, {"q": "भारतीय अंतरिक्ष अनुसंधान संगठन (ISRO) की वाणिज्यिक शाखा 'न्यू स्पेस इंडिया लिमिटेड' (NSIL) की स्थापना किस वर्ष की गई थी?", "options": ["2019", "2015", "2020", "2017"], "ans": 0, "exp": "भारत सरकार द्वारा अंतरिक्ष क्षेत्र में वाणिज्यिक गतिविधियों और उद्योग भागीदारी को बढ़ावा देने के लिए 6 मार्च 2019 को बेंगलुरु मुख्यालय के साथ 'न्यू स्पेस इंडिया लिमिटेड' (NSIL) की स्थापना की गई थी।"}, {"q": "मध्यप्रदेश के इंदौर में स्थित 'राजा रमन्ना प्रगत प्रौद्योगिकी केंद्र' (RRCAT) मुख्य रूप से किस क्षेत्र में अनुसंधान एवं विकास कार्य करता है?", "options": ["कृषि जैव प्रौद्योगिकी और बीज संवर्धन", "अंतरिक्ष रॉकेट प्रणोदन प्रणाली", "लेजर प्रौद्योगिकी और कण त्वरक (Particle Accelerators)", "समुद्री जैव विविधता और मौसम पूर्वानुमान"], "ans": 2, "exp": "1984 में स्थापित 'राजा रमन्ना प्रगत प्रौद्योगिकी केंद्र' (RRCAT), इंदौर परमाणु ऊर्जा विभाग (DAE) की एक प्रमुख इकाई है, जो लेजर तकनीक, सिंक्रोट्रॉन विकिरण स्रोतों (इंडस-1 एवं इंडस-2) और त्वरक प्रौद्योगिकी पर कार्य करती है।"}, {"q": "भारत के प्रथम स्वदेशी विमानवाहक पोत (Indigenous Aircraft Carrier) का नाम क्या है, जिसे भारतीय नौसेना में शामिल किया गया है?", "options": ["INS विक्रमादित्य", "INS विक्रांत (IAC-1)", "INS अरिहंत", "INS विशाल"], "ans": 1, "exp": "'INS विक्रांत' (IAC-1) कोचीन शिपयार्ड लिमिटेड द्वारा निर्मित भारत का पहला स्वदेशी विमानवाहक पोत है, जिसे सितंबर 2022 में भारतीय नौसेना में शामिल किया गया था।"}, {"q": "आनुवंशिकी (Genetics) के संदर्भ में 'CRISPR-Cas9' तकनीक का मुख्य उपयोग किस कार्य में किया जाता है?", "options": ["जीन संपादन (Gene Editing) — डीएनए अनुक्रम में सटीक कटौती और संशोधन", "रक्तचाप मापने में", "कृत्रिम उपग्रहों के प्रक्षेपण में", "वायुमंडलीय प्रदूषण की गणना में"], "ans": 0, "exp": "'CRISPR-Cas9' एक क्रांतिकारी जीन-एडिटिंग तकनीक है जो वैज्ञानिकों को जीवित कोशिकाओं के डीएनए में अत्यंत सटीकता से विशिष्ट जीन जोड़ने, हटाने या बदलने की सुविधा देती है।"}, {"q": "नैनो प्रौद्योगिकी (Nanotechnology) के अंतर्गत पदार्थों के किस आकार सीमा (Scale) का अध्ययन और अनुप्रयोग किया जाता है?", "options": ["100 से 1000 नैनोमीटर", "1 से 10 माइक्रोमीटर", "1 से 100 नैनोमीटर (10⁻⁹ मीटर)", "0.01 से 0.1 मिलीमीटर"], "ans": 2, "exp": "नैनो प्रौद्योगिकी 1 से 100 नैनोमीटर (1 nm = 10⁻⁹ मीटर) के परमाणु और आणविक स्तर पर पदार्थों के निर्माण व उपयोग का विज्ञान है, जहाँ पदार्थों के भौतिक-रासायनिक गुण बदल जाते हैं।"}, {"q": "मानव शरीर की सबसे बड़ी ग्रंथि (Largest Gland) कौन-सी है, जो पित्त रस (Bile Juice) का स्राव करती है?", "options": ["अग्न्याशय (Pancreas)", "थायरॉयड ग्रंथि", "पीयूष ग्रंथि (Pituitary)", "यकृत (Liver)"], "ans": 3, "exp": "'यकृत' (Liver) मानव शरीर की सबसे बड़ी ग्रंथि है। यह पित्त रस का निर्माण करती है जो पित्ताशय (Gall Bladder) में संग्रहीत होता है और वसा के पायसीकरण (Emulsification) में सहायक होता है।"}, {"q": "मानव मस्तिष्क का कौन-सा भाग शरीर के तापमान, भूख, प्यास और अंतःस्रावी तंत्र (पीयूष ग्रंथि) का नियंत्रण करता है?", "options": ["सेरिबेलम (अनुमस्तिष्क)", "मेडुला ऑब्लांगेटा", "हाइपोथैलेमस (Hypothalamus)", "पॉन्स (Pons)"], "ans": 2, "exp": "'हाइपोथैलेमस' अग्रमस्तिष्क (Forebrain) का महत्वपूर्ण भाग है, जो शरीर के ताप-नियमन (Thermoregulation), भूख, प्यास, निद्रा और पीयूष ग्रंथि के स्रावों को नियंत्रित करता है।"}, {"q": "मानव रक्त में ऑक्सीजन का परिवहन मुख्य रूप से किस प्रोटीन वर्णक के माध्यम से होता है?", "options": ["फाइब्रिनोजेन", "एल्ब्यूमिन", "ग्लोब्युलिन", "हीमोग्लोबिन (Haemoglobin)"], "ans": 3, "exp": "लाल रक्त कणिकाओं (RBC) में पाया जाने वाला लौह-युक्त प्रोटीन 'हीमोग्लोबिन' फेफड़ों से ऑक्सीजन के साथ जुड़कर ऑक्सीहीमोग्लोबिन बनाता है और शरीर के सभी ऊतकों तक ऑक्सीजन पहुँचाता है।"}, {"q": "मानव गुर्दे (Kidney) की संरचनात्मक एवं कार्यात्मक इकाई (Structural and Functional Unit) क्या कहलाती है?", "options": ["नेफ्रॉन (Nephron / वृक्काणु)", "न्यूरॉन (Neuron)", "एल्वियोली (Alveoli)", "विली (Villi)"], "ans": 0, "exp": "'नेफ्रॉन' (Nephron) गुर्दे की सूक्ष्म निस्पंदन इकाई है जो रक्त को छानकर नाइट्रोजनी अपशिष्ट (यूरिया) को मूत्र के रूप में अलग करती है।"}, {"q": "निम्नलिखित विटामिनों और उनके रासायनिक नामों में से कौन-सा युग्म सुमेलित नहीं है?", "options": ["विटामिन A : रेटिनॉल", "विटामिन C : एस्कॉर्बिक अम्ल", "विटामिन D : टोकोफेरॉल", "विटामिन B1 : थायमिन"], "ans": 2, "exp": "विटामिन D का रासायनिक नाम 'कैल्सिफेरॉल' (Calciferol) है, जबकि 'टोकोफेरॉल' (Tocopherol) विटामिन E का रासायनिक नाम है।"}, {"q": "जल में घुलनशील विटामिनों (Water-Soluble Vitamins) का सही समूह कौन-सा है?", "options": ["विटामिन A और D", "विटामिन B-कॉम्प्लेक्स और विटामिन C", "विटामिन E और K", "विटामिन A, D, E और K"], "ans": 1, "exp": "विटामिन B-कॉम्प्लेक्स और विटामिन C जल में घुलनशील हैं, इसलिए ये शरीर में अधिक समय तक संचित नहीं रहते; जबकि विटामिन A, D, E और K वसा में घुलनशील (Fat-soluble) हैं।"}, {"q": "निम्नलिखित में से किस सूक्ष्म पोषक तत्व (खनिज) की कमी से बच्चों और वयस्कों में 'घेंघा' (Goitre) रोग तथा मानसिक मंदता उत्पन्न होती है?", "options": ["लौह (Iron)", "कैल्शियम", "पोटैशियम", "आयोडीन (Iodine)"], "ans": 3, "exp": "आयोडीन की कमी से थायरॉयड ग्रंथि द्वारा थायरॉक्सिन हार्मोन का निर्माण बाधित होता है, जिससे ग्रंथि में सूजन (घेंघा/Goitre) आ जाती है।"}, {"q": "संतुलित आहार में 'प्रोटीन' का प्राथमिक एवं सर्वाधिक महत्वपूर्ण जैविक कार्य क्या है?", "options": ["शरीर की कोशिकाओं व ऊतकों की वृद्धि, निर्माण और मरम्मत करना", "तत्काल ऊर्जा का मुख्य स्रोत बनना", "रक्त का थक्का जमाना", "हड्डियों को कैल्शियम प्रदान करना"], "ans": 0, "exp": "प्रोटीन अमीनो अम्लों से बने होते हैं और शरीर की मांसपेशियों, एंजाइमों, हार्मोनों और क्षतिग्रस्त ऊतकों के निर्माण व मरम्मत के लिए अनिवार्य हैं।"}, {"q": "निम्नलिखित में से कौन-सा एक 'जीवाणु जनित' (Bacterial) संक्रामक रोग है?", "options": ["डेंगू बुखार", "पोलियो", "क्षय रोग (Tuberculosis / TB)", "चेचक (Smallpox)"], "ans": 2, "exp": "'क्षय रोग' (TB) 'माइकोबैक्टीरियम ट्यूबरकुलोसिस' नामक जीवाणु से होता है, जबकि डेंगू, पोलियो और चेचक विषाणु (Virus) जनित रोग हैं।"}, {"q": "मलेरिया रोग किस प्रोटोजोआ परजीवी के कारण होता है, जिसका वाहक मादा एनाफिलीज मच्छर है?", "options": ["लीशमैनिया डोनोवानी", "प्लाज्मोडियम (Plasmodium)", "ट्रिपैनोसोमा", "एंटअमीबा हिस्टोलिटिका"], "ans": 1, "exp": "मलेरिया 'प्लाज्मोडियम' (Plasmodium vivax, P. falciparum आदि) नामक प्रोटोजोआ से होता है, जो मादा एनाफिलीज मच्छर के काटने से फैलता है।"}, {"q": "भारत सरकार द्वारा प्रारंभ किए गए 'मिशन इंद्रधनुष' (Mission Indradhanush) का मुख्य उद्देश्य क्या है?", "options": ["2 वर्ष तक के बच्चों और गर्भवती महिलाओं का पूर्ण टीकाकरण सुनिश्चित करना", "ग्रामीण क्षेत्रों में सौर ऊर्जा संयंत्र लगाना", "नदियों को आपस में जोड़ना", "जैविक खेती को बढ़ावा देना"], "ans": 0, "exp": "25 दिसंबर 2014 को शुरू किए गए 'मिशन इंद्रधनुष' का लक्ष्य टीकाकरण से वंचित या आंशिक रूप से टीकाकृत बच्चों और गर्भवती महिलाओं को घातक बीमारियों से बचाने हेतु पूर्ण प्रतिरक्षण (Full Immunization) प्रदान करना है।"}, {"q": "'आयुष्मान भारत — प्रधानमंत्री जन आरोग्य योजना' (AB-PMJAY) के अंतर्गत पात्र परिवारों को प्रतिवर्ष कितनी राशि तक का निःशुल्क स्वास्थ्य बीमा कवर प्रदान किया जाता है?", "options": ["₹2 लाख", "₹3 लाख", "₹5 लाख", "₹10 लाख"], "ans": 2, "exp": "सितंबर 2018 में प्रारंभ 'आयुष्मान भारत (PM-JAY)' दुनिया की सबसे बड़ी सरकारी स्वास्थ्य बीमा योजना है, जो पात्र परिवारों को द्वितीयक एवं तृतीयक अस्पताल उपचार हेतु प्रति परिवार प्रतिवर्ष ₹5 लाख का कैशलेस कवर देती है।"}, {"q": "संयुक्त राष्ट्र के 'सतत विकास लक्ष्यों' (Sustainable Development Goals - SDGs) को किस वर्ष तक प्राप्त करने का वैश्विक लक्ष्य निर्धारित किया गया है?", "options": ["2025", "2030", "2035", "2047"], "ans": 1, "exp": "संयुक्त राष्ट्र महासभा द्वारा 2015 में अंगीकृत 'एजेंडा 2030' के अंतर्गत 17 सतत विकास लक्ष्यों (SDGs) और 169 उपलक्ष्यों को वर्ष 2030 तक हासिल करने का संकल्प लिया गया है।"}, {"q": "सतत विकास की सर्वमान्य परिभाषा 'हमारा साझा भविष्य' (Our Common Future / ब्रंटलैंड रिपोर्ट) किस वर्ष प्रकाशित हुई थी?", "options": ["1972", "1987", "1992", "2002"], "ans": 1, "exp": "1987 में विश्व पर्यावरण एवं विकास आयोग (ब्रंटलैंड आयोग) की रिपोर्ट 'Our Common Future' में सतत विकास को 'भविष्य की पीढ़ियों की अपनी आवश्यकताओं को पूरा करने की क्षमता से समझौता किए बिना वर्तमान की आवश्यकताओं को पूरा करना' परिभाषित किया गया।"}, {"q": "'पारिस्थितिकी तंत्र' (Ecosystem) शब्द का सर्वप्रथम प्रयोग 1935 में किस वैज्ञानिक द्वारा किया गया था?", "options": ["अर्नेस्ट हेकेल (Ernst Haeckel)", "यूजीन ओडम", "नॉर्मन मायर्स", "ए. जी. टांसले (A. G. Tansley)"], "ans": 3, "exp": "ब्रिटिश पारिस्थितिकीविद् 'ए. जी. टांसले' (A. G. Tansley) ने 1935 में सर्वप्रथम 'Ecosystem' शब्द का प्रयोग किया, जबकि 'Ecology' शब्द 1866 में अर्नेस्ट हेकेल ने दिया था।"}, {"q": "किसी पारिस्थितिकी तंत्र की खाद्य श्रृंखला में एक पोषण स्तर से अगले उच्च पोषण स्तर तक ऊर्जा का कितना प्रतिशत भाग स्थानांतरित होता है (लिंडमैन का नियम)?", "options": ["10%", "25%", "50%", "90%"], "ans": 0, "exp": "रेमंड लिंडमैन (1942) के '10 प्रतिशत ऊर्जा स्थानांतरण नियम' के अनुसार प्रत्येक पोषण स्तर पर प्राप्त ऊर्जा का लगभग 90% भाग जीव की जैविक क्रियाओं व ऊष्मा में व्यय हो जाता है और केवल 10% अगले स्तर पर पहुँचता है।"}, {"q": "जैव विविधता संरक्षण के अंतर्गत निम्नलिखित में से कौन-सा एक 'बाह्य-स्थाने संरक्षण' (Ex-situ Conservation) का उदाहरण है?", "options": ["राष्ट्रीय उद्यान (National Park)", "जैवमंडल आरक्षित क्षेत्र (Biosphere Reserve)", "बीज बैंक एवं वानस्पतिक उद्यान (Seed Bank & Botanical Garden)", "वन्यजीव अभयारण्य (Wildlife Sanctuary)"], "ans": 2, "exp": "जब संकटग्रस्त पौधों या जीवों को उनके प्राकृतिक आवास से बाहर कृत्रिम रूप से संरक्षित किया जाता है (जैसे बीज बैंक, जीन बैंक, चिड़ियाघर, वानस्पतिक उद्यान), तो उसे 'बाह्य-स्थाने संरक्षण' (Ex-situ) कहते हैं।"}, {"q": "भारत में जैव विविधता अधिनियम (Biological Diversity Act) किस वर्ष अधिनियमित किया गया था?", "options": ["1972", "1986", "2002", "2010"], "ans": 2, "exp": "जैविक विविधता अभिसमय (CBD) के उद्देश्यों को पूरा करने के लिए संसद द्वारा 'जैव विविधता अधिनियम, 2002' पारित किया गया, जिसके तहत राष्ट्रीय जैव विविधता प्राधिकरण (NBA, चेन्नई) की स्थापना हुई।"}, {"q": "वायु प्रदूषण के प्रमुख सूचक (Bio-indicator) के रूप में निम्नलिखित में से किस जीव का उपयोग सल्फर डाइऑक्साइड (SO₂) प्रदूषण की पहचान के लिए किया जाता है?", "options": ["लाइकेन (Lichen)", "केंचुआ", "साइनोबैक्टीरिया", "जलकुंभी"], "ans": 0, "exp": "'लाइकेन' (कवक और शैवाल का सहजीवी रूप) सल्फर डाइऑक्साइड (SO₂) के प्रति अत्यंत संवेदनशील होते हैं और प्रदूषित वायु वाले क्षेत्रों में नष्ट हो जाते हैं, इसलिए इन्हें वायु प्रदूषण का सर्वोत्तम जैव-सूचक माना जाता है।"}, {"q": "जल निकायों में जैविक ऑक्सीजन मांग (BOD - Biological Oxygen Demand) का उच्च स्तर क्या दर्शाता है?", "options": ["जल अत्यंत स्वच्छ और पीने योग्य है", "जल में कार्बनिक अपशिष्ट (Organic Pollution) की अत्यधिक मात्रा मौजूद है", "जल में घुलित ऑक्सीजन की मात्रा सर्वाधिक है", "जल में कोई सूक्ष्मजीव नहीं हैं"], "ans": 1, "exp": "उच्च BOD का अर्थ है कि जल में सीवेज या जैविक कचरे की मात्रा अधिक है, जिसे अपघटित करने के लिए सूक्ष्मजीव घुलित ऑक्सीजन (DO) का तीव्र उपभोग कर रहे हैं, जिससे जलीय जीवों की मृत्यु होने लगती है।"}, {"q": "मॉन्ट्रियल प्रोटोकॉल (Montreal Protocol - 1987) का संबंध निम्नलिखित में से किस वैश्विक पर्यावरणीय समस्या से है?", "options": ["ओजोन परत का क्षरण करने वाले पदार्थों (CFCs) पर नियंत्रण", "ग्लोबल वार्मिंग और कार्बन व्यापार", "आर्द्रभूमियों का संरक्षण", "खतरनाक अपशिष्टों की सीमा-पार आवाजाही"], "ans": 0, "exp": "16 सितंबर 1987 को हस्ताक्षरित 'मॉन्ट्रियल प्रोटोकॉल' समताप मंडल की ओजोन परत को नुकसान पहुँचाने वाले क्लोरोफ्लोरोकार्बन (CFCs) और हैलोन जैसे रसायनों के उत्पादन को चरणबद्ध तरीके से समाप्त करने से संबंधित है।"}, {"q": "हरितगृह प्रभाव (Greenhouse Effect) और वैश्विक तापन (Global Warming) के लिए निम्नलिखित में से कौन-सी गैस सर्वाधिक उत्तरदायी है?", "options": ["नाइट्रोजन (N₂)", "ऑक्सीजन (O₂)", "कार्बन डाइऑक्साइड (CO₂)", "आर्गन (Ar)"], "ans": 2, "exp": "जीवाश्म ईंधन के दहन और वनों की कटाई से उत्सर्जित 'कार्बन डाइऑक्साइड' (CO₂) दीर्घतरंग अवरक्त विकिरण को अवशोषित कर पृथ्वी के औसत तापमान में वृद्धि (ग्लोबल वार्मिंग) का सबसे बड़ा मानवजनित कारण है।"}, {"q": "भारत में 'आपदा प्रबंधन अधिनियम' (Disaster Management Act) किस वर्ष पारित किया गया, जिसके अंतर्गत राष्ट्रीय आपदा प्रबंधन प्राधिकरण (NDMA) का गठन हुआ?", "options": ["2001", "2005", "2009", "2013"], "ans": 1, "exp": "2004 की हिंद महासागर सुनामी के पश्चात भारत सरकार ने 'आपदा प्रबंधन अधिनियम, 2005' अधिनियमित किया, जिसके तहत प्रधानमंत्री की अध्यक्षता में NDMA तथा मुख्यमंत्रियों की अध्यक्षता में SDMA का गठन किया गया।"}, {"q": "भारत के किस शहर में 2-3 दिसंबर 1984 की रात्रि को यूनियन कार्बाइड संयंत्र से मिथाइल आइसोसाइनेट (MIC) गैस रिसाव की भीषण औद्योगिक आपदा घटित हुई थी?", "options": ["भोपाल", "नागदा", "पीथमपुर", "कोरबा"], "ans": 0, "exp": "2-3 दिसंबर 1984 को मध्यप्रदेश की राजधानी 'भोपाल' स्थित यूनियन कार्बाइड इंडिया लिमिटेड (UCIL) कीटनाशक संयंत्र से अत्यंत जहरीली 'मिथाइल आइसोसाइनेट' (CH₃NCO) गैस के रिसाव से हजारों लोगों की मृत्यु हुई थी।"}, {"q": "भूकंप की तीव्रता और उससे उत्पन्न ऊर्जा के परिमाण (Magnitude) को मापने के लिए किस पैमाने का उपयोग किया जाता है?", "options": ["ब्यूफोर्ट पैमाना", "रिक्टर पैमाना (Richter Scale) एवं मोमेंट मैग्नीट्यूड स्केल", "डेसीबल पैमाना", "सैफिर-सिम्पसन पैमाना"], "ans": 1, "exp": "'रिक्टर पैमाना' (लघुगणकीय पैमाना) भूकंप से मुक्त होने वाली ऊर्जा के परिमाण को मापता है, जबकि 'मरकेली पैमाना' भूकंप से होने वाले प्रत्यक्ष विनाश व तीव्रता को मापता है।"}, {"q": "भारत सरकार द्वारा 'राष्ट्रीय हरित अधिकरण' (National Green Tribunal - NGT) की स्थापना किस वर्ष की गई थी?", "options": ["2010", "2006", "2014", "2012"], "ans": 0, "exp": "पर्यावरण संरक्षण और वनों तथा अन्य प्राकृतिक संसाधनों से संबंधित मामलों के त्वरित निपटारे के लिए NGT अधिनियम, 2010 के तहत 18 अक्टूबर 2010 को 'राष्ट्रीय हरित अधिकरण' की स्थापना की गई। इसका मुख्य पीठ नई दिल्ली में तथा एक क्षेत्रीय पीठ भोपाल में स्थित है।"}, {"q": "ध्वनि प्रदूषण (विनियमन और नियंत्रण) नियम, 2000 के अनुसार 'शांत क्षेत्र' (Silence Zone—अस्पताल, न्यायालय, शैक्षणिक संस्थान के 100 मीटर दायरे) में दिन के समय अधिकतम अनुमेय ध्वनि स्तर कितना है?", "options": ["40 डेसीबल", "50 डेसीबल", "65 डेसीबल", "75 डेसीबल"], "ans": 1, "exp": "केंद्रीय प्रदूषण नियंत्रण बोर्ड (CPCB) के मानकों के अनुसार शांत क्षेत्र (Silence Zone) में दिन (सुबह 6 से रात 10 बजे) के समय 50 dB(A) तथा रात्रि में 40 dB(A) अधिकतम ध्वनि सीमा निर्धारित है।"}, {"q": "निम्नलिखित में से कौन-सा जैवमंडल आरक्षित क्षेत्र (Biosphere Reserve) मध्यप्रदेश राज्य में स्थित नहीं है?", "options": ["पचमढ़ी जैवमंडल आरक्षित क्षेत्र", "अचानकमार-अमरकंटक जैवमंडल आरक्षित क्षेत्र", "पन्ना जैवमंडल आरक्षित क्षेत्र", "सिमलीपाल जैवमंडल आरक्षित क्षेत्र"], "ans": 3, "exp": "पचमढ़ी (1999), अचानकमार-अमरकंटक (2005) और पन्ना (2011) मध्यप्रदेश में स्थित यूनेस्को-मान्यता प्राप्त बायोस्फीयर रिजर्व हैं, जबकि 'सिमलीपाल' ओडिशा राज्य में स्थित है।"}, {"q": "पोषण अभियान (POSHAN Abhiyaan / राष्ट्रीय पोषण मिशन) का मुख्य लक्ष्य निम्नलिखित में से किस समस्या को कम करना है?", "options": ["बच्चों में ठिगनापन (Stunting), अल्पपोषण, एनीमिया और जन्म के समय कम वजन", "केवल बुजुर्गों में हृदय रोग", "शहरी क्षेत्रों में मोटापा", "पशुओं में खुरपका-मुँहपका रोग"], "ans": 0, "exp": "8 मार्च 2018 को राजस्थान के झुंझुनू से प्रारंभ 'पोषण अभियान' का उद्देश्य 0-6 वर्ष के बच्चों, किशोरियों, गर्भवती महिलाओं और धात्री माताओं के पोषण स्तर में सुधार कर कुपोषण और एनीमिया को समाप्त करना है।"}, {"q": "विश्व स्वास्थ्य संगठन (WHO) द्वारा प्रतिवर्ष 'विश्व स्वास्थ्य दिवस' (World Health Day) किस तिथि को मनाया जाता है?", "options": ["7 अप्रैल", "5 जून", "1 दिसंबर", "24 मार्च"], "ans": 0, "exp": "7 अप्रैल 1948 को विश्व स्वास्थ्य संगठन (WHO) की स्थापना के उपलक्ष्य में प्रतिवर्ष 7 अप्रैल को 'विश्व स्वास्थ्य दिवस' मनाया जाता है।"}, {"q": "सूर्य की ऊर्जा का मुख्य स्रोत क्या है, जिसमें हल्के हाइड्रोजन नाभिक आपस में मिलकर भारी हीलियम नाभिक का निर्माण करते हैं?", "options": ["नाभिकीय विखंडन (Nuclear Fission)", "नाभिकीय संलयन (Nuclear Fusion)", "रासायनिक दहन", "रेडियोधर्मी क्षय"], "ans": 1, "exp": "सूर्य और तारों के क्रोड में अत्यधिक ताप और दाब पर चार हाइड्रोजन नाभिक संलयित होकर एक हीलियम नाभिक बनाते हैं ('नाभिकीय संलयन'), जिससे अपार ऊर्जा उत्पन्न होती है।"}, {"q": "रक्षा अनुसंधान एवं विकास संगठन (DRDO) की स्थापना किस वर्ष की गई थी?", "options": ["1958", "1969", "1948", "1962"], "ans": 0, "exp": "भारत को रक्षा प्रौद्योगिकी में आत्मनिर्भर बनाने के उद्देश्य से 1958 में 'रक्षा अनुसंधान एवं विकास संगठन' (DRDO) की स्थापना नई दिल्ली मुख्यालय के साथ की गई थी।"}, {"q": "पौधों में 'प्रकाश संश्लेषण' (Photosynthesis) की क्रिया के दौरान निम्नलिखित में से कौन-सी गैस उप-उत्पाद (By-product) के रूप में मुक्त होती है?", "options": ["कार्बन डाइऑक्साइड", "नाइट्रोजन", "ऑक्सीजन (O₂)", "मीथेन"], "ans": 2, "exp": "प्रकाश संश्लेषण में हरे पौधे क्लोरोफिल और सूर्य के प्रकाश की उपस्थिति में CO₂ और जल (H₂O) से ग्लूकोज बनाते हैं तथा जल के प्रकाश-अपघटन से 'ऑक्सीजन' (O₂) गैस मुक्त करते हैं।"}, {"q": "भारत में जैव-चिकित्सा अपशिष्ट प्रबंधन नियम (Bio-Medical Waste Management Rules) के अनुसार संक्रामक मानव शारीरिक अपशिष्ट (Human Anatomical Waste) को किस रंग के बैग में एकत्र किया जाता है?", "options": ["नीला बैग", "काला बैग", "सफेद पंचर-प्रूफ कंटेनर", "पीला बैग (Yellow Bag)"], "ans": 3, "exp": "जैव-चिकित्सा अपशिष्ट नियम, 2016 के अनुसार मानव शारीरिक अपशिष्ट, रक्त से सनी पट्टियाँ और अवधि-पार दवाइयाँ 'पीले बैग' (Yellow Bag) में रखी जाती हैं जिन्हें भस्मीकरण (Incineration) द्वारा नष्ट किया जाता है।"}, {"q": "सेंदाई फ्रेमवर्क (Sendai Framework for Disaster Risk Reduction 2015–2030) निम्नलिखित में से किस क्षेत्र से संबंधित है?", "options": ["परमाणु अप्रसार संधि", "आपदा जोखिम न्यूनीकरण (Disaster Risk Reduction)", "अंतरराष्ट्रीय समुद्री कानून", "अंतरिक्ष मलबे की सफाई"], "ans": 1, "exp": "मार्च 2015 में जापान के सेंदाई में अपनाया गया 'सेंदाई फ्रेमवर्क (2015–2030)' आपदा जोखिम को कम करने, आपदा लचीलापन (Resilience) बढ़ाने और जान-माल की क्षति घटाने का प्रमुख वैश्विक दस्तावेज है।"}, {"q": "मनुष्य के शरीर में 'इंसुलिन' (Insulin) हार्मोन का स्राव किस अंतःस्रावी अंग की लैंगरहैंस द्वीपिकाओं की बीटा कोशिकाओं द्वारा होता है?", "options": ["यकृत", "अग्न्याशय (Pancreas)", "अधिवृक्क ग्रंथि (Adrenal)", "पीयूष ग्रंथि"], "ans": 1, "exp": "'अग्न्याशय' (Pancreas) एक मिश्रित ग्रंथि है, जिसकी लैंगरहैंस द्वीपिकाओं की बीटा कोशिकाएँ 'इंसुलिन' हार्मोन स्रावित करती हैं। इंसुलिन रक्त में शर्करा (ग्लूकोज) के स्तर को नियंत्रित करता है और इसकी कमी से मधुमेह (Diabetes) होता है।"}, {"q": "'इटाई-इटाई' (Itai-Itai) रोग जल में किस भारी धातु के प्रदूषण के कारण उत्पन्न होता है?", "options": ["पारा (Mercury)", "सीसा (Lead)", "आर्सेनिक (Arsenic)", "कैडमियम (Cadmium)"], "ans": 3, "exp": "औद्योगिक अपशिष्ट से जल और चावल में 'कैडमियम' (Cadmium) विषाक्तता के कारण जापान में 'इटाई-इटाई' रोग देखा गया, जिससे हड्डियों और जोड़ों में असहनीय दर्द तथा गुर्दे की विफलता होती है।"}, {"q": "भारतीय अंतरिक्ष कार्यक्रम के जनक (Father of Indian Space Programme) के रूप में किसे सम्मानित किया जाता है?", "options": ["डॉ. विक्रम साराभाई", "डॉ. होमी जहाँगीर भाभा", "डॉ. ए. पी. जे. अब्दुल कलाम", "डॉ. सतीश धवन"], "ans": 0, "exp": "'डॉ. विक्रम साराभाई' को भारतीय अंतरिक्ष कार्यक्रम का जनक माना जाता है। उन्होंने 1962 में INCOSPAR और 1969 में ISRO की स्थापना में निर्णायक भूमिका निभाई।"}, {"q": "निम्नलिखित में से कौन-सा नवीकरणीय ऊर्जा (Renewable Energy) का स्रोत नहीं है?", "options": ["सौर ऊर्जा", "पवन ऊर्जा", "प्राकृतिक गैस (Natural Gas)", "भू-तापीय ऊर्जा (Geothermal Energy)"], "ans": 2, "exp": "प्राकृतिक गैस (मुख्यतः मीथेन) एक जीवाश्म ईंधन है जो सीमित भंडार वाला 'अनवीकरणीय ऊर्जा' स्रोत है, जबकि सौर, पवन और भू-तापीय ऊर्जा नवीकरणीय हैं।"}, {"q": "मनुष्य के सामान्य रक्तचाप (Normal Blood Pressure) का मान सिस्टोलिक और डायस्टोलिक रूप में कितना होता है?", "options": ["80 / 120 mmHg", "120 / 80 mmHg", "140 / 90 mmHg", "100 / 60 mmHg"], "ans": 1, "exp": "एक स्वस्थ वयस्क मनुष्य का सामान्य रक्तचाप '120 / 80 mmHg' होता है, जहाँ 120 सिस्टोलिक (प्रकुंचन) दाब और 80 डायस्टोलिक (अनुशिथिलन) दाब को दर्शाता है।"}, {"q": "भारत में प्रतिवर्ष 'राष्ट्रीय विज्ञान दिवस' (National Science Day) 28 फरवरी को किस वैज्ञानिक की महान खोज के उपलक्ष्य में मनाया जाता है?", "options": ["सी. वी. रमन (रमन प्रभाव की खोज)", "जगदीश चंद्र बोस", "एस. रामानुजन", "मेघनाद साहा"], "ans": 0, "exp": "28 फरवरी 1928 को महान भौतिकविद् 'सर सी. वी. रमन' द्वारा 'रमन प्रभाव' (प्रकाश के प्रकीर्णन) की खोज की घोषणा की गई थी, जिसके लिए उन्हें 1930 में भौतिकी का नोबेल पुरस्कार मिला।"}, {"q": "'रेड डेटा बुक' (Red Data Book) का प्रकाशन किस अंतरराष्ट्रीय संस्था द्वारा किया जाता है, जिसमें संकटग्रस्त प्रजातियों की सूची दर्ज होती है?", "options": ["WWF (विश्व वन्यजीव कोष)", "UNEP (संयुक्त राष्ट्र पर्यावरण कार्यक्रम)", "UNESCO", "IUCN (अंतरराष्ट्रीय प्रकृति संरक्षण संघ)"], "ans": 3, "exp": "1948 में स्थापित 'IUCN' (International Union for Conservation of Nature, मुख्यालय: ग्लैंड, स्विट्ज़रलैंड) द्वारा संकटग्रस्त पौधों और जंतुओं की स्थिति दर्शाने वाली 'रेड डेटा बुक' प्रकाशित की जाती है।"}];
+let userAnswers = new Array(questions.length).fill(null);
+let submitted = false;
+let timeLeft = 60 * 60;
+let timerInterval = null;
 
-function submitTest(){
+function renderTest() {
+  const qContainer = document.getElementById('questions-container');
+  const palette = document.getElementById('palette');
+  qContainer.innerHTML = '';
+  palette.innerHTML = '';
+  const labels = ['A', 'B', 'C', 'D'];
 
-  const answers = {
-    q1:"B",
-    q2:"B",
-    q3:"A",
-    q4:"B",
-    q5:"B"
-  };
+  questions.forEach((item, idx) => {
+    const card = document.createElement('div');
+    card.className = 'q-card';
+    card.id = 'q-card-' + idx;
 
-  let score = 0;
+    let optsHtml = '';
+    item.options.forEach((opt, oIdx) => {
+      optsHtml += `
+        <label class="opt-label" id="lbl-${idx}-${oIdx}">
+          <input type="radio" name="q${idx}" value="${oIdx}" onchange="selectOption(${idx}, ${oIdx})">
+          <span><strong>(${labels[oIdx]})</strong> ${opt}</span>
+        </label>
+      `;
+    });
 
-  for(let i=1;i<=5;i++){
+    card.innerHTML = `
+      <div class="q-header">
+        <span class="q-num">प्रश्न ${idx + 1} / ${questions.length}</span>
+        <button class="btn-clear" onclick="clearOption(${idx})">चयन हटाएँ (Clear)</button>
+      </div>
+      <div class="q-text">${item.q}</div>
+      <div class="options">${optsHtml}</div>
+      <div class="explanation" id="exp-${idx}">
+        <strong>सही उत्तर: (${labels[item.ans]})</strong><br>
+        <strong>विस्तृत व्याख्या:</strong> ${item.exp}
+      </div>
+    `;
+    qContainer.appendChild(card);
 
-    const selected = document.querySelector(
-      'input[name="q'+i+'"]:checked'
-    );
-
-    document.getElementById("exp"+i).style.display="block";
-
-    if(selected && selected.value === answers["q"+i]){
-      score++;
-    }
-  }
-
-  document.getElementById("result").style.display="block";
-
-  document.getElementById("scoreText").innerHTML =
-    "Your Score: " + score + " / 5";
-
-  let msg="";
-
-  if(score===5){
-    msg="Excellent! सभी उत्तर सही हैं।";
-  }
-  else if(score>=3){
-    msg="Good! गलत प्रश्नों की explanation दोबारा पढ़ें।";
-  }
-  else{
-    msg="अधिक अभ्यास करें और explanations को ध्यान से पढ़ें।";
-  }
-
-  document.getElementById("message").innerHTML=msg;
-
-  window.scrollTo({
-    top:document.body.scrollHeight,
-    behavior:"smooth"
+    const pBtn = document.createElement('button');
+    pBtn.className = 'p-btn';
+    pBtn.id = 'p-btn-' + idx;
+    pBtn.textContent = idx + 1;
+    pBtn.onclick = () => document.getElementById('q-card-' + idx).scrollIntoView({ behavior: 'smooth', block: 'center' });
+    palette.appendChild(pBtn);
   });
 }
 
-</script>
+function selectOption(qIdx, oIdx) {
+  if (submitted) return;
+  userAnswers[qIdx] = oIdx;
+  document.getElementById('p-btn-' + qIdx).classList.add('answered');
+}
 
+function clearOption(qIdx) {
+  if (submitted) return;
+  userAnswers[qIdx] = null;
+  const radios = document.getElementsByName('q' + qIdx);
+  radios.forEach(r => r.checked = false);
+  document.getElementById('p-btn-' + qIdx).classList.remove('answered');
+}
+
+function startTimer() {
+  clearInterval(timerInterval);
+  timerInterval = setInterval(() => {
+    if (timeLeft <= 0) {
+      clearInterval(timerInterval);
+      submitTest();
+      return;
+    }
+    timeLeft--;
+    const m = String(Math.floor(timeLeft / 60)).padStart(2, '0');
+    const s = String(timeLeft % 60).padStart(2, '0');
+    document.getElementById('timer').textContent = m + ':' + s;
+  }, 1000);
+}
+
+function submitTest() {
+  if (submitted) return;
+  submitted = true;
+  clearInterval(timerInterval);
+  let correct = 0, wrong = 0, skip = 0;
+
+  questions.forEach((item, idx) => {
+    const ans = userAnswers[idx];
+    const pBtn = document.getElementById('p-btn-' + idx);
+    const radios = document.getElementsByName('q' + idx);
+    radios.forEach(r => r.disabled = true);
+
+    document.getElementById(`lbl-${idx}-${item.ans}`).classList.add('correct');
+    document.getElementById('exp-' + idx).classList.add('show');
+
+    if (ans === null) {
+      skip++;
+    } else if (ans === item.ans) {
+      correct++;
+      pBtn.classList.remove('answered');
+      pBtn.classList.add('p-correct');
+    } else {
+      wrong++;
+      document.getElementById(`lbl-${idx}-${ans}`).classList.add('wrong');
+      pBtn.classList.remove('answered');
+      pBtn.classList.add('p-wrong');
+    }
+  });
+
+  const net = (correct * 2.0) - (wrong * 0.66);
+  const attempted = correct + wrong;
+  const acc = attempted > 0 ? ((correct / attempted) * 100).toFixed(1) : '0.0';
+
+  document.getElementById('sc-net').textContent = net.toFixed(2) + ' / 100';
+  document.getElementById('sc-correct').textContent = correct;
+  document.getElementById('sc-wrong').textContent = wrong;
+  document.getElementById('sc-skip').textContent = skip;
+  document.getElementById('sc-acc').textContent = acc + '%';
+  document.getElementById('scorecard').classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function resetTest() {
+  submitted = false;
+  userAnswers.fill(null);
+  timeLeft = 60 * 60;
+  document.getElementById('timer').textContent = '60:00';
+  document.getElementById('scorecard').classList.remove('active');
+  renderTest();
+  startTimer();
+}
+
+renderTest();
+startTimer();
+</script>
 </body>
 </html>
