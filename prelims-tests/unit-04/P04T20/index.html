@@ -1,1 +1,610 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MPPSC Prelims 2027 - Unit 4 Mock Test 20</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #f1f5f9;
+            color: #1e293b;
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        .top-header {
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+            color: #ffffff;
+            padding: 14px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            width: 100%;
+        }
+        .brand-section {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .brand-badge {
+            background-color: #f59e0b;
+            color: #0f172a;
+            font-weight: 800;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 14px;
+            letter-spacing: 0.5px;
+        }
+        .exam-title h1 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 2px;
+        }
+        .exam-title p {
+            font-size: 12px;
+            color: #cbd5e1;
+        }
+        .header-controls {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .marking-badge {
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #fef08a;
+        }
+        .timer-box {
+            background-color: #dc2626;
+            color: #ffffff;
+            padding: 7px 14px;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 2px 6px rgba(220, 38, 38, 0.4);
+        }
+        .btn {
+            padding: 8px 14px;
+            border: none;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .btn-reset {
+            background-color: #475569;
+            color: #ffffff;
+        }
+        .btn-reset:hover {
+            background-color: #334155;
+        }
+        .btn-print {
+            background-color: #0284c7;
+            color: #ffffff;
+        }
+        .btn-print:hover {
+            background-color: #0369a1;
+        }
+        .btn-submit {
+            background-color: #16a34a;
+            color: #ffffff;
+            font-size: 14px;
+            padding: 8px 18px;
+        }
+        .btn-submit:hover {
+            background-color: #15803d;
+        }
+        .main-wrapper {
+            display: flex;
+            width: 100%;
+            flex: 1;
+            padding: 18px 20px;
+            gap: 20px;
+            align-items: flex-start;
+        }
+        .questions-area {
+            flex: 1;
+            min-width: 0;
+        }
+        .score-banner {
+            display: none;
+            background: #ffffff;
+            border-left: 6px solid #16a34a;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+        .score-banner h2 {
+            font-size: 20px;
+            color: #0f172a;
+            margin-bottom: 14px;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 12px;
+        }
+        .stat-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 12px;
+            text-align: center;
+        }
+        .stat-card .val {
+            font-size: 22px;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+        .stat-card .lbl {
+            font-size: 12px;
+            color: #64748b;
+            font-weight: 600;
+        }
+        .q-card {
+            background: #ffffff;
+            border-radius: 10px;
+            padding: 20px 24px;
+            margin-bottom: 18px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e2e8f0;
+            scroll-margin-top: 85px;
+        }
+        .q-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            border-bottom: 1px solid #f1f5f9;
+            padding-bottom: 8px;
+        }
+        .q-num {
+            background-color: #eff6ff;
+            color: #1d4ed8;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+        }
+        .q-marks {
+            font-size: 12px;
+            color: #64748b;
+            font-weight: 600;
+        }
+        .q-text {
+            font-size: 16px;
+            font-weight: 600;
+            color: #0f172a;
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .option-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.18s ease;
+            background-color: #ffffff;
+        }
+        .option-item:hover {
+            background-color: #f8fafc;
+            border-color: #3b82f6;
+        }
+        .option-item.selected {
+            background-color: #eff6ff;
+            border-color: #2563eb;
+            font-weight: 600;
+        }
+        .option-item.correct {
+            background-color: #dcfce7 !important;
+            border-color: #16a34a !important;
+            color: #14532d;
+            font-weight: 700;
+        }
+        .option-item.wrong {
+            background-color: #fee2e2 !important;
+            border-color: #dc2626 !important;
+            color: #7f1d1d;
+            font-weight: 700;
+        }
+        .opt-badge {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background-color: #e2e8f0;
+            color: #334155;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 13px;
+            flex-shrink: 0;
+        }
+        .option-item.selected .opt-badge {
+            background-color: #2563eb;
+            color: #ffffff;
+        }
+        .option-item.correct .opt-badge {
+            background-color: #16a34a;
+            color: #ffffff;
+        }
+        .option-item.wrong .opt-badge {
+            background-color: #dc2626;
+            color: #ffffff;
+        }
+        .explanation-box {
+            display: none;
+            margin-top: 16px;
+            padding: 14px 16px;
+            background-color: #fffbeb;
+            border-left: 4px solid #f59e0b;
+            border-radius: 6px;
+            font-size: 14px;
+            line-height: 1.6;
+            color: #334155;
+        }
+        .explanation-box strong {
+            color: #b45309;
+        }
+        .sidebar-palette {
+            width: 310px;
+            flex-shrink: 0;
+            background: #ffffff;
+            border-radius: 10px;
+            padding: 18px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+            border: 1px solid #e2e8f0;
+            position: sticky;
+            top: 82px;
+        }
+        .palette-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+        }
+        .legend-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 14px;
+            font-size: 12px;
+            color: #475569;
+        }
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 4px;
+            display: inline-block;
+        }
+        .palette-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+            max-height: 62vh;
+            overflow-y: auto;
+            padding-right: 2px;
+        }
+        .p-btn {
+            height: 36px;
+            border: 1px solid #cbd5e1;
+            background-color: #f8fafc;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 13px;
+            color: #334155;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .p-btn:hover {
+            border-color: #2563eb;
+        }
+        .p-btn.attempted {
+            background-color: #2563eb;
+            color: #ffffff;
+            border-color: #1d4ed8;
+        }
+        .p-btn.p-correct {
+            background-color: #16a34a;
+            color: #ffffff;
+            border-color: #15803d;
+        }
+        .p-btn.p-wrong {
+            background-color: #dc2626;
+            color: #ffffff;
+            border-color: #b91c1c;
+        }
+        @media (max-width: 900px) {
+            .main-wrapper {
+                flex-direction: column;
+            }
+            .sidebar-palette {
+                width: 100%;
+                position: static;
+            }
+        }
+        @media print {
+            .top-header, .sidebar-palette, .btn {
+                display: none !important;
+            }
+            .main-wrapper {
+                padding: 0;
+            }
+            .q-card {
+                break-inside: avoid;
+                box-shadow: none;
+                border: 1px solid #ccc;
+            }
+            .explanation-box {
+                display: block !important;
+            }
+        }
+    </style>
+</head>
+<body>
 
+<header class="top-header">
+    <div class="brand-section">
+        <div class="brand-badge">MPPSC PORTAL</div>
+        <div class="exam-title">
+            <h1>MPPSC Prelims 2027 (New Syllabus) — Unit-4 : Test-20</h1>
+            <p>मध्य प्रदेश का भूगोल (Geography of Madhya Pradesh) | कुल प्रश्न: 50 | पूर्णांक: 100</p>
+        </div>
+    </div>
+    <div class="header-controls">
+        <div class="marking-badge">सही: +2.00 | गलत: -0.66 (1/3 Negative)</div>
+        <div class="timer-box">⏱ <span id="timer">60:00</span></div>
+        <button class="btn btn-reset" onclick="resetTest()">↻ Reset</button>
+        <button class="btn btn-print" onclick="window.print()">🖨 Print / PDF</button>
+        <button class="btn btn-submit" id="submitBtn" onclick="submitTest()">✔ Submit Test</button>
+    </div>
+</header>
+
+<div class="main-wrapper">
+    <div class="questions-area">
+        <div class="score-banner" id="scoreBanner">
+            <h2>📊 परीक्षा परिणाम एवं विश्लेषण (Test-20 Scorecard)</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="val" id="totalScore" style="color: #1d4ed8;">0.00</div>
+                    <div class="lbl">कुल प्राप्तांक (100 में से)</div>
+                </div>
+                <div class="stat-card">
+                    <div class="val" id="correctCount" style="color: #16a34a;">0</div>
+                    <div class="lbl">सही उत्तर (+2.00)</div>
+                </div>
+                <div class="stat-card">
+                    <div class="val" id="wrongCount" style="color: #dc2626;">0</div>
+                    <div class="lbl">गलत उत्तर (-0.66)</div>
+                </div>
+                <div class="stat-card">
+                    <div class="val" id="unattemptedCount" style="color: #64748b;">50</div>
+                    <div class="lbl">अनुत्तरित (0.00)</div>
+                </div>
+                <div class="stat-card">
+                    <div class="val" id="accuracyPct" style="color: #d97706;">0%</div>
+                    <div class="lbl">सटीकता (Accuracy)</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="questionsContainer"></div>
+    </div>
+
+    <aside class="sidebar-palette">
+        <div class="palette-title">
+            <span>Question Palette (1–50)</span>
+            <span id="attemptedSummary" style="color:#2563eb;">0/50</span>
+        </div>
+        <div class="legend-grid">
+            <div class="legend-item"><span class="dot" style="background:#f8fafc;border:1px solid #cbd5e1;"></span> शेष (Not Visited)</div>
+            <div class="legend-item"><span class="dot" style="background:#2563eb;"></span> उत्तरित (Answered)</div>
+            <div class="legend-item"><span class="dot" style="background:#16a34a;"></span> सही (Correct)</div>
+            <div class="legend-item"><span class="dot" style="background:#dc2626;"></span> गलत (Wrong)</div>
+        </div>
+        <div class="palette-grid" id="paletteGrid"></div>
+    </aside>
+</div>
+
+<script>
+    const quizData = [{"q": "मध्य प्रदेश में 'काली मिट्टी' (Regur Soil) का निर्माण मुख्यतः किन चट्टानों के अपक्षय से हुआ है?", "opts": ["आर्कियन ग्रेनाइट", "गोंडवाना बलुआ पत्थर", "दक्कन ट्रैप की बेसाल्ट चट्टानें", "विंध्यन चूना पत्थर"], "ans": 2, "exp": "मध्य प्रदेश के मालवा, निमाड़ और नर्मदा घाटी क्षेत्रों में पाई जाने वाली काली मिट्टी का निर्माण क्रिटेशियस युग में हुए ज्वालामुखी उद्गार से निर्मित दक्कन ट्रैप की बेसाल्ट चट्टानों के अपक्षय से हुआ है।"}, {"q": "निम्नलिखित में से कौन-सा जलप्रपात 'बीहड़ नदी' (Bihad River) पर स्थित है?", "opts": ["धुआंधार जलप्रपात", "पांडव जलप्रपात", "कपिलधारा जलप्रपात", "चचाई जलप्रपात"], "ans": 3, "exp": "चचाई जलप्रपात रीवा जिले में तमस (टोंस) की सहायक नदी बीहड़ पर स्थित है। इसकी ऊंचाई लगभग 130 मीटर है और यह मध्य प्रदेश के प्रमुख जलप्रपातों में से एक है।"}, {"q": "मध्य प्रदेश के किस राष्ट्रीय उद्यान में 'जॉर्ज कैसल' (George Castle) नामक भव्य भवन स्थित है?", "opts": ["माधव राष्ट्रीय उद्यान", "कान्हा राष्ट्रीय उद्यान", "बांधवगढ़ राष्ट्रीय उद्यान", "पन्ना राष्ट्रीय उद्यान"], "ans": 0, "exp": "शिवपुरी जिले में स्थित माधव राष्ट्रीय उद्यान की सबसे ऊंची चोटी पर वर्ष 1911 में जीवाजीराव सिंधिया द्वारा इंग्लैंड के सम्राट जॉर्ज पंचम के स्वागत हेतु 'जॉर्ज कैसल' भवन का निर्माण करवाया गया था।"}, {"q": "ताप्ती नदी का उद्गम मध्य प्रदेश के बैतूल जिले की किस तहसील से होता है?", "opts": ["भैंसदेही", "मुलताई", "आमला", "शाहपुर"], "ans": 1, "exp": "ताप्ती नदी का उद्गम बैतूल जिले की मुलताई (मूलतापी) तहसील से सतपुड़ा पर्वत श्रेणी से होता है। यह नर्मदा के समानांतर भ्रंश घाटी में पश्चिम की ओर बहते हुए खंभात की खाड़ी में गिरती है।"}, {"q": "मध्य प्रदेश में 'हीरा' (Diamond) उत्पादन के लिए प्रसिद्ध मजगवां और हिनौता खदानें किस जिले में स्थित हैं?", "opts": ["छतरपुर", "सतना", "पन्ना", "दमोह"], "ans": 2, "exp": "पन्ना जिले की मजगवां और हिनौता किम्बरलाइट पाइप खदानें देश में हीरा उत्पादन के लिए विश्व प्रसिद्ध हैं। इसके अतिरिक्त छतरपुर के बक्सवाहा क्षेत्र में भी हीरे के बड़े भंडार मिले हैं।"}, {"q": "जनगणना 2011 के अनुसार मध्य प्रदेश का सर्वाधिक 'जनसंख्या घनत्व' (Population Density) वाला जिला कौन-सा है?", "opts": ["इंदौर", "जबलपुर", "ग्वालियर", "भोपाल"], "ans": 3, "exp": "जनगणना 2011 के अनुसार मध्य प्रदेश का औसत जनसंख्या घनत्व 236 व्यक्ति प्रति वर्ग किमी है, जबकि सर्वाधिक जनसंख्या घनत्व भोपाल जिले (855 व्यक्ति प्रति वर्ग किमी) का है। इसके बाद इंदौर (841) का स्थान आता है।"}, {"q": "मालवा के पठार की सबसे ऊंची चोटी 'सिगार' (Sigar) की ऊंचाई कितनी है?", "opts": ["881 मीटर", "854 मीटर", "810 मीटर", "752 मीटर"], "ans": 0, "exp": "इंदौर के महू के निकट स्थित 'सिगार' चोटी मालवा के पठार की सर्वोच्च चोटी है, जिसकी ऊंचाई 881 मीटर है। इसके बाद जानापाव (854 मीटर) और धजारी (810 मीटर) चोटियां आती हैं।"}, {"q": "निम्नलिखित में से कौन-सी परियोजना मध्य प्रदेश और उत्तर प्रदेश की संयुक्त नदी घाटी परियोजना नहीं है?", "opts": ["माताटीला (रानी लक्ष्मीबाई) परियोजना", "बाणसागर परियोजना", "उर्मिल परियोजना", "केन-बेतवा लिंक परियोजना"], "ans": 1, "exp": "बाणसागर परियोजना (सोन नदी पर, शहडोल के देवलोद में) मध्य प्रदेश, उत्तर प्रदेश और बिहार (2:1:1 अनुपात) की संयुक्त परियोजना है, न कि केवल म.प्र. और उ.प्र. की।"}, {"q": "मध्य प्रदेश में 'विंध्यन कगारी प्रदेश' (Rewa-Panna Plateau) की सबसे ऊंची चोटी कौन-सी है?", "opts": ["धूपगढ़", "अमरकंटक", "सद्भावना शिखर (गुडविल पीक)", "सिद्धबाबा"], "ans": 2, "exp": "दमोह जिले के संग्रामपुर के पास स्थित 'सद्भावना शिखर' (कालुमार या गुडविल पीक, ऊंचाई 752 मीटर) विंध्याचल पर्वत श्रेणी और रीवा-पन्ना पठार की सर्वोच्च चोटी है।"}, {"q": "मध्य प्रदेश में 'एशिया का सबसे बड़ा सौर ऊर्जा संयंत्र' (750 मेगावाट) किस जिले में स्थापित किया गया है?", "opts": ["शाजापुर", "नीमच", "आगर-मालवा", "रीवा"], "ans": 3, "exp": "रीवा अल्ट्रा मेगा सोलर (RUMS) परियोजना रीवा जिले की गुढ़ तहसील में 750 मेगावाट क्षमता के साथ स्थापित की गई है, जिससे दिल्ली मेट्रो को भी बिजली आपूर्ति की जाती है।"}, {"q": "मध्य प्रदेश के किस कृषि-जलवायु क्षेत्र (Agro-Climatic Zone) में 'चावल' (धान) की खेती प्रमुखता से होती है?", "opts": ["छत्तीसगढ़ का मैदान (बालाघाट क्षेत्र)", "मालवा का पठार", "गिर्द क्षेत्र", "निमाड़ का मैदान"], "ans": 0, "exp": "मध्य प्रदेश के 11 कृषि-जलवायु क्षेत्रों में से पूर्वी भाग—विशेषकर 'छत्तीसगढ़ का मैदान' (बालाघाट) और 'कैमूर पठार एवं सतपुड़ा पहाड़ी क्षेत्र'—अधिक वर्षा के कारण धान (चावल) उत्पादन के लिए प्रसिद्ध हैं।"}, {"q": "नर्मदा नदी की कुल लंबाई 1,312 किमी है, जिसमें से मध्य प्रदेश में इसकी लंबाई कितनी है?", "opts": ["1,012 किमी", "1,077 किमी", "1,115 किमी", "985 किमी"], "ans": 1, "exp": "नर्मदा नदी की कुल लंबाई 1,312 किमी है, जिसका लगभग 82% भाग अर्थात 1,077 किमी मध्य प्रदेश में प्रवाहित होता है। शेष भाग महाराष्ट्र और गुजरात में बहता है।"}, {"q": "मध्य प्रदेश के किस जिले में 'मलाजखंड' (Malanjkhand) तांबा खदान स्थित है?", "opts": ["छिंदवाड़ा", "सिवनी", "बालाघाट", "मंडला"], "ans": 2, "exp": "बालाघाट जिले की बैहर तहसील में स्थित मलाजखंड देश की सबसे बड़ी ओपन-कास्ट तांबा (Copper) खदान है, जिसका संचालन हिंदुस्तान कॉपर लिमिटेड द्वारा किया जाता है।"}, {"q": "मध्य प्रदेश में 'शीत ऋतु' में होने वाली हल्की वर्षा को स्थानीय भाषा में क्या कहा जाता है?", "opts": ["चौमासा", "सियाला", "यूनाला", "मावठा"], "ans": 3, "exp": "शीत ऋतु (दिसंबर-जनवरी) में पश्चिमी विक्षोभ के कारण उत्तरी और पश्चिमी मध्य प्रदेश में होने वाली हल्की वर्षा को 'मावठा' कहा जाता है, जो रबी की फसलों (विशेषकर गेहूं) के लिए अत्यंत लाभदायक होती है।"}, {"q": "निम्नलिखित में से कौन-सा वन्यजीव अभयारण्य 'सोन चिड़िया' (Great Indian Bustard) के संरक्षण के लिए जाना जाता था?", "opts": ["घाटीगांव अभयारण्य", "रातापानी अभयारण्य", "नौरादेही अभयारण्य", "सैलाना अभयारण्य"], "ans": 0, "exp": "ग्वालियर जिले में स्थित घाटीगांव अभयारण्य और शिवपुरी का करैरा अभयारण्य सोन चिड़िया (ग्रेट इंडियन बस्टर्ड) के संरक्षण हेतु स्थापित किए गए थे।"}, {"q": "मध्य प्रदेश का सबसे बड़ा कोयला क्षेत्र (Coalfield) क्षेत्रफल की दृष्टि से कौन-सा है?", "opts": ["सिंगरौली कोयला क्षेत्र", "सुहागपुर कोयला क्षेत्र", "पेंच-कन्हान कोयला क्षेत्र", "जोहिला कोयला क्षेत्र"], "ans": 1, "exp": "शहडोल जिले में स्थित 'सुहागपुर कोयला क्षेत्र' (लगभग 4,142 वर्ग किमी) क्षेत्रफल की दृष्टि से मध्य प्रदेश का सबसे बड़ा कोयला क्षेत्र है, जबकि सिंगरौली में कोयले की सबसे मोटी परत (136 मीटर) पाई जाती है।"}, {"q": "जनगणना 2011 के अनुसार मध्य प्रदेश में न्यूनतम 'लिंगानुपात' (Sex Ratio) वाला जिला कौन-सा है?", "opts": ["मुरैना", "ग्वालियर", "भिंड", "दतिया"], "ans": 2, "exp": "जनगणना 2011 के अनुसार मध्य प्रदेश का औसत लिंगानुपात 931 है। राज्य में सर्वाधिक लिंगानुपात बालाघाट (1021) का है, जबकि न्यूनतम लिंगानुपात भिंड जिले (837) का है।"}, {"q": "मध्य प्रदेश की किस नदी को 'बुंदेलखंड की जीवन रेखा' कहा जाता है?", "opts": ["धसान", "केन", "सिंध", "बेतवा"], "ans": 3, "exp": "रायसेन जिले के कुमरागांव से निकलने वाली बेतवा (वेत्रवती) नदी को बुंदेलखंड की जीवन रेखा कहा जाता है। प्रदूषण के स्तर के कारण इसे 'मध्य प्रदेश की गंगा' भी कहा जाता है।"}, {"q": "मध्य प्रदेश में 'जलोढ़ मिट्टी' (Alluvial Soil) का विस्तार मुख्यतः किस क्षेत्र में पाया जाता है?", "opts": ["मध्य भारत का पठार (चंबल क्षेत्र)", "बघेलखंड का पठार", "सतपुड़ा-मैकाल श्रेणी", "नर्मदा-सोन घाटी"], "ans": 0, "exp": "जलोढ़ मिट्टी (कछारी मिट्टी) का विस्तार मध्य प्रदेश के उत्तरी भाग अर्थात मध्य भारत के पठार (मुरैना, भिंड, श्योपुर, ग्वालियर, शिवपुरी) में चंबल व उसकी सहायक नदियों के निक्षेपण से हुआ है।"}, {"q": "मध्य प्रदेश का पहला 'जीवाश्म राष्ट्रीय उद्यान' (Fossil National Park) किस जिले में स्थित है?", "opts": ["धार", "डिंडोरी", "मंडला", "उमरिया"], "ans": 1, "exp": "घुघवा जीवाश्म राष्ट्रीय उद्यान डिंडोरी जिले में स्थित है, जो मध्य प्रदेश का सबसे छोटा राष्ट्रीय उद्यान (0.27 वर्ग किमी) भी है। यहां करोड़ों वर्ष पुराने वनस्पति जीवाश्म संरक्षित हैं।"}, {"q": "सतपुड़ा पर्वत श्रेणी के अंतर्गत 'महादेव पर्वत' की सबसे ऊंची चोटी धूपगढ़ किस स्थान पर स्थित है?", "opts": ["अमरकंटक", "तामिया", "पचमढ़ी", "मुलताई"], "ans": 2, "exp": "धूपगढ़ (1,350 मीटर) नर्मदापुरम जिले के हिल स्टेशन पचमढ़ी में महादेव पर्वत पर स्थित है। यह संपूर्ण मध्य प्रदेश और सतपुड़ा श्रेणी का सर्वोच्च शिखर है।"}, {"q": "मध्य प्रदेश के किस जिले में 'चूना नगरी' (Lime City) के नाम से प्रसिद्ध कटनी स्थित है, जो किस खनिज के लिए जाना जाता है?", "opts": ["मैंगनीज", "तांबा", "लौह अयस्क", "चूना पत्थर एवं बॉक्साइट"], "ans": 3, "exp": "कटनी जिले में उच्च गुणवत्ता वाले चूना पत्थर (Limestone) और बॉक्साइट के विशाल भंडार पाए जाते हैं, जिस कारण इसे चूना नगरी कहा जाता है और यहां अनेक सीमेंट उद्योग स्थापित हैं।"}, {"q": "निम्नलिखित में से कौन-सा बांध 'चंबल नदी' पर निर्मित नहीं है?", "opts": ["बरगी बांध", "गांधी सागर बांध", "राणा प्रताप सागर बांध", "जवाहर सागर बांध"], "ans": 0, "exp": "बरगी बांध (रानी अवंती बाई लोधी सागर परियोजना) जबलपुर जिले में नर्मदा नदी पर निर्मित है, जबकि गांधी सागर (मंदसौर), राणा प्रताप सागर (चित्तौड़गढ़) और जवाहर सागर (कोटा) चंबल नदी पर हैं।"}, {"q": "मध्य प्रदेश में 'सफेद बाघ' (White Tiger) सर्वप्रथम किस क्षेत्र के जंगलों में देखा गया था?", "opts": ["पन्ना", "रीवा (सीधी-बांधवगढ़ क्षेत्र)", "कान्हा", "सतपुड़ा"], "ans": 1, "exp": "वर्ष 1951 में रीवा के महाराजा मार्तंड सिंह ने सीधी/बांधवगढ़ के जंगलों में 'मोहन' नामक सफेद बाघ को पकड़ा था। विश्व के सभी सफेद बाघ इसी मोहन के वंशज माने जाते हैं।"}, {"q": "जनगणना 2011 के अनुसार मध्य प्रदेश की कुल 'साक्षरता दर' (Literacy Rate) कितनी है?", "opts": ["73.00%", "65.32%", "69.32%", "78.74%"], "ans": 2, "exp": "जनगणना 2011 के अंतिम आंकड़ों के अनुसार मध्य प्रदेश की कुल साक्षरता दर 69.32% है, जिसमें पुरुष साक्षरता 78.73% और महिला साक्षरता 59.24% दर्ज की गई है।"}, {"q": "मध्य प्रदेश में 'कपास अनुसंधान केंद्र' (Cotton Research Centre) किस जिले में स्थित है?", "opts": ["खंडवा", "बड़वानी", "बुरहानपुर", "खरगोन"], "ans": 3, "exp": "निमाड़ क्षेत्र में कपास (सफेद सोना) के व्यापक उत्पादन के कारण खरगोन जिले में कपास अनुसंधान केंद्र स्थापित किया गया है।"}, {"q": "निम्नलिखित में से कौन-सी नदी 'कक्ष के रण' (गुजरात) में विलीन हो जाती है अथवा पश्चिम की ओर बहते हुए अरब सागर तंत्र का हिस्सा बनती है?", "opts": ["माही नदी", "केन नदी", "टोंस नदी", "सोन नदी"], "ans": 0, "exp": "माही नदी धार जिले के सरदारपुर (मिंडा गांव) से निकलकर राजस्थान और गुजरात में बहती हुई खंभात की खाड़ी (अरब सागर) में गिरती है। यह कर्क रेखा को दो बार काटने वाली विश्व की एकमात्र नदी है।"}, {"q": "मध्य प्रदेश के किस राष्ट्रीय उद्यान से होकर 'बंजर' और 'सुपर्ण' (हलोन) नदियां प्रवाहित होती हैं?", "opts": ["पेंच राष्ट्रीय उद्यान", "कान्हा राष्ट्रीय उद्यान", "संजय राष्ट्रीय उद्यान", "वन विहार राष्ट्रीय उद्यान"], "ans": 1, "exp": "मंडला एवं बालाघाट जिलों में फैले कान्हा किसली राष्ट्रीय उद्यान (म.प्र. का प्रथम एवं सबसे बड़ा राष्ट्रीय उद्यान) से होकर बंजर और हलोन नदियां प्रवाहित होती हैं।"}, {"q": "मध्य प्रदेश में 'अफीम' (Opium) की खेती मुख्यतः किन दो जिलों में की जाती है?", "opts": ["रतलाम और उज्जैन", "धार और झाबुआ", "मंदसौर और नीमच", "राजगढ़ और शाजापुर"], "ans": 2, "exp": "मध्य प्रदेश में अफीम का सर्वाधिक उत्पादन मंदसौर और नीमच जिलों में किया जाता है। नीमच में अफीम अल्कलॉइड कारखाना भी स्थापित है।"}, {"q": "मध्य प्रदेश की 'शीतकालीन राजधानी' या एकमात्र हिल स्टेशन पचमढ़ी किस पर्वत श्रेणी में स्थित है?", "opts": ["विंध्याचल श्रेणी", "कैमूर श्रेणी", "मैकाल श्रेणी", "सतपुड़ा-महादेव श्रेणी"], "ans": 3, "exp": "पचमढ़ी (नर्मदापुरम जिला) सतपुड़ा पर्वत श्रृंखला के मध्य भाग 'महादेव पर्वत' में स्थित है। इसे सतपुड़ा की रानी भी कहा जाता है।"}, {"q": "मध्य प्रदेश में 'हीरा, पन्ना और ग्रेफाइट' के अतिरिक्त 'टंगस्टन' (Tungsten) किस जिले के आगरगांव में पाया जाता है?", "opts": ["नर्मदापुरम (होशंगाबाद)", "बैतूल", "छिंदवाड़ा", "झाबुआ"], "ans": 0, "exp": "टंगस्टन (अयस्क: वुल्फ्राम) मध्य प्रदेश के नर्मदापुरम (होशंगाबाद) जिले के आगरगांव क्षेत्र में पाया जाता है। इसका उपयोग बिजली के बल्ब के फिलामेंट और कठोर मिश्रधातु बनाने में होता है।"}, {"q": "मध्य प्रदेश के किस जिले में 'सर्वाधिक वन क्षेत्रफल' (Largest Forest Area) पाया जाता है?", "opts": ["छिंदवाड़ा", "बालाघाट", "मंडला", "बैतूल"], "ans": 1, "exp": "भारत वन स्थिति रिपोर्ट (ISFR) के अनुसार क्षेत्रफल और प्रतिशत दोनों ही दृष्टियों से बालाघाट जिला मध्य प्रदेश में सर्वाधिक वन आवरण वाला जिला है, जबकि न्यूनतम वन क्षेत्र उज्जैन जिले में है।"}, {"q": "चंबल नदी के अपरदन से निर्मित 'बीहड़' (Ravines) मध्य प्रदेश के किन जिलों को सर्वाधिक प्रभावित करते हैं?", "opts": ["इंदौर, उज्जैन, देवास", "रीवा, सतना, सीधी", "मुरैना, भिंड, श्योपुर", "जबलपुर, नरसिंहपुर, मंडला"], "ans": 2, "exp": "चंबल नदी द्वारा अवनालिका अपरदन (Gully Erosion) के कारण मध्य भारत के पठार के मुरैना, भिंड और श्योपुर जिलों में गहरे खड्डों (बीहड़ों) का निर्माण हुआ है।"}, {"q": "मध्य प्रदेश में 'राष्ट्रीय सोयाबीन अनुसंधान केंद्र' (National Soybean Research Centre) कहां स्थित है?", "opts": ["उज्जैन", "भोपाल", "जबलपुर", "इंदौर"], "ans": 3, "exp": "मध्य प्रदेश को 'सोया स्टेट' कहा जाता है। यहां राष्ट्रीय सोयाबीन अनुसंधान केंद्र इंदौर में स्थित है, जबकि राज्य स्तरीय सोयाबीन अनुसंधान केंद्र उज्जैन में स्थित है।"}, {"q": "नर्मदा और सोन नदियों के उद्गम स्थल 'अमरकंटक' (अनूपपुर जिला) की भौगोलिक विशेषता क्या है?", "opts": ["यह अरीय (Radial) अपवाह प्रतिरूप का उदाहरण है", "यह वृक्षाकार अपवाह प्रतिरूप का उदाहरण है", "यह अंतःस्थलीय अपवाह क्षेत्र है", "यह डेल्टा निर्माण क्षेत्र है"], "ans": 0, "exp": "अमरकंटक (मैकाल श्रेणी) से नर्मदा पश्चिम की ओर, सोन उत्तर की ओर तथा जोहिला उत्तर-पश्चिम की ओर प्रवाहित होती है, जो अरीय (Radial) अपवाह प्रतिरूप का श्रेष्ठ उदाहरण है।"}, {"q": "मध्य प्रदेश में 'सिंगरौली ताप विद्युत गृह' (विंध्याचल सुपर थर्मल पावर स्टेशन) को कोयला और जल की आपूर्ति क्रमशः किन स्रोतों से होती है?", "opts": ["सुहागपुर खदान एवं नर्मदा नदी", "सिंगरौली कोयला क्षेत्र एवं रिहंद जलाशय", "पेंच कोयला क्षेत्र एवं तवा बांध", "कोरबा खदान एवं सोन नदी"], "ans": 1, "exp": "विंध्याचल सुपर थर्मल पावर स्टेशन (बैढ़न, सिंगरौली) एनटीपीसी की सबसे बड़ी परियोजनाओं में से एक है, जिसे सिंगरौली कोयला क्षेत्र से कोयला और रिहंद (गोविंद बल्लभ पंत सागर) जलाशय से जल प्राप्त होता है।"}, {"q": "जनगणना 2011 के अनुसार मध्य प्रदेश में 'सर्वाधिक अनुसूचित जनजाति (ST) जनसंख्या प्रतिशत' वाला जिला कौन-सा है?", "opts": ["धार", "झाबुआ", "अलीराजपुर", "बड़वानी"], "ans": 2, "exp": "जनगणना 2011 के अनुसार प्रतिशत की दृष्टि से सर्वाधिक अनुसूचित जनजाति (ST) जनसंख्या अलीराजपुर (89.0%) में है, जबकि कुल जनसंख्या (संख्यात्मक दृष्टि) में धार जिला प्रथम स्थान पर है।"}, {"q": "मध्य प्रदेश के किस राष्ट्रीय उद्यान में 'मोगली लैंड' (Mowgli Land) विकसित किया गया है?", "opts": ["कान्हा राष्ट्रीय उद्यान", "सतपुड़ा राष्ट्रीय उद्यान", "बांधवगढ़ राष्ट्रीय उद्यान", "पेंच राष्ट्रीय उद्यान"], "ans": 3, "exp": "सिवनी और छिंदवाड़ा जिलों में फैले पेंच (इंदिरा प्रियदर्शिनी) राष्ट्रीय उद्यान को रुडयार्ड किपलिंग की पुस्तक 'द जंगल बुक' की प्रेरणा माना जाता है, अतः यहां 'मोगली लैंड' विकसित किया गया है।"}, {"q": "मध्य प्रदेश में 'संगमरमर' (Marble) की चट्टानें मुख्यतः किस भूवैज्ञानिक क्रम (Geological System) से संबंधित हैं?", "opts": ["धारवाड़ क्रम (सौंसर व चिल्पी श्रेणी)", "गोंडवाना क्रम", "दक्कन ट्रैप", "कडप्पा क्रम"], "ans": 0, "exp": "जबलपुर के भेड़ाघाट में पाया जाने वाला प्रसिद्ध सफेद संगमरमर तथा बालाघाट-छिंदवाड़ा का रंगीन संगमरमर धारवाड़ शैल समूह की सौंसर श्रेणी से संबंधित है।"}, {"q": "मध्य प्रदेश की किस नदी को 'सूर्य पुत्री' (Daughter of Sun) के नाम से जाना जाता है?", "opts": ["नर्मदा", "ताप्ती", "क्षिप्रा", "चंबल"], "ans": 1, "exp": "पौराणिक मान्यताओं और प्राचीन ग्रंथों में ताप्ती नदी को भगवान सूर्य की पुत्री ('सूर्य पुत्री') कहा गया है। इसका उद्गम बैतूल के मुलताई से होता है।"}, {"q": "मध्य प्रदेश में 'ताम्रपाषाण कालीन' स्थल नवदाटोली और कायथा किन नदियों के किनारे स्थित हैं?", "opts": ["चंबल और बेतवा", "सोन और टोंस", "नर्मदा और कालीसिंध", "ताप्ती और वैनगंगा"], "ans": 2, "exp": "नवदाटोली (खरगोन) नर्मदा नदी के तट पर तथा कायथा (उज्जैन) कालीसिंध नदी के तट पर स्थित प्रमुख ताम्रपाषाण कालीन पुरातात्विक स्थल हैं।"}, {"q": "मध्य प्रदेश में 'वन्यजीव संरक्षण अधिनियम, 1972' के अंतर्गत स्थापित सबसे बड़ा वन्यजीव अभयारण्य कौन-सा है?", "opts": ["रातापानी अभयारण्य", "बोरी अभयारण्य", "गांधी सागर अभयारण्य", "नौरादेही (वीरांगना दुर्गावती) अभयारण्य"], "ans": 3, "exp": "सागर, दमोह और नरसिंहपुर जिलों में फैला नौरादेही अभयारण्य (क्षेत्रफल लगभग 1,197 वर्ग किमी) मध्य प्रदेश का सबसे बड़ा वन्यजीव अभयारण्य है। वर्तमान में इसे वीरांगना दुर्गावती टाइगर रिजर्व में सम्मिलित किया गया है।"}, {"q": "मध्य प्रदेश में 'रॉक फॉस्फेट' (Rock Phosphate) का उत्पादन मुख्यतः किस जिले में होता है?", "opts": ["झाबुआ एवं छतरपुर", "सिंगरौली एवं शहडोल", "ग्वालियर एवं मुरैना", "हरदा एवं खंडवा"], "ans": 0, "exp": "मध्य प्रदेश में रॉक फॉस्फेट के प्रमुख भंडार झाबुआ (मेघनगर क्षेत्र) और छतरपुर (हीरापुर क्षेत्र) में पाए जाते हैं। इसका उपयोग उर्वरक निर्माण में किया जाता है।"}, {"q": "मध्य प्रदेश की 'जलवायु' किस प्रकार की है?", "opts": ["भूमध्यसागरीय जलवायु", "उष्णकटिबंधीय मानसूनी जलवायु", "शीतोष्ण कटिबंधीय जलवायु", "शुष्क मरुस्थलीय जलवायु"], "ans": 1, "exp": "कर्क रेखा के मध्य प्रदेश के लगभग मध्य से गुजरने और इसकी महाद्वीपीय स्थिति के कारण मध्य प्रदेश की जलवायु 'उष्णकटिबंधीय मानसूनी' प्रकार की है।"}, {"q": "निम्नलिखित में से कौन-सी नदी 'यमुना नदी' की सीधे सहायक नदी नहीं है?", "opts": ["चंबल", "बेतवा", "क्षिप्रा", "केन"], "ans": 2, "exp": "चंबल, सिंध, बेतवा और केन मध्य प्रदेश से निकलकर सीधे उत्तर प्रदेश में यमुना नदी में मिलती हैं, जबकि क्षिप्रा नदी उज्जैन-मंदसौर होते हुए चंबल नदी में विलीन हो जाती है।"}, {"q": "मध्य प्रदेश के किस जिले में 'एशिया का पहला और विश्व का तीसरा लेजर अनुसंधान केंद्र' (RRCAT) स्थित है?", "opts": ["भोपाल", "ग्वालियर", "जबलपुर", "इंदौर"], "ans": 3, "exp": "राजा रमन्ना प्रगत प्रौद्योगिकी केंद्र (RRCAT) इंदौर में वर्ष 1984 में स्थापित किया गया था, जो लेजर और त्वरक प्रौद्योगिकी के क्षेत्र में अग्रणी अनुसंधान संस्थान है।"}, {"q": "मध्य प्रदेश में 'केन-बेतवा लिंक परियोजना' के अंतर्गत किस राष्ट्रीय उद्यान का कुछ हिस्सा डूब क्षेत्र में आता है?", "opts": ["पन्ना राष्ट्रीय उद्यान", "बांधवगढ़ राष्ट्रीय उद्यान", "माधव राष्ट्रीय उद्यान", "संजय राष्ट्रीय उद्यान"], "ans": 0, "exp": "केन नदी पर दौधन बांध के निर्माण से पन्ना राष्ट्रीय उद्यान (टाइगर रिजर्व) का लगभग 10% कोर क्षेत्र प्रभावित होता है, जिसके लिए वन्यजीव प्रबंधन योजना लागू की गई है।"}, {"q": "मध्य प्रदेश में 'सर्वाधिक वार्षिक वर्षा' किस स्थान पर दर्ज की जाती है?", "opts": ["अमरकंटक", "पचमढ़ी", "बालाघाट", "मंडला"], "ans": 1, "exp": "पचमढ़ी (नर्मदापुरम जिला) में मानसून की दोनों शाखाओं (बंगाल की खाड़ी व अरब सागर) के प्रभाव से मध्य प्रदेश की सर्वाधिक औसत वार्षिक वर्षा (लगभग 199-212 सेमी) दर्ज की जाती है।"}, {"q": "जनगणना 2011 के अनुसार मध्य प्रदेश में 'न्यूनतम जनसंख्या वृद्धि दर' (2001–2011) वाला जिला कौन-सा रहा?", "opts": ["बैतूल", "छिंदवाड़ा", "अनूपपुर", "मंदसौर"], "ans": 2, "exp": "जनगणना 2011 के अनुसार मध्य प्रदेश की दशकीय जनसंख्या वृद्धि दर 20.35% रही। इसमें सर्वाधिक वृद्धि दर इंदौर (32.88%) की तथा न्यूनतम वृद्धि दर अनूपपुर जिले (12.30%) की दर्ज की गई।"}, {"q": "मध्य प्रदेश के किस भाग में 'गोंडवाना शैल समूह' (Gondwana Rock System) का सर्वाधिक विस्तार पाया जाता है?", "opts": ["मालवा का पठार एवं निमाड़", "मध्य भारत का पठार", "बुंदेलखंड का पठार", "सतपुड़ा क्षेत्र एवं बघेलखंड (सोन-महानदी घाटी)"], "ans": 3, "exp": "गोंडवाना शैल समूह का विस्तार मध्य प्रदेश के सतपुड़ा क्षेत्र (पेंच-कन्हान घाटी) और पूर्वी बघेलखंड (सिंगरौली, सुहागपुर, जोहिला) में पाया जाता है। देश का लगभग 98% कोयला इसी शैल समूह में संचित है।"}];
+    const optionLabels = ['A', 'B', 'C', 'D'];
+    let userAnswers = new Array(quizData.length).fill(null);
+    let isSubmitted = false;
+    let timeLeft = 60 * 60;
+    let timerInterval = null;
+
+    function initTest() {
+        const qContainer = document.getElementById('questionsContainer');
+        const pGrid = document.getElementById('paletteGrid');
+        qContainer.innerHTML = '';
+        pGrid.innerHTML = '';
+
+        quizData.forEach((item, index) => {
+            const qCard = document.createElement('div');
+            qCard.className = 'q-card';
+            qCard.id = 'q-card-' + index;
+
+            let optsHtml = '';
+            item.opts.forEach((optText, optIdx) => {
+                optsHtml += `
+                    <div class="option-item" id="opt-${index}-${optIdx}" onclick="selectOption(${index}, ${optIdx})">
+                        <span class="opt-badge">${optionLabels[optIdx]}</span>
+                        <span>${optText}</span>
+                    </div>
+                `;
+            });
+
+            qCard.innerHTML = `
+                <div class="q-header">
+                    <span class="q-num">प्रश्न ${index + 1} / ${quizData.length}</span>
+                    <span class="q-marks">+2.00 | -0.66</span>
+                </div>
+                <div class="q-text">${item.q}</div>
+                <div class="options-list">${optsHtml}</div>
+                <div class="explanation-box" id="exp-${index}">
+                    <strong>सही उत्तर: (${optionLabels[item.ans]}) ${item.opts[item.ans]}</strong><br>
+                    <strong>विस्तृत व्याख्या:</strong> ${item.exp}
+                </div>
+            `;
+            qContainer.appendChild(qCard);
+
+            const pBtn = document.createElement('button');
+            pBtn.className = 'p-btn';
+            pBtn.id = 'p-btn-' + index;
+            pBtn.textContent = index + 1;
+            pBtn.onclick = () => {
+                document.getElementById('q-card-' + index).scrollIntoView({ behavior: 'smooth' });
+            };
+            pGrid.appendChild(pBtn);
+        });
+
+        startTimer();
+    }
+
+    function selectOption(qIdx, optIdx) {
+        if (isSubmitted) return;
+
+        if (userAnswers[qIdx] === optIdx) {
+            userAnswers[qIdx] = null;
+            document.getElementById(`opt-${qIdx}-${optIdx}`).classList.remove('selected');
+            document.getElementById(`p-btn-${qIdx}`).classList.remove('attempted');
+        } else {
+            if (userAnswers[qIdx] !== null) {
+                document.getElementById(`opt-${qIdx}-${userAnswers[qIdx]}`).classList.remove('selected');
+            }
+            userAnswers[qIdx] = optIdx;
+            document.getElementById(`opt-${qIdx}-${optIdx}`).classList.add('selected');
+            document.getElementById(`p-btn-${qIdx}`).classList.add('attempted');
+        }
+
+        const attemptedCount = userAnswers.filter(a => a !== null).length;
+        document.getElementById('attemptedSummary').textContent = `${attemptedCount}/${quizData.length}`;
+    }
+
+    function startTimer() {
+        clearInterval(timerInterval);
+        timerInterval = setInterval(() => {
+            if (timeLeft <= 0) {
+                clearInterval(timerInterval);
+                submitTest(true);
+                return;
+            }
+            timeLeft--;
+            const mins = Math.floor(timeLeft / 60);
+            const secs = timeLeft % 60;
+            document.getElementById('timer').textContent =
+                `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+        }, 1000);
+    }
+
+    function submitTest(autoSubmit = false) {
+        if (isSubmitted) return;
+        if (!autoSubmit) {
+            const confirmSub = confirm('क्या आप वाकई टेस्ट सबमिट करना चाहते हैं? इसके बाद आप उत्तर नहीं बदल पाएंगे।');
+            if (!confirmSub) return;
+        }
+
+        isSubmitted = true;
+        clearInterval(timerInterval);
+
+        let correct = 0;
+        let wrong = 0;
+        let unattempted = 0;
+
+        quizData.forEach((item, idx) => {
+            const chosen = userAnswers[idx];
+            const pBtn = document.getElementById('p-btn-' + idx);
+            pBtn.classList.remove('attempted');
+
+            const correctOptEl = document.getElementById(`opt-${idx}-${item.ans}`);
+            correctOptEl.classList.add('correct');
+
+            if (chosen === null) {
+                unattempted++;
+            } else if (chosen === item.ans) {
+                correct++;
+                pBtn.classList.add('p-correct');
+            } else {
+                wrong++;
+                document.getElementById(`opt-${idx}-${chosen}`).classList.add('wrong');
+                pBtn.classList.add('p-wrong');
+            }
+
+            document.getElementById('exp-' + idx).style.display = 'block';
+        });
+
+        const rawScore = (correct * 2.0) - (wrong * (2.0 / 3.0));
+        const finalScore = rawScore.toFixed(2);
+        const attemptedTotal = correct + wrong;
+        const accuracy = attemptedTotal > 0 ? Math.round((correct / attemptedTotal) * 100) : 0;
+
+        document.getElementById('totalScore').textContent = finalScore;
+        document.getElementById('correctCount').textContent = correct;
+        document.getElementById('wrongCount').textContent = wrong;
+        document.getElementById('unattemptedCount').textContent = unattempted;
+        document.getElementById('accuracyPct').textContent = accuracy + '%';
+
+        const banner = document.getElementById('scoreBanner');
+        banner.style.display = 'block';
+        banner.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function resetTest() {
+        const confirmReset = confirm('क्या आप टेस्ट को रीसेट करना चाहते हैं? आपके सभी चयनित उत्तर हट जाएंगे।');
+        if (!confirmReset) return;
+
+        isSubmitted = false;
+        userAnswers = new Array(quizData.length).fill(null);
+        timeLeft = 60 * 60;
+        document.getElementById('timer').textContent = '60:00';
+        document.getElementById('scoreBanner').style.display = 'none';
+        document.getElementById('attemptedSummary').textContent = '0/50';
+        initTest();
+    }
+
+    window.onload = initTest;
+</script>
+
+</body>
+</html>
