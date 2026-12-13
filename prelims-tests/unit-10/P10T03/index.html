@@ -1,41 +1,452 @@
 <!DOCTYPE html>
-<html lang="hi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MPPSC PORTAL | Unit 10 Test 3</title>
-<style>
-*{box-sizing:border-box}html,body{margin:0;padding:0;font-family:Arial,"Noto Sans Devanagari",sans-serif;color:#172033;background:#eef3f9}
-header{background:#111;color:#fff;text-align:center;padding:15px 10px;border-bottom:3px solid #e53935}
-header h1{margin:0 0 5px;color:#ff3434;font-size:clamp(22px,3vw,30px)}header p{margin:4px 0;font-size:14px}
-.instructions{background:#fff;margin:8px 6px;padding:12px;border:1px solid #d7e0ed;border-radius:7px;font-size:14px;line-height:1.55}
-.topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:#fff;margin:8px 6px;padding:10px;border-radius:9px;box-shadow:0 2px 8px #16274412}
-#progress{font-weight:bold;color:#1450a3}.buttons{display:flex;gap:7px;flex-wrap:wrap}
-button{border:0;border-radius:7px;padding:10px 14px;font-weight:bold;cursor:pointer}
-.back{background:#e7edf8;color:#17365f}.pdf{background:#168455;color:white}.submit{background:#1450a3;color:white}
-#questions{padding:0 6px}.question{background:#fff;border:1px solid #d7e0ed;border-radius:8px;margin:8px 0;padding:12px;width:100%}
-.question h3{font-size:16px;line-height:1.55;margin:0 0 5px}.enq{font-size:15px;line-height:1.5;margin:0 0 10px;color:#243b60}
-.option{display:flex;align-items:flex-start;gap:8px;padding:9px 10px;border:1px solid #d7e0ed;border-radius:7px;margin:6px 0;cursor:pointer;line-height:1.5}
-.option input{margin-top:5px;flex-shrink:0}.option.correct{background:#e8f7ed;border-color:#279b5a}.option.wrong{background:#fdeaea;border-color:#d83232}
-.explanation{display:none;background:#f2f6fc;padding:11px;border-radius:7px;margin-top:8px;font-size:14px;line-height:1.65}
-.result{display:none;background:#fff;border:2px solid #1450a3;padding:16px;margin:10px 6px;border-radius:8px}
-@media print{body{background:#fff}.topbar,.buttons,.result{display:none!important}.question{break-inside:avoid;border:1px solid #999}.explanation{display:block!important}header{background:#111!important;color:white!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
-</style></head><body>
-<header><h1>MPPSC PORTAL</h1><p>MPPSC Prelims 2026 | Unit-10 | Test-3</p><p>कुल प्रश्न: 50 | समय: 60 मिनट</p></header>
-<div class="instructions"><b>English Instructions:</b> Select one option for each question. Click “Submit Test” to view your score, correct answers and detailed explanations. Use “PDF / Print” to save or print the test.<br><b>हिंदी निर्देश:</b> प्रत्येक प्रश्न में एक विकल्प चुनें। स्कोर, सही उत्तर और विस्तृत व्याख्या देखने के लिए “Submit Test” दबाएँ। PDF सेव या प्रिंट करने के लिए “PDF / Print” चुनें।</div>
-<div class="topbar"><div id="progress">Attempted / हल किए: 0 / 50</div><div class="buttons"><button class="back" onclick="history.back()">← Back</button><button class="pdf" onclick="window.print()">PDF / Print</button><button class="submit" onclick="submitTest()">Submit Test</button></div></div>
-<div id="questions"></div><div class="result" id="result" aria-live="polite"></div>
-<div class="topbar"><div class="buttons"><button class="back" onclick="history.back()">← Back</button><button class="pdf" onclick="window.print()">PDF / Print</button><button class="submit" onclick="submitTest()">Submit Test</button></div></div>
-<script>
-const qs = [{"hi": "मध्य प्रदेश में जनजातीय जनसंख्या के जिला-वार वितरण की तुलना करते समय कौन-सी सावधानी सबसे आवश्यक है?", "en": "When comparing district-wise tribal population distribution in Madhya Pradesh, which caution is most essential?", "options": ["पुराने और नए जिलों की सीमाएँ समान मान लेना", "केवल एक जिले के आँकड़े देखना", "जनसंख्या प्रतिशत और कुल जनसंख्या को अलग-अलग समझना", "सभी जिलों में समान जनजातीय संरचना मानना"], "answer": 2, "explanationHi": "प्रतिशत किसी जिले की कुल आबादी में अनुपात बताता है, जबकि कुल संख्या वास्तविक जनसंख्या का आकार बताती है। जिले की सीमाओं और जनगणना-वर्ष में बदलाव भी तुलना को प्रभावित कर सकते हैं।", "explanationEn": "A percentage shows the share within a district, while the absolute number shows population size. District boundaries and census years can also affect comparisons."}, {"hi": "बैगा समुदाय के बारे में किसी सामान्यीकृत दावे की जाँच का सबसे उचित तरीका क्या है?", "en": "What is the best way to verify a generalized claim about the Baiga community?", "options": ["विभिन्न क्षेत्रों के विश्वसनीय अध्ययन और समुदाय की आवाज़ मिलाना", "उसे सभी बैगा बस्तियों पर लागू कर देना", "केवल सोशल मीडिया पोस्ट देखना", "एक पुरानी पुस्तक को अंतिम प्रमाण मानना"], "answer": 0, "explanationHi": "किसी समुदाय के भीतर भी क्षेत्रीय और पीढ़ीगत विविधता हो सकती है। अलग-अलग विश्वसनीय स्रोतों और समुदाय के अनुभवों की तुलना अतिसामान्यीकरण से बचाती है।", "explanationEn": "Regional and generational diversity can exist within a community; comparing reliable sources and community perspectives helps avoid overgeneralization."}, {"hi": "PVTG के संदर्भ में 'विशेष रूप से कमजोर' का अर्थ किस रूप में समझना चाहिए?", "en": "How should 'particularly vulnerable' be understood in the context of PVTGs?", "options": ["हर सदस्य में समान क्षमता की कमी", "सभी समुदायों का एक ही जीवन-ढंग", "समुदायों के विकास की संभावना समाप्त होना", "एक प्रशासनिक/नीतिगत श्रेणी, न कि हर व्यक्ति की समान स्थिति"], "answer": 3, "explanationHi": "PVTG एक नीतिगत श्रेणी है, जो कुछ समुदायों की विशिष्ट सामाजिक-आर्थिक चुनौतियों पर ध्यान देती है। इससे हर व्यक्ति की स्थिति या क्षमता के बारे में एक जैसा निष्कर्ष नहीं निकलता।", "explanationEn": "PVTG is a policy category addressing particular socio-economic challenges; it does not imply identical circumstances or capacities for every individual."}, {"hi": "जनजातीय क्षेत्र में मातृभाषा-आधारित प्रारंभिक शिक्षा का मुख्य शैक्षिक तर्क क्या है?", "en": "What is the main educational rationale for mother-tongue-based early education in tribal areas?", "options": ["इससे अन्य भाषाएँ सीखना असंभव हो जाता है", "बच्चे परिचित भाषा में अवधारणाएँ समझकर आगे की भाषा-सीख बेहतर कर सकते हैं", "यह केवल सांस्कृतिक प्रदर्शन के लिए है", "यह पाठ्यक्रम की जरूरत समाप्त कर देता है"], "answer": 1, "explanationHi": "परिचित भाषा में शुरुआती शिक्षा समझ और सहभागिता को सहारा देती है। इसके साथ क्षेत्रीय/राज्य भाषा और अन्य भाषाओं की क्रमिक शिक्षा भी विकसित की जा सकती है।", "explanationEn": "Early learning in a familiar language can support comprehension and participation while additional languages are introduced progressively."}, {"hi": "किसी जनजातीय बोली का दस्तावेजीकरण करते समय कौन-सा डेटा सबसे उपयोगी है?", "en": "Which data is most useful when documenting a tribal speech variety?", "options": ["केवल शब्दों की एक सूची", "केवल बाहरी व्यक्ति का अनुवाद", "वक्ता की सहमति सहित उच्चारण, संदर्भ, अर्थ और उपयोग के उदाहरण", "सभी स्थानीय रूपों को एक मानक रूप में बदल देना"], "answer": 2, "explanationHi": "शब्दों के साथ संदर्भ, उच्चारण, अर्थ और उपयोग दर्ज करने से भाषा का वास्तविक प्रयोग समझ आता है। वक्ताओं की सहमति और उनके श्रेय/गोपनीयता के विकल्प भी महत्वपूर्ण हैं।", "explanationEn": "Recording context, pronunciation, meaning and usage alongside words captures actual language use; consent and attribution or privacy preferences matter."}, {"hi": "जनजातीय लोककथा के दो संस्करण अलग-अलग हों तो शोधकर्ता को क्या करना चाहिए?", "en": "What should a researcher do when two versions of a tribal folktale differ?", "options": ["एक को झूठ घोषित करना", "केवल सबसे छोटा संस्करण रखना", "अंतर मिटाकर एक काल्पनिक संयुक्त कथा बनाना", "दोनों संस्करणों का संदर्भ, कथावाचक और अवसर दर्ज करना"], "answer": 3, "explanationHi": "मौखिक परंपराओं में कथावाचक, अवसर और क्षेत्र के अनुसार रूपांतर स्वाभाविक हैं। अंतर दर्ज करना परंपरा की जीवंतता और विविधता को सुरक्षित रखता है।", "explanationEn": "Oral traditions naturally vary by storyteller, occasion and place; documenting differences preserves their living diversity."}, {"hi": "लोकनृत्य को केवल मंचीय प्रस्तुति के आधार पर समझने की सीमा क्या है?", "en": "What is the limitation of understanding a folk dance only through stage performances?", "options": ["मंचीय रूप में मूल सामाजिक अवसर और सहभागी अर्थ छूट सकते हैं", "मंच पर नृत्य कभी होता ही नहीं", "नृत्य का संगीत से संबंध नहीं होता", "मंचीय प्रस्तुति हमेशा अवैध होती है"], "answer": 0, "explanationHi": "मंचीय प्रस्तुति में समय, पोशाक या संरचना बदल सकती है। नृत्य के सामुदायिक, अनुष्ठानिक और सामाजिक संदर्भ को समझने के लिए स्थानीय अवसरों का अध्ययन भी आवश्यक है।", "explanationEn": "Stage performances may alter duration, costume or structure; local contexts help explain the dance's social and ritual meanings."}, {"hi": "भगोरिया जैसे उत्सवों का अध्ययन करते समय सबसे संतुलित पद्धति कौन-सी है?", "en": "What is the most balanced approach to studying festivals such as Bhagoria?", "options": ["उन्हें केवल बाजार कहना", "स्थानीय अर्थ, क्षेत्रीय विविधता, ऐतिहासिक बदलाव और वर्तमान आयोजन साथ देखना", "उन्हें हर जगह बिल्कुल एक जैसा मानना", "केवल पर्यटक विवरण पर निर्भर रहना"], "answer": 1, "explanationHi": "उत्सवों के अर्थ समय और स्थान के अनुसार बदल सकते हैं। स्थानीय प्रतिभागियों, ऐतिहासिक स्रोतों और वर्तमान आयोजन का संयुक्त अध्ययन अधिक विश्वसनीय तस्वीर देता है।", "explanationEn": "Festival meanings can vary over time and place; combining local perspectives, historical sources and present-day practice gives a stronger account."}, {"hi": "गोंड चित्रकला में किसी आकृति का अर्थ तय करते समय क्या करना चाहिए?", "en": "What should be done when interpreting a motif in Gond painting?", "options": ["हर आकृति का एक सार्वभौमिक अर्थ मानना", "सिर्फ रंग देखकर निष्कर्ष निकालना", "चित्र को समुदाय से असंबद्ध मानना", "कलाकार और संदर्भ से अर्थ की पुष्टि करना"], "answer": 3, "explanationHi": "कला-रूपों में प्रतीक का अर्थ कलाकार, कथा और संदर्भ के अनुसार बदल सकता है। किसी एक अर्थ को सभी कलाकारों पर लागू करना उचित नहीं।", "explanationEn": "A motif's meaning may vary by artist, story and context; one interpretation should not be imposed on all artists."}, {"hi": "जनजातीय हस्तशिल्प की बाजार में बिक्री से लाभ किस स्थिति में अधिक न्यायसंगत रूप से समुदाय तक पहुँचेगा?", "en": "When is income from selling tribal crafts more likely to benefit the community fairly?", "options": ["जब केवल बिचौलिया मूल्य तय करे", "जब कलाकार का नाम हटा दिया जाए", "जब मूल्य, श्रेय और लाभ-वितरण में कलाकारों की भूमिका हो", "जब डिजाइन बिना अनुमति कॉपी किए जाएँ"], "answer": 2, "explanationHi": "न्यायसंगत लाभ के लिए कलाकारों का मूल्य-निर्धारण, श्रेय, उचित भुगतान और डिजाइन/ज्ञान के उपयोग पर सहमति महत्वपूर्ण है।", "explanationEn": "Fair benefit requires artists' participation in pricing, attribution, payment and decisions about use of designs or knowledge."}, {"hi": "जनजातीय भूमि-अधिकार के विवाद में केवल राजस्व नक्शा पर्याप्त क्यों नहीं हो सकता?", "en": "Why may a revenue map alone be insufficient in a tribal land-rights dispute?", "options": ["क्योंकि नक्शे का कोई उपयोग नहीं", "क्योंकि उपयोग, कब्जे, परंपरागत अधिकार और लागू कानून के अन्य साक्ष्य भी प्रासंगिक हो सकते हैं", "क्योंकि सभी भूमि विवाद केवल मौखिक होते हैं", "क्योंकि नक्शा हमेशा गलत होता है"], "answer": 1, "explanationHi": "राजस्व अभिलेख महत्वपूर्ण हैं, पर परिस्थिति के अनुसार कब्जे, परंपरागत उपयोग, सामुदायिक साक्ष्य और संबंधित कानून/प्रक्रिया भी देखनी पड़ सकती है।", "explanationEn": "Revenue records matter, but occupation, customary use, community evidence and applicable legal procedures may also be relevant."}, {"hi": "वनाधिकार कानून के सामुदायिक अधिकारों को समझने में कौन-सा अंतर महत्वपूर्ण है?", "en": "Which distinction matters when understanding community rights under forest-rights law?", "options": ["व्यक्तिगत अधिकार और सामुदायिक अधिकार एक ही बात नहीं हैं", "सभी अधिकार केवल निजी संपत्ति हैं", "सामुदायिक अधिकारों का जंगल से कोई संबंध नहीं", "दावा करने के लिए स्थानीय प्रक्रिया की जरूरत नहीं"], "answer": 0, "explanationHi": "व्यक्तिगत और सामुदायिक अधिकारों का दायरा अलग हो सकता है। अधिकारों की प्रकृति, पात्रता और मान्यता की प्रक्रिया संबंधित कानून तथा साक्ष्यों के अनुसार समझी जानी चाहिए।", "explanationEn": "Individual and community rights may differ in scope; their nature, eligibility and recognition must be assessed under the law and evidence."}, {"hi": "वन संसाधनों पर आजीविका निर्भरता का आकलन किससे अधिक सटीक होगा?", "en": "What would provide a more accurate assessment of livelihood dependence on forest resources?", "options": ["सिर्फ एक मौसम का सर्वेक्षण", "केवल नकद आय गिनना", "साल भर के मौसमी उपयोग, आय, खाद्य और गैर-आर्थिक महत्व को देखना", "सभी परिवारों को समान मानना"], "answer": 2, "explanationHi": "वन संसाधनों का महत्व मौसम, भोजन, ईंधन, औषधीय उपयोग और सांस्कृतिक प्रथाओं के अनुसार बदल सकता है। एक बार का सर्वेक्षण इस विविधता को छोड़ सकता है।", "explanationEn": "Forest dependence can vary seasonally and include food, fuel, medicinal and cultural uses; a one-time survey may miss this complexity."}, {"hi": "जनजातीय क्षेत्र में विस्थापन के प्रभाव का पूर्ण आकलन किसमें होगा?", "en": "What constitutes a fuller assessment of displacement impacts in tribal areas?", "options": ["केवल मुआवजे की राशि", "केवल मकान की कीमत", "केवल परियोजना का निर्माण समय", "भूमि, आजीविका, सामाजिक नेटवर्क, सांस्कृतिक स्थल और सेवाओं तक पहुँच"], "answer": 3, "explanationHi": "विस्थापन भूमि या घर से आगे आजीविका, सामुदायिक संबंध, पवित्र स्थलों और शिक्षा/स्वास्थ्य तक पहुँच को प्रभावित कर सकता है। इसलिए बहुआयामी आकलन जरूरी है।", "explanationEn": "Displacement can affect livelihoods, social networks, sacred places and access to services beyond housing or compensation."}, {"hi": "किसी कल्याण योजना में लाभार्थी सूची का ऑडिट क्यों आवश्यक है?", "en": "Why is auditing a beneficiary list important in a welfare scheme?", "options": ["सूची बनने के बाद कोई बदलाव संभव नहीं", "पात्र लोगों के छूटने, अपात्र प्रविष्टियों और शिकायतों की जाँच के लिए", "इससे योजना स्वतः सफल सिद्ध होती है", "केवल कागजी औपचारिकता पूरी होती है"], "answer": 1, "explanationHi": "ऑडिट से छूटे पात्र परिवारों, गलत प्रविष्टियों और प्रक्रिया-संबंधी बाधाओं का पता चल सकता है। सुधार के लिए शिकायत-निवारण और पारदर्शी मानदंड भी जरूरी हैं।", "explanationEn": "Audits can identify excluded eligible households, incorrect entries and process barriers; grievance redressal and transparent criteria support correction."}, {"hi": "दूरस्थ जनजातीय बस्ती में स्वास्थ्य सेवा की पहुँच का बेहतर संकेतक कौन-सा है?", "en": "Which is a better indicator of healthcare access in a remote tribal settlement?", "options": ["सेवा तक वास्तविक यात्रा-समय, उपलब्धता, लागत और उपयोग", "केवल निकटतम केंद्र की सीधी दूरी", "केवल जिले में डॉक्टरों की कुल संख्या", "केवल भवनों की संख्या"], "answer": 0, "explanationHi": "केंद्र की दूरी के साथ परिवहन, मौसम, खुलने का समय, कर्मचारी उपलब्धता और खर्च भी तय करते हैं कि सेवा वास्तव में उपयोग की जा सकती है या नहीं।", "explanationEn": "Travel time, transport, weather, opening hours, staffing and cost determine practical access beyond straight-line distance."}, {"hi": "पोषण कार्यक्रम के मूल्यांकन में केवल वितरित राशन गिनना किस कारण अपर्याप्त है?", "en": "Why is counting only distributed rations insufficient to evaluate a nutrition programme?", "options": ["राशन कभी उपयोग नहीं होता", "वितरण की संख्या हमेशा शून्य होती है", "राशन का पोषण से कोई संबंध नहीं", "वितरण से भोजन की गुणवत्ता, नियमित उपभोग या पोषण परिणाम अपने-आप सिद्ध नहीं होते"], "answer": 3, "explanationHi": "वितरण आउटपुट है। वास्तविक परिणाम समझने के लिए गुणवत्ता, उपयोग, नियमितता, स्वास्थ्य और पोषण-संबंधी संकेतकों का भी अध्ययन करना चाहिए।", "explanationEn": "Distribution is an output; quality, use, regularity, health and nutrition indicators are needed to assess outcomes."}, {"hi": "जनजातीय महिलाओं के आजीविका समूह का मूल्यांकन किस आधार पर अधिक उपयोगी होगा?", "en": "What basis is more useful for evaluating a tribal women's livelihood group?", "options": ["केवल समूह का नाम दर्ज करना", "केवल सदस्यों की संख्या देखना", "आय के साथ निर्णय-भागीदारी, समय-भार और लाभ पर नियंत्रण देखना", "सभी महिलाओं को समान लाभ मानना"], "answer": 2, "explanationHi": "समूह का असर आय के अलावा महिलाओं के निर्णय-अधिकार, काम के अतिरिक्त बोझ, संसाधनों पर नियंत्रण और लाभ-वितरण से भी आँका जाना चाहिए।", "explanationEn": "Impact should include income, decision-making, workload, control over resources and distribution of benefits."}, {"hi": "जनजातीय युवाओं के कौशल प्रशिक्षण का प्रभाव किससे बेहतर मापा जाएगा?", "en": "How can the impact of skills training for tribal youth be measured better?", "options": ["प्रशिक्षण पूरा होने के बाद रोजगार, आय, कौशल-उपयोग और टिकाऊपन से", "केवल नामांकन संख्या से", "केवल प्रशिक्षण भवन से", "केवल प्रमाणपत्रों की संख्या से"], "answer": 0, "explanationHi": "नामांकन और प्रमाणपत्र गतिविधि के संकेतक हैं। वास्तविक प्रभाव के लिए प्रशिक्षण के बाद कौशल का उपयोग, रोजगार/स्वरोजगार, आय और समय के साथ परिणाम देखना चाहिए।", "explanationEn": "Enrollment and certificates are activity indicators; post-training skill use, employment, income and sustainability better measure impact."}, {"hi": "जनजातीय विरासत के संरक्षण में 'जीवित विरासत' का आशय क्या है?", "en": "What is meant by 'living heritage' in tribal heritage conservation?", "options": ["केवल संग्रहालय में रखी वस्तुएँ", "समुदाय द्वारा अभ्यास, सीख और बदलाव के साथ आगे बढ़ाई जाने वाली परंपराएँ", "केवल प्राचीन खंडहर", "केवल लिखित अभिलेख"], "answer": 1, "explanationHi": "जीवित विरासत में भाषा, गीत, शिल्प, ज्ञान और प्रथाएँ शामिल हो सकती हैं जिन्हें लोग व्यवहार में बनाए रखते हैं और बदलती परिस्थितियों में आगे बढ़ाते हैं।", "explanationEn": "Living heritage includes languages, songs, crafts, knowledge and practices transmitted and adapted by people."}, {"hi": "पवित्र स्थल के संरक्षण की योजना बनाते समय कौन-सा कदम पहले होना चाहिए?", "en": "What should be an early step when planning to conserve a sacred site?", "options": ["इसे पर्यटन स्थल घोषित कर देना", "स्थल का नाम बदल देना", "संबंधित समुदाय से परामर्श और उनकी सांस्कृतिक शर्तें समझना", "स्थल पर सभी गतिविधियाँ बिना चर्चा रोक देना"], "answer": 2, "explanationHi": "पवित्र स्थल का अर्थ स्थानीय समुदाय के लिए विशेष हो सकता है। योजना बनाने से पहले समुदाय से परामर्श, पहुँच के नियम और संवेदनशील जानकारी की सुरक्षा समझनी चाहिए।", "explanationEn": "Sacred sites may have specific community meanings; consultation should clarify access rules and protection of sensitive knowledge."}, {"hi": "जनजातीय वस्तु को संग्रहालय में रखने के साथ कौन-सा विवरण विशेष रूप से उपयोगी है?", "en": "Which information is especially useful when a tribal object is placed in a museum?", "options": ["केवल वस्तु का बाजार मूल्य", "निर्माता/समुदाय, उपयोग, संदर्भ, संग्रह का इतिहास और सहमति-संबंधी जानकारी", "केवल संग्रहालय में आने की तारीख", "केवल वस्तु का आकार"], "answer": 1, "explanationHi": "वस्तु का संदर्भ और संग्रह का इतिहास दर्शक को उसका अर्थ समझने में मदद करते हैं। जहाँ उचित हो, निर्माता/समुदाय का श्रेय और सहमति की शर्तें भी दर्ज होनी चाहिए।", "explanationEn": "Context and collection history explain an object's meaning; attribution and consent conditions should be recorded where appropriate."}, {"hi": "टंट्या भील जैसे नायक की स्मृति का अध्ययन करते समय लोकगीतों का उपयोग कैसे करें?", "en": "How should folk songs be used when studying the memory of a hero such as Tantya Bhil?", "options": ["उन्हें हर घटना की शाब्दिक रिपोर्ट मानें", "उन्हें इतिहास से पूरी तरह बाहर रखें", "केवल आधुनिक संस्करण को प्रमाण मानें", "उन्हें स्मृति और जन-दृष्टिकोण का स्रोत मानकर अन्य ऐतिहासिक साक्ष्यों से मिलाएँ"], "answer": 3, "explanationHi": "लोकगीत सामुदायिक स्मृति, मूल्य और नायक की छवि को समझने में उपयोगी हैं; घटनाओं, तिथियों और विवरणों की पुष्टि के लिए अन्य स्रोतों से तुलना करनी चाहिए।", "explanationEn": "Folk songs reveal collective memory and values, but specific events and dates should be corroborated with other evidence."}, {"hi": "भीमा नायक के योगदान पर उत्तर लिखते समय सबसे मजबूत ऐतिहासिक पद्धति क्या है?", "en": "What is the strongest historical method when writing about Bhima Nayak's contribution?", "options": ["क्षेत्रीय संदर्भ, औपनिवेशिक अभिलेख और स्थानीय स्मृतियों का तुलनात्मक अध्ययन", "केवल एक लोकप्रिय वेबसाइट पर निर्भर रहना", "सभी मौखिक स्रोतों को अस्वीकार करना", "तिथियों की जाँच छोड़ देना"], "answer": 0, "explanationHi": "औपनिवेशिक अभिलेखों में प्रशासनिक पक्षपात हो सकता है, जबकि स्थानीय स्मृतियाँ अलग दृष्टिकोण देती हैं। कई प्रकार के स्रोतों का आलोचनात्मक मिलान अधिक संतुलित इतिहास बनाता है।", "explanationEn": "Colonial records may reflect administrative bias, while local memory offers other perspectives; critical comparison across sources is stronger."}, {"hi": "रानी दुर्गावती की ऐतिहासिक भूमिका को जनजातीय इतिहास के संदर्भ में पढ़ते समय क्या ध्यान रखें?", "en": "What should be kept in mind when studying Rani Durgavati in the context of tribal history?", "options": ["उन्हें केवल आधुनिक राज्य की सीमाओं से परिभाषित करना", "समकालीन राजनीतिक भूगोल, गोंड सत्ता और उपलब्ध स्रोतों का संदर्भ देखना", "उनके शासन को सामाजिक संदर्भ से अलग रखना", "हर बाद की लोककथा को समकालीन दस्तावेज मानना"], "answer": 1, "explanationHi": "रानी दुर्गावती की भूमिका समझने के लिए उनके समय का राजनीतिक भूगोल, गोंड राज्य-सत्ता और स्रोतों की प्रकृति समझना आवश्यक है। आधुनिक सीमाओं को सीधे अतीत पर लागू नहीं करना चाहिए।", "explanationEn": "Her role should be understood through the political geography and Gond polity of her time, without projecting modern boundaries backward."}, {"hi": "जनजातीय प्रतिरोध आंदोलनों की तुलना में कौन-सा तरीका सबसे वैज्ञानिक है?", "en": "Which is the most rigorous way to compare tribal resistance movements?", "options": ["सभी आंदोलनों के कारण समान मानना", "केवल नेताओं की बहादुरी की तुलना करना", "कारण, स्थानीय सत्ता-संबंध, आर्थिक दबाव, नेतृत्व और परिणाम अलग-अलग देखना", "केवल विद्रोह के वर्ष याद करना"], "answer": 2, "explanationHi": "आंदोलनों के कारण भूमि, वन, कर, श्रम और राजनीतिक हस्तक्षेप के संदर्भ में भिन्न हो सकते हैं। तुलना में स्थानीय परिस्थितियों और परिणामों का विश्लेषण जरूरी है।", "explanationEn": "Movements may arise from different land, forest, tax, labour and political pressures; comparisons should examine local conditions and outcomes."}, {"hi": "किसी ऐतिहासिक दावे के लिए स्रोतों की विश्वसनीयता का मूल्यांकन किससे होगा?", "en": "How should the reliability of sources for a historical claim be assessed?", "options": ["केवल भाषा की सरलता देखकर", "केवल स्रोत की लोकप्रियता देखकर", "किसी भी एक स्रोत को अंतिम मानकर", "लेखक की पहचान, समय, उद्देश्य, साक्ष्य और स्वतंत्र पुष्टि देखकर"], "answer": 3, "explanationHi": "स्रोत का समय, लेखक की स्थिति, उद्देश्य, प्रयुक्त साक्ष्य और स्वतंत्र पुष्टि उसकी विश्वसनीयता समझने में मदद करते हैं। लोकप्रियता अपने-आप प्रमाण नहीं है।", "explanationEn": "Date, authorship, purpose, evidence and independent corroboration help assess reliability; popularity alone is not proof."}, {"hi": "जनजातीय इतिहास में औपनिवेशिक अभिलेखों को पढ़ते समय कौन-सी सावधानी जरूरी है?", "en": "What caution is necessary when reading colonial records on tribal history?", "options": ["प्रशासनिक दृष्टिकोण और प्रयुक्त श्रेणियों की आलोचनात्मक जाँच करना", "उन्हें हमेशा पूर्णतः निष्पक्ष मानना", "उनमें लिखी हर बात को अस्वीकारना", "स्थानीय स्रोतों से तुलना न करना"], "answer": 0, "explanationHi": "औपनिवेशिक दस्तावेज प्रशासनिक उद्देश्यों और पूर्वाग्रहों से प्रभावित हो सकते हैं। उन्हें बिना जाँच स्वीकारने या पूरी तरह खारिज करने के बजाय अन्य स्रोतों से तुलना करनी चाहिए।", "explanationEn": "Colonial documents may reflect administrative purposes and biases; compare them critically with other sources rather than accepting or rejecting them wholesale."}, {"hi": "किसी समुदाय की जनसंख्या घटने के दावे की जाँच के लिए कौन-सा तरीका बेहतर है?", "en": "What is a better way to verify a claim that a community's population is declining?", "options": ["केवल एक गाँव की मौखिक राय", "एक वर्ष की अपुष्ट सूची", "तुलनीय जनगणना/सर्वेक्षण, परिभाषाओं और सीमाओं की जाँच", "सिर्फ अनुमानित संख्या"], "answer": 2, "explanationHi": "समय के साथ तुलना करने से पहले समुदाय की परिभाषा, गणना-विधि, भौगोलिक सीमा और डेटा की गुणवत्ता समान या तुलनीय होनी चाहिए।", "explanationEn": "Before comparing over time, definitions, counting methods, geographic boundaries and data quality must be comparable."}, {"hi": "जनजातीय क्षेत्रों में डिजिटल सेवा लागू करते समय कौन-सा जोखिम विशेष रूप से जाँचना चाहिए?", "en": "Which risk should be specifically checked when introducing digital services in tribal areas?", "options": ["इंटरनेट का नाम सुनना", "कनेक्टिविटी, भाषा, उपकरण, डिजिटल साक्षरता और डेटा-गोपनीयता", "तकनीक का उपयोग हमेशा आसान होना", "कागजी विकल्प हमेशा अनावश्यक होना"], "answer": 1, "explanationHi": "डिजिटल सेवा तभी प्रभावी है जब कनेक्टिविटी, भाषा, उपकरण और उपयोग-कौशल उपलब्ध हों। व्यक्तिगत डेटा की सुरक्षा और वैकल्पिक सहायता भी जरूरी है।", "explanationEn": "Digital services require connectivity, language access, devices and skills; privacy protection and assisted alternatives also matter."}, {"hi": "स्थानीय शासन में जनजातीय समुदाय की भागीदारी का वास्तविक संकेतक कौन-सा है?", "en": "Which is a meaningful indicator of tribal participation in local governance?", "options": ["केवल बैठक की फोटो", "केवल उपस्थित लोगों की सूची", "सिर्फ बैठक आयोजित होने की संख्या", "निर्णय-प्रक्रिया में प्रभाव, सूचना तक पहुँच और जवाबदेही"], "answer": 3, "explanationHi": "उपस्थिति मात्र भागीदारी नहीं है। यह देखना चाहिए कि लोगों को जानकारी मिली या नहीं, उनकी राय ने निर्णय को प्रभावित किया या नहीं और अधिकारी जवाबदेह हैं या नहीं।", "explanationEn": "Attendance alone is not participation; assess information access, influence on decisions and accountability."}, {"hi": "जनजातीय विकास नीति में समुदायों के भीतर असमानता को कैसे समझना चाहिए?", "en": "How should inequalities within tribal communities be understood in development policy?", "options": ["क्षेत्र, लिंग, आयु, दिव्यांगता और आजीविका के अंतर को डेटा में देखना", "हर परिवार की जरूरत एक जैसी मानना", "केवल समुदाय का औसत देखना", "स्थानीय विविधता को अप्रासंगिक मानना"], "answer": 0, "explanationHi": "समुदायों के भीतर भी अवसर और बाधाएँ समान नहीं होतीं। अलग-अलग समूहों के आँकड़े और परामर्श अधिक लक्षित और न्यायसंगत नीति बनाने में मदद करते हैं।", "explanationEn": "Needs and barriers vary within communities; disaggregated data and consultation support more equitable policy."}, {"hi": "जनजातीय संस्कृति पर किसी फिल्म की समीक्षा में कौन-सा प्रश्न सबसे उपयोगी है?", "en": "Which question is most useful when reviewing a film about tribal culture?", "options": ["क्या दृश्य रंगीन हैं?", "क्या समुदायों को विविध, संदर्भ सहित और अपनी आवाज़ के साथ दिखाया गया है?", "क्या फिल्म लोकप्रिय है?", "क्या सभी पात्र एक जैसे हैं?"], "answer": 1, "explanationHi": "समीक्षा में रूढ़ छवियों, विविधता, ऐतिहासिक संदर्भ और समुदाय के प्रतिनिधित्व की जाँच करनी चाहिए। लोकप्रियता अकेले सांस्कृतिक सटीकता सिद्ध नहीं करती।", "explanationEn": "Review representation, stereotypes, diversity, context and community voice; popularity alone does not establish cultural accuracy."}, {"hi": "जनजातीय ज्ञान और जैव-विविधता के संबंध पर मजबूत निष्कर्ष किस पर आधारित होगा?", "en": "What would support a strong conclusion about the relationship between tribal knowledge and biodiversity?", "options": ["हर पारंपरिक दावा बिना जाँच वैज्ञानिक तथ्य मानना", "ज्ञान को केवल अंधविश्वास कहना", "विशिष्ट ज्ञान-दावों को संदर्भ, समुदाय की अनुमति और वैज्ञानिक साक्ष्य के साथ परखना", "स्थानीय ज्ञान को जैव-विविधता से असंबद्ध मानना"], "answer": 2, "explanationHi": "स्थानीय ज्ञान पारिस्थितिकी की समझ में योगदान दे सकता है, लेकिन विशिष्ट दावों की जाँच संदर्भ और उपयुक्त साक्ष्य से करनी चाहिए। ज्ञान साझा करने में समुदाय की अनुमति भी महत्वपूर्ण है।", "explanationEn": "Local knowledge can inform ecological understanding; specific claims should be evaluated with context and suitable evidence, respecting community consent."}, {"hi": "जनजातीय क्षेत्र में संरक्षण-परियोजना के प्रभाव का मूल्यांकन कब अधिक निष्पक्ष होगा?", "en": "When is an impact evaluation of a conservation project more impartial?", "options": ["जब प्रारंभिक स्थिति, स्पष्ट संकेतक, स्थानीय अनुभव और अनपेक्षित प्रभाव भी दर्ज हों", "जब केवल सफल उदाहरण चुने जाएँ", "जब प्रभावित लोगों से बात न हो", "जब लक्ष्य बाद में बदल दिए जाएँ"], "answer": 0, "explanationHi": "पूर्व स्थिति और स्पष्ट संकेतकों के बिना बदलाव मापना कठिन है। स्थानीय अनुभव और अनपेक्षित लाभ/हानि शामिल करने से मूल्यांकन अधिक विश्वसनीय बनता है।", "explanationEn": "Baseline data, clear indicators, local experiences and unintended effects make an evaluation more credible."}, {"hi": "किसी सांस्कृतिक उत्सव में बाहरी प्रायोजन स्वीकार करने का निर्णय किस आधार पर होना चाहिए?", "en": "On what basis should outside sponsorship for a cultural festival be accepted?", "options": ["केवल प्रायोजक की राशि", "केवल दर्शकों की संख्या", "प्रायोजक की शर्तें बिना चर्चा स्वीकार करना", "समुदाय की सहमति, सांस्कृतिक नियंत्रण, पारदर्शिता और लाभ-वितरण"], "answer": 3, "explanationHi": "प्रायोजन संसाधन दे सकता है, लेकिन सांस्कृतिक नियंत्रण, आयोजन के अर्थ, तस्वीरों/रिकॉर्डिंग और आय के उपयोग पर समुदाय की सहमति व पारदर्शिता जरूरी है।", "explanationEn": "Sponsorship can provide resources, but consent, cultural control, recording rules and transparent benefit-sharing are essential."}, {"hi": "जनजातीय हस्तकला के GI टैग या सामूहिक पहचान पर चर्चा करते समय क्या अंतर समझना चाहिए?", "en": "What distinction matters when discussing GI tags or collective identity for tribal crafts?", "options": ["GI टैग हर कलाकार की आय की गारंटी देता है", "कानूनी पहचान अपने-आप बाजार में समान लाभ नहीं देती; क्रियान्वयन और भागीदारी भी जरूरी है", "सामूहिक पहचान का कलाकारों से कोई संबंध नहीं", "टैग मिलने पर गुणवत्ता-जाँच की जरूरत समाप्त होती है"], "answer": 1, "explanationHi": "भौगोलिक संकेत या सामूहिक पहचान उत्पाद की पहचान में मदद कर सकती है, लेकिन वास्तविक लाभ के लिए जागरूकता, गुणवत्ता, बाजार पहुँच और उत्पादकों की भागीदारी जरूरी है।", "explanationEn": "A geographical indication can identify a product, but benefits depend on awareness, quality, market access and producer participation."}, {"hi": "जनजातीय भाषा के पुनर्जीवन कार्यक्रम की सफलता का बेहतर संकेतक क्या होगा?", "en": "What is a better indicator of success for a tribal-language revitalization programme?", "options": ["केवल पोस्टर छपना", "केवल एक समारोह होना", "बच्चों और परिवारों में भाषा का नियमित उपयोग, सीखने के अवसर और पीढ़ीगत हस्तांतरण", "केवल शब्दकोश का आकार"], "answer": 2, "explanationHi": "कार्यक्रम का उद्देश्य भाषा का जीवित उपयोग बढ़ाना है। परिवारों, बच्चों और समुदाय के दैनिक जीवन में भाषा के प्रयोग और सीखने के अवसर देखना चाहिए।", "explanationEn": "The goal is living use; assess everyday use among families and children and opportunities for intergenerational learning."}, {"hi": "किसी जनजातीय योजना के लिए सामाजिक अंकेक्षण का मुख्य मूल्य क्या है?", "en": "What is the main value of a social audit for a tribal welfare scheme?", "options": ["सभी शिकायतें रोक देना", "केवल अधिकारियों का आंतरिक मूल्यांकन", "योजना के नियम हटाना", "समुदाय को रिकॉर्ड, खर्च और परिणाम जाँचने तथा सवाल उठाने का अवसर"], "answer": 3, "explanationHi": "सामाजिक अंकेक्षण में समुदाय सार्वजनिक जानकारी, खर्च और सेवा-वितरण की जाँच कर सकता है। निष्कर्षों पर कार्रवाई और शिकायत निवारण होने पर जवाबदेही मजबूत होती है।", "explanationEn": "A social audit lets communities examine public records, spending and delivery; follow-up action strengthens accountability."}, {"hi": "जनजातीय समुदायों की सांस्कृतिक विविधता को पढ़ाने में कौन-सी सामग्री अधिक उपयुक्त है?", "en": "Which material is more appropriate for teaching cultural diversity among tribal communities?", "options": ["समुदाय-विशिष्ट उदाहरण, स्थानीय स्रोत और विविधता को दर्शाने वाली सामग्री", "एक ही चित्र को सभी समुदायों का प्रतिनिधि मानना", "सभी समूहों के लिए एक समान विवरण", "केवल बाहरी पर्यटक पुस्तिका"], "answer": 0, "explanationHi": "समुदाय-विशिष्ट और स्थानीय स्रोतों पर आधारित सामग्री विविधता दिखाती है और रूढ़ छवियों से बचाती है। किसी एक समुदाय के उदाहरण को सभी पर लागू नहीं करना चाहिए।", "explanationEn": "Community-specific examples and local sources show diversity and avoid stereotypes; one group's example should not represent all."}, {"hi": "किसी जनजातीय समुदाय की परंपरा में बदलाव के कारण का निष्कर्ष निकालते समय क्या करना चाहिए?", "en": "What should be done when inferring why a tribal tradition changed?", "options": ["एक ही कारण मानना", "हर बदलाव को केवल आधुनिकता से जोड़ना", "समुदाय के कथन, आर्थिक-सामाजिक संदर्भ और समय-क्रम को साथ जाँचना", "बिना साक्ष्य बाहरी प्रभाव घोषित करना"], "answer": 2, "explanationHi": "परंपरा में बदलाव कई कारकों से हो सकता है। समुदाय के अपने विवरण, समय-क्रम और व्यापक सामाजिक-आर्थिक परिस्थितियों को मिलाकर कारण समझना अधिक उचित है।", "explanationEn": "Change may have multiple causes; combine community accounts, chronology and socio-economic context before drawing conclusions."}, {"hi": "जनजातीय विकास की सफलता का सबसे संतुलित मानदंड कौन-सा है?", "en": "Which is the most balanced criterion for tribal development success?", "options": ["केवल परियोजना खर्च", "सेवाओं और आजीविका में सुधार के साथ अधिकार, गरिमा और सांस्कृतिक स्वायत्तता", "केवल निर्मित भवन", "केवल लाभार्थियों की कुल संख्या"], "answer": 1, "explanationHi": "विकास का मूल्यांकन सेवा और आय के साथ अधिकारों, गरिमा, समान अवसर और सांस्कृतिक स्वायत्तता को भी ध्यान में रखकर होना चाहिए।", "explanationEn": "Development should be assessed through services and livelihoods as well as rights, dignity, equal opportunity and cultural autonomy."}, {"hi": "यदि किसी प्रश्न में दो विकल्प आंशिक रूप से सही लगें तो सर्वोत्तम उत्तर कैसे चुनें?", "en": "If two options seem partly correct, how should the best answer be chosen?", "options": ["प्रश्न के सटीक दायरे और पूर्णता से मेल खाने वाला विकल्प चुनें", "सबसे लंबा विकल्प चुनें", "हमेशा C चुनें", "दोनों विकल्प चुनें"], "answer": 0, "explanationHi": "MCQ में सही विकल्प वही है जो प्रश्न के दायरे को सबसे सटीक और पूर्ण रूप से पूरा करता है। अतिशयोक्ति, अपवादों की अनदेखी और असंबंधित विवरणों पर ध्यान दें।", "explanationEn": "Choose the option that most precisely and completely answers the question; watch for overgeneralization, ignored exceptions and irrelevant detail."}, {"hi": "जनजातीय विरासत पर डिजिटल सामग्री प्रकाशित करने के बाद कौन-सी जिम्मेदारी बनी रहती है?", "en": "What responsibility remains after publishing digital content about tribal heritage?", "options": ["प्रकाशन के बाद कोई जिम्मेदारी नहीं", "सभी उपयोगकर्ताओं को असीमित अधिकार मिल जाते हैं", "स्रोत हटाकर सामग्री स्थायी कर देना", "गलतियों, अनुमति, गोपनीयता और समुदाय की आपत्तियों पर सुधार की व्यवस्था रखना"], "answer": 3, "explanationHi": "डिजिटल प्रकाशन के बाद भी त्रुटि-सुधार, अनुमति की शर्तें, गोपनीयता और समुदाय की चिंताओं का समाधान जरूरी है। ऑनलाइन उपलब्धता अपने-आप असीमित उपयोग-अधिकार नहीं देती।", "explanationEn": "After publication, correction, consent conditions, privacy and community concerns still matter; online availability does not grant unrestricted rights."}, {"hi": "मध्य प्रदेश की जनजातीय विरासत का समग्र अध्ययन किस प्रकार सबसे मजबूत बनेगा?", "en": "What would make a comprehensive study of tribal heritage in Madhya Pradesh strongest?", "options": ["केवल नृत्यों की सूची बनाकर", "भूगोल, इतिहास, भाषा, आजीविका, शासन और समुदाय की वर्तमान भूमिका को जोड़कर", "केवल प्राचीन इतिहास पढ़कर", "आधुनिक चुनौतियों को हटाकर"], "answer": 1, "explanationHi": "समग्र अध्ययन अतीत और वर्तमान को जोड़ता है तथा भूगोल, इतिहास, भाषा, आजीविका, नीति और समुदाय की अपनी भूमिका को साथ देखता है।", "explanationEn": "A comprehensive study connects past and present across geography, history, language, livelihoods, policy and community agency."}, {"hi": "जनजातीय समुदाय की आजीविका में गैर-नकद विनिमय का महत्व समझने के लिए क्या देखना चाहिए?", "en": "What should be examined to understand the role of non-cash exchange in tribal livelihoods?", "options": ["केवल बैंक खाते", "केवल बाजार में बेची गई वस्तुएँ", "पारस्परिक सहायता, वस्तु-विनिमय और मौसमी श्रम-साझेदारी", "केवल सरकारी अनुदान"], "answer": 2, "explanationHi": "आजीविका केवल नकद आय तक सीमित नहीं होती। पारस्परिक सहायता, वस्तु-विनिमय और श्रम-साझेदारी परिवारों की सुरक्षा तथा स्थानीय अर्थव्यवस्था में महत्वपूर्ण भूमिका निभा सकते हैं।", "explanationEn": "Livelihoods extend beyond cash income; mutual aid, barter and shared labour can support household resilience and local economies."}, {"hi": "जनजातीय क्षेत्र के लिए विकास संकेतक तय करते समय कौन-सा सिद्धांत उपयुक्त है?", "en": "Which principle is suitable when choosing development indicators for a tribal area?", "options": ["स्थानीय जरूरतों के साथ तुलनीयता और समुदाय की भागीदारी बनाए रखना", "हर क्षेत्र के लिए बिना बदलाव एक ही संकेतक रखना", "केवल आसानी से गिने जाने वाले आँकड़े चुनना", "गुणात्मक अनुभवों को हमेशा हटाना"], "answer": 0, "explanationHi": "उपयुक्त संकेतक स्थानीय प्राथमिकताओं को पकड़ें, समय/क्षेत्र के अनुसार तुलना में मदद करें और समुदाय की भागीदारी से तय हों। मात्रात्मक और गुणात्मक दोनों साक्ष्य उपयोगी हो सकते हैं।", "explanationEn": "Good indicators reflect local priorities, allow meaningful comparisons and involve communities; both quantitative and qualitative evidence can help."}, {"hi": "जनजातीय क्षेत्र में किसी सड़क परियोजना के सामाजिक प्रभाव का आकलन किस तरह अधिक पूर्ण होगा?", "en": "How can the social impact of a road project in a tribal area be assessed more fully?", "options": ["केवल सड़क की लंबाई से", "केवल निर्माण लागत से", "केवल वाहनों की संख्या से", "आवागमन के लाभ के साथ भूमि, वन, पवित्र स्थलों और आजीविका पर प्रभाव देखकर"], "answer": 3, "explanationHi": "सड़क से सेवाओं और बाजार तक पहुँच बढ़ सकती है, पर भूमि, वन, सांस्कृतिक स्थलों और आजीविका पर असर भी हो सकता है। दोनों लाभ और जोखिम का मूल्यांकन आवश्यक है।", "explanationEn": "Roads can improve access to services and markets but may affect land, forests, sacred places and livelihoods; both benefits and risks matter."}, {"hi": "जनजातीय समुदाय के बारे में नीति-निर्माण में 'एक आकार सब पर लागू' दृष्टिकोण की मुख्य कमी क्या है?", "en": "What is the main weakness of a one-size-fits-all policy approach for tribal communities?", "options": ["इससे प्रशासनिक काम कभी नहीं होता", "यह सभी जरूरतों को अपने-आप पूरा करता है", "यह क्षेत्रीय, भाषाई और आजीविका-संबंधी विविधता की उपेक्षा कर सकता है", "यह स्थानीय भागीदारी बढ़ाता ही है"], "answer": 2, "explanationHi": "विभिन्न समुदायों और क्षेत्रों की जरूरतें अलग हो सकती हैं। एक जैसी योजना स्थानीय भाषा, भूगोल, आजीविका और सेवाओं की बाधाओं को नज़रअंदाज़ कर सकती है।", "explanationEn": "Communities and regions may have different needs; uniform schemes can overlook language, geography, livelihood and service barriers."}, {"hi": "जनजातीय सांस्कृतिक ज्ञान के व्यावसायिक उपयोग में लाभ-साझेदारी का उद्देश्य क्या है?", "en": "What is the purpose of benefit-sharing when tribal cultural knowledge is used commercially?", "options": ["ज्ञान का स्रोत छिपाना", "ज्ञानधारकों/समुदाय को सहमत शर्तों के अनुसार उचित लाभ और मान्यता देना", "सभी लाभ केवल खरीदार को देना", "समुदाय की सहमति को अप्रासंगिक बनाना"], "answer": 1, "explanationHi": "लाभ-साझेदारी का उद्देश्य ज्ञानधारकों और समुदायों को उचित मान्यता तथा सहमत शर्तों के अनुसार लाभ देना है। यह पारदर्शिता और सांस्कृतिक अधिकारों का सम्मान करने में मदद करती है।", "explanationEn": "Benefit-sharing aims to provide recognition and fair benefits under agreed terms, supporting transparency and respect for cultural rights."}];
-const letters=["A","B","C","D"];
-function render(){document.getElementById("questions").innerHTML=qs.map((q,i)=>`
-<article class="question" id="q${i}"><h3>प्रश्न ${i+1}. ${q.hi}</h3><p class="enq">Q${i+1}. ${q.en}</p>
-<div>${q.options.map((op,j)=>`<label class="option" id="q${i}o${j}"><input type="radio" name="q${i}" value="${j}" onchange="updateProgress()"><span><b>${letters[j]}.</b> ${op}</span></label>`).join("")}</div>
-<div class="explanation" id="exp${i}"></div></article>`).join("");}
-function updateProgress(){let n=qs.reduce((s,q,i)=>s+(document.querySelector(`input[name="q${i}"]:checked`)?1:0),0);document.getElementById("progress").textContent=`Attempted / हल किए: ${n} / ${qs.length}`;}
-function submitTest(){let attempted=0,score=0;qs.forEach((q,i)=>{const chosen=document.querySelector(`input[name="q${i}"]:checked`);if(chosen){attempted++;if(Number(chosen.value)===q.answer)score++;}
-q.options.forEach((_,j)=>document.getElementById(`q${i}o${j}`).classList.remove("correct","wrong"));
-if(chosen&&Number(chosen.value)!==q.answer)document.getElementById(`q${i}o${Number(chosen.value)}`).classList.add("wrong");
-document.getElementById(`q${i}o${q.answer}`).classList.add("correct");document.getElementById(`exp${i}`).style.display="block";
-document.getElementById(`exp${i}`).innerHTML=`<b>सही उत्तर / Correct Answer: ${letters[q.answer]}. ${q.options[q.answer]}</b><br><b>विस्तृत व्याख्या:</b> ${q.explanationHi}<br><b>Detailed Explanation:</b> ${q.explanationEn}`;});
-const r=document.getElementById("result");r.style.display="block";r.innerHTML=`<h2>परिणाम / Result</h2><p><b>स्कोर / Score:</b> ${score} / ${qs.length}</p><p><b>प्रयास किए / Attempted:</b> ${attempted} / ${qs.length}</p><p><b>गलत या छोड़े गए / Incorrect or skipped:</b> ${qs.length-score}</p><p>गलत चुना गया विकल्प लाल और सही उत्तर हरे रंग में दिखेगा। / Wrong selections appear red and correct answers green.</p>`;r.scrollIntoView({behavior:"smooth",block:"start"});}
-render();
-</script></body></html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MPPSC Prelims 2027 - Unit 10 (Test-3)</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #f0f2f5;
+            color: #1f2937;
+            width: 100%;
+            min-height: 100vh;
+        }
+        .header {
+            background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
+            color: #ffffff;
+            padding: 14px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.18);
+            width: 100%;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .header-title h1 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+        .header-title p {
+            font-size: 13px;
+            color: #dbeafe;
+        }
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .timer-badge {
+            background-color: #fef08a;
+            color: #991b1b;
+            font-weight: 800;
+            font-size: 18px;
+            padding: 7px 16px;
+            border-radius: 6px;
+            border: 2px solid #eab308;
+            min-width: 100px;
+            text-align: center;
+        }
+        .btn {
+            padding: 9px 16px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .btn-print {
+            background-color: #0d9488;
+            color: #ffffff;
+        }
+        .btn-print:hover { background-color: #0f766e; }
+        .btn-submit {
+            background-color: #dc2626;
+            color: #ffffff;
+        }
+        .btn-submit:hover { background-color: #b91c1c; }
+
+        #result-panel {
+            display: none;
+            background: #ffffff;
+            margin: 18px 24px 0 24px;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 6px solid #1d4ed8;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+        #result-panel h2 {
+            font-size: 18px;
+            color: #1e3a8a;
+            margin-bottom: 14px;
+        }
+        .score-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 14px;
+        }
+        .s-card {
+            padding: 14px;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid #e5e7eb;
+            background: #f9fafb;
+        }
+        .s-card h3 {
+            font-size: 24px;
+            margin-bottom: 4px;
+        }
+        .s-card p {
+            font-size: 13px;
+            color: #4b5563;
+            font-weight: 600;
+        }
+
+        .layout-wrapper {
+            display: flex;
+            width: 100%;
+            padding: 20px 24px;
+            gap: 20px;
+            align-items: flex-start;
+        }
+        .questions-area {
+            flex: 1;
+            min-width: 0;
+        }
+        .sidebar-palette {
+            width: 310px;
+            background: #ffffff;
+            border-radius: 10px;
+            padding: 18px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            border: 1px solid #e5e7eb;
+            position: sticky;
+            top: 84px;
+        }
+        .sidebar-palette h3 {
+            font-size: 16px;
+            color: #1e3a8a;
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        .legend-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 14px;
+            font-size: 12px;
+        }
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 4px;
+            display: inline-block;
+            flex-shrink: 0;
+        }
+        .dot-unvisited { background: #e5e7eb; border: 1px solid #9ca3af; }
+        .dot-answered { background: #2563eb; }
+        .dot-correct { background: #16a34a; }
+        .dot-wrong { background: #dc2626; }
+
+        .palette-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+            max-height: 62vh;
+            overflow-y: auto;
+            padding-right: 4px;
+        }
+        .pal-btn {
+            padding: 8px 0;
+            border-radius: 6px;
+            border: 1px solid #d1d5db;
+            background: #f3f4f6;
+            color: #1f2937;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+            text-align: center;
+            transition: 0.15s;
+        }
+        .pal-btn:hover { border-color: #1d4ed8; }
+        .pal-answered { background: #2563eb !important; color: #fff !important; border-color: #1d4ed8 !important; }
+        .pal-correct { background: #16a34a !important; color: #fff !important; border-color: #15803d !important; }
+        .pal-wrong { background: #dc2626 !important; color: #fff !important; border-color: #b91c1c !important; }
+
+        .q-card {
+            background: #ffffff;
+            border-radius: 10px;
+            padding: 20px 22px;
+            margin-bottom: 18px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+            border: 1px solid #e5e7eb;
+            scroll-margin-top: 90px;
+        }
+        .q-header {
+            font-size: 16.5px;
+            font-weight: 600;
+            line-height: 1.55;
+            margin-bottom: 14px;
+            color: #111827;
+        }
+        .q-badge {
+            background: #1e3a8a;
+            color: #fff;
+            padding: 2px 9px;
+            border-radius: 5px;
+            font-size: 13.5px;
+            margin-right: 8px;
+        }
+        .options-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 10px;
+        }
+        .opt-label {
+            display: flex;
+            align-items: center;
+            padding: 11px 14px;
+            border: 1.5px solid #d1d5db;
+            border-radius: 7px;
+            cursor: pointer;
+            background: #f9fafb;
+            font-size: 15px;
+            transition: 0.15s;
+        }
+        .opt-label:hover {
+            background: #eff6ff;
+            border-color: #3b82f6;
+        }
+        .opt-label input {
+            margin-right: 10px;
+            transform: scale(1.15);
+            cursor: pointer;
+        }
+        .opt-correct {
+            background-color: #dcfce7 !important;
+            border-color: #16a34a !important;
+            color: #14532d;
+            font-weight: 700;
+        }
+        .opt-wrong {
+            background-color: #fee2e2 !important;
+            border-color: #dc2626 !important;
+            color: #7f1d1d;
+            font-weight: 700;
+        }
+        .exp-box {
+            display: none;
+            margin-top: 14px;
+            padding: 14px 16px;
+            background-color: #fefce8;
+            border-left: 4px solid #eab308;
+            border-radius: 6px;
+            font-size: 14.5px;
+            line-height: 1.6;
+            color: #374151;
+        }
+        .exp-box strong { color: #b45309; }
+
+        .bottom-submit-wrap {
+            text-align: center;
+            padding: 15px 0 35px 0;
+        }
+
+        @media (max-width: 900px) {
+            .layout-wrapper { flex-direction: column; }
+            .sidebar-palette { width: 100%; position: static; }
+        }
+        @media print {
+            .header-actions, .sidebar-palette, .bottom-submit-wrap { display: none !important; }
+            .header { position: static; background: #1e3a8a !important; -webkit-print-color-adjust: exact; }
+            .exp-box { display: block !important; }
+            .q-card { break-inside: avoid; border: 1px solid #999; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div class="header-title">
+            <h1>MPPSC Prelims 2027 - Unit-10 (Test-3 / 20)</h1>
+            <p>मध्यप्रदेश की जनजातियाँ, विरासत, लोक संस्कृति एवं लोक साहित्य | 50 प्रश्न (No Repeat • Mixed Answers • Detailed Explanation)</p>
+        </div>
+        <div class="header-actions">
+            <div class="timer-badge" id="timer">60:00</div>
+            <button class="btn btn-print" onclick="window.print()">🖨 प्रिंट / PDF</button>
+            <button class="btn btn-submit" onclick="submitTest()">टेस्ट सबमिट करें</button>
+        </div>
+    </div>
+
+    <div id="result-panel">
+        <h2>📊 परीक्षा परिणाम विश्लेषण (MPPSC Prelims Unit-10 : Test-3)</h2>
+        <div class="score-cards">
+            <div class="s-card">
+                <h3 id="res-marks" style="color:#1e3a8a;">0 / 100</h3>
+                <p>कुल अंक (प्रति प्रश्न 2 अंक)</p>
+            </div>
+            <div class="s-card" style="background:#f0fdf4;">
+                <h3 id="res-correct" style="color:#16a34a;">0</h3>
+                <p>सही उत्तर</p>
+            </div>
+            <div class="s-card" style="background:#fef2f2;">
+                <h3 id="res-wrong" style="color:#dc2626;">0</h3>
+                <p>गलत उत्तर</p>
+            </div>
+            <div class="s-card" style="background:#f3f4f6;">
+                <h3 id="res-unattempted" style="color:#4b5563;">0</h3>
+                <p>अनुत्तरित प्रश्न</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="layout-wrapper">
+        <div class="questions-area">
+            <div id="questions-container"></div>
+            <div class="bottom-submit-wrap">
+                <button class="btn btn-submit" style="font-size:17px; padding:12px 32px;" onclick="submitTest()">✅ टेस्ट सबमिट करें और सभी व्याख्या देखें</button>
+            </div>
+        </div>
+
+        <aside class="sidebar-palette">
+            <h3>प्रश्न नेविगेशन (1 - 50)</h3>
+            <div class="legend-grid">
+                <div class="legend-item"><span class="dot dot-answered"></span> उत्तर दिया गया (Answered)</div>
+                <div class="legend-item"><span class="dot dot-unvisited"></span> शेष प्रश्न (Not Visited)</div>
+                <div class="legend-item"><span class="dot dot-correct"></span> सही उत्तर (सबमिट के बाद)</div>
+                <div class="legend-item"><span class="dot dot-wrong"></span> गलत उत्तर (सबमिट के बाद)</div>
+            </div>
+            <div class="palette-grid" id="palette-grid"></div>
+        </aside>
+    </div>
+
+    <script>
+        const quizData = [{"q": "मध्यप्रदेश की किस जनजाति में 'लमसेना' (घरजमाई) विवाह प्रथा सर्वाधिक प्रचलित है, जिसमें भावी वर ससुराल में रहकर सेवा करता है?", "options": ["सहरिया", "गोंड", "भारिया", "पनिका"], "ans": 1, "exp": "गोंड जनजाति में 'लमसेना' या सेवा विवाह प्रथा प्रचलित है। इसमें यदि लड़का वधूमूल्य चुकाने में असमर्थ होता है, तो वह विवाह से पूर्व भावी ससुर के घर रहकर सेवा करता है। इसे 'चरघिया' भी कहा जाता है।"}, {"q": "भील जनजाति द्वारा पहाड़ी ढलानों पर की जाने वाली झूम (स्थानांतरित) कृषि को स्थानीय भाषा में क्या कहा जाता है?", "options": ["बेवार", "दहिया", "चिमाता", "पोंडू"], "ans": 2, "exp": "भील जनजाति द्वारा पहाड़ी क्षेत्रों में वनों को जलाकर की जाने वाली कृषि को 'चिमाता' तथा मैदानी भागों में की जाने वाली कृषि को 'दजिया' कहा जाता है। 'बेवार' और 'दहिया' बैगा जनजाति की कृषि पद्धतियाँ हैं।"}, {"q": "निम्नलिखित में से किस जनजाति का संबंध 'कबीरपंथ' से है तथा वे स्वयं को कबीर का अनुयायी मानते हैं?", "options": ["पनिका", "कोल", "कोरकू", "सौर"], "ans": 0, "exp": "मध्यप्रदेश के सीधी, सिंगरौली, शहडोल और अनूपपुर जिलों में निवास करने वाली 'पनिका' जनजाति कबीरपंथी है। ये मांस-मदिरा का सेवन नहीं करते और कबीरदास जी को अपना आराध्य मानते हैं।"}, {"q": "बैगा जनजाति के संबंध में निम्नलिखित में से कौन-सा कथन असत्य है?", "options": ["ये धरती को अपनी माँ मानते हैं और उस पर हल नहीं चलाते।", "इनका प्रमुख देवता 'बूढ़ादेव' हैं जो साल वृक्ष में निवास करते हैं।", "बैगा जनजाति में 'घोटुल' युवागृह प्रथा पाई जाती है।", "वेरियर एल्विन ने 'द बैगा' नामक पुस्तक लिखी है।"], "ans": 2, "exp": "'घोटुल' युवागृह प्रथा मुख्यतः गोंड (मुड़िया) जनजाति में पाई जाती है, न कि बैगा जनजाति में। शेष सभी कथन बैगा जनजाति के संदर्भ में पूर्णतः सत्य हैं।"}, {"q": "छिंदवाड़ा जिले के 'पातालकोट' में निवास करने वाली भारिया जनजाति की बसाहट (गांव) को क्या कहा जाता है?", "options": ["फाल्या", "ढाना", "सहराना", "टोला"], "ans": 1, "exp": "भारिया जनजाति के निवास स्थान (बस्ती) को 'ढाना' कहा जाता है। 'फाल्या' भीलों के मोहल्ले को तथा 'सहराना' सहरिया जनजाति की बस्ती को कहा जाता है।"}, {"q": "संविधान के किस अनुच्छेद के तहत राष्ट्रपति को किसी राज्य के राज्यपाल से परामर्श के पश्चात किसी जाति या जनजाति को 'अनुसूचित जनजाति' (ST) घोषित करने का अधिकार है?", "options": ["अनुच्छेद 338(क)", "अनुच्छेद 341", "अनुच्छेद 342", "अनुच्छेद 244(1)"], "ans": 2, "exp": "भारतीय संविधान के अनुच्छेद 342(1) के अंतर्गत राष्ट्रपति को संबंधित राज्य के राज्यपाल से परामर्श कर किसी जनजाति या जनजातीय समुदाय को अनुसूचित जनजाति के रूप में अधिसूचित करने का अधिकार प्राप्त है।"}, {"q": "कोरकू जनजाति में मृतकों की स्मृति में लकड़ी का स्तंभ गाड़ने की प्रथा को क्या कहा जाता है?", "options": ["सिडोली प्रथा", "भगत प्रथा", "काकड़ प्रथा", "माताबाई प्रथा"], "ans": 0, "exp": "कोरकू जनजाति में मृतक संस्कार के दौरान मृत व्यक्ति की स्मृति में सागौन की लकड़ी का एक नक्काशीदार स्तंभ (मंडा) स्थापित किया जाता है, जिसे 'सिडोली प्रथा' कहते हैं।"}, {"q": "सहरिया जनजाति का संग्रहालय मध्यप्रदेश के किस जिले में स्थित है?", "options": ["शिवपुरी", "श्योपुर", "गुना", "अशोकनगर"], "ans": 1, "exp": "सहरिया जनजाति की कला, संस्कृति और जीवनशैली को संरक्षित करने के उद्देश्य से 'सहरिया जनजातीय संग्रहालय' की स्थापना श्योपुर जिले में की गई है।"}, {"q": "गोंड जनजाति के प्रमुख उपवर्गों और उनके व्यवसायों के संदर्भ में सही सुमेलित युग्म चुनिए:", "options": ["अगरिया — लोहे का काम करने वाले", "प्रधान — बढ़ईगिरी करने वाले", "ओझा — नृत्य एवं गान करने वाले", "सोलहास — तंत्र-मंत्र एवं झाड़-फूंक करने वाले"], "ans": 0, "exp": "गोंड जनजाति में 'अगरिया' लोहे का कार्य करते हैं (इनके देवता लोहासुर हैं), 'प्रधान' मंदिरों में पूजा-पाठ एवं कथा वाचन करते हैं, 'ओझा' तांत्रिक क्रियाएं करते हैं तथा 'सोलहास' बढ़ईगिरी का कार्य करते हैं।"}, {"q": "जनजातीय व्यक्तित्व 'टंट्या भील' (टंट्या मामा) को अंग्रेजों द्वारा फांसी कहाँ दी गई थी?", "options": ["इंदौर", "महू", "जबलपुर", "खंडवा"], "ans": 2, "exp": "भारतीय रॉबिनहुड के नाम से प्रसिद्ध टंट्या भील को 1889 में गिरफ्तार कर जबलपुर सेंट्रल जेल में रखा गया था, जहाँ 4 दिसंबर 1889 को उन्हें फांसी दी गई। उनकी समाधि पातालपानी (इंदौर) में स्थित है।"}, {"q": "पेसा अधिनियम (PESA Act - पंचायत उपबंध अनुसूचित क्षेत्रों पर विस्तार अधिनियम) किस वर्ष पारित किया गया था?", "options": ["1992", "1994", "1996", "1999"], "ans": 2, "exp": "भूरिया समिति की सिफारिशों के आधार पर संसद द्वारा 24 दिसंबर 1996 को पेसा अधिनियम (PESA Act, 1996) पारित किया गया। मध्यप्रदेश ने नवंबर 2022 में राज्य पेसा नियम लागू किए।"}, {"q": "मध्यप्रदेश की किस जनजाति की उपजातियाँ 'नरोतिया', 'भरौतिया', 'रायमैना' और 'कठमैना' हैं?", "options": ["कोल", "बैगा", "कोरकू", "भारिया"], "ans": 1, "exp": "नरोतिया, भरौतिया, रायमैना, कठमैना, कोंधवान और रेमैना मध्यप्रदेश की विशेष पिछड़ी जनजाति 'बैगा' की प्रमुख उपजातियाँ हैं।"}, {"q": "भील जनजाति की विश्व प्रसिद्ध 'पिथौरा भित्ति चित्रकला' किस देवता से संबंधित है?", "options": ["बूढ़ादेव", "बाबा पिथौरा (पिथौरा देव)", "लोहासुर", "ठाकुर देव"], "ans": 1, "exp": "पिथौरा चित्रकला भील और भिलाला जनजाति की पारंपरिक भित्ति चित्रकला है, जिसमें 'बाबा पिथौरा' (पिथौरा देव) की कथा और घोड़े के चित्र प्रमुखता से उकेरे जाते हैं। पेमा फाल्या इसके प्रसिद्ध कलाकार रहे हैं।"}, {"q": "1930 के 'घोड़ाडोंगरी जंगल सत्याग्रह' का नेतृत्व किस जनजातीय नायक ने किया था?", "options": ["भीमा नायक", "गंजन सिंह कोरकू", "बादल भोई", "रघुनाथ शाह"], "ans": 1, "exp": "बैतूल जिले के घोड़ाडोंगरी में अगस्त 1930 में हुए जंगल सत्याग्रह का नेतृत्व 'गंजन सिंह कोरकू' और बंजारी सिंह कोरकू ने किया था।"}, {"q": "निम्नलिखित में से कौन-सा लोकनृत्य भारिया जनजाति से संबंधित है?", "options": ["भड़म और सैतम", "परधौनी और रीना", "भगोरिया और दोहा", "चटकोरा और खंब स्वांग"], "ans": 0, "exp": "'भड़म', 'सैतम', 'करमा' और 'शैला' भारिया जनजाति के प्रमुख लोकनृत्य हैं। 'चटकोरा' और 'खंब स्वांग' कोरकू जनजाति के नृत्य हैं।"}, {"q": "मध्यप्रदेश राज्य अनुसूचित जनजाति आयोग का गठन किस वर्ष किया गया था?", "options": ["1990", "1995", "2000", "2003"], "ans": 1, "exp": "मध्यप्रदेश राज्य अनुसूचित जनजाति आयोग अधिनियम, 1995 के तहत वर्ष 1995 में इस आयोग का गठन किया गया था। इसमें एक अध्यक्ष और दो अशासकीय सदस्य होते हैं।"}, {"q": "गोंडवाना राज्य के शासक 'शंकर शाह' और उनके पुत्र 'रघुनाथ शाह' को 1857 की क्रांति के दौरान अंग्रेजों द्वारा किस प्रकार मृत्युदंड दिया गया था?", "options": ["फांसी पर लटकाकर", "तोप के मुँह से बांधकर उड़ाया गया", "कालापानी की सजा देकर", "गोली मारकर"], "ans": 1, "exp": "18 सितंबर 1857 को जबलपुर में अंग्रेज कमिश्नर क्लार्क के आदेश पर गोंड राजा शंकर शाह और कुंवर रघुनाथ शाह को विद्रोह भड़काने के आरोप में तोप के मुँह से बांधकर उड़ा दिया गया था।"}, {"q": "निम्नलिखित में से किस जनजातीय चित्रकार को 'गोंड चित्रकला' के क्षेत्र में पद्मश्री सम्मान प्राप्त हुआ है?", "options": ["भूरी बाई", "दुर्गाबाई व्याम", "पेमा फाल्या", "अर्जुन सिंह धुर्वे"], "ans": 1, "exp": "डिंडोरी जिले की 'दुर्गाबाई व्याम' को गोंड चित्रकला (डिगना कला) के लिए वर्ष 2022 में पद्मश्री से सम्मानित किया गया। भूरी बाई (2021) भील चित्रकला से संबंधित हैं, जबकि अर्जुन सिंह धुर्वे (2022) बैगा परधौनी नृत्य से जुड़े हैं।"}, {"q": "मध्यप्रदेश की किस जनजाति में 'दूध लौटावा' विवाह प्रथा प्रचलित है?", "options": ["भील", "सहरिया", "गोंड", "कोल"], "ans": 2, "exp": "गोंड जनजाति में ममेरे या फुफेरे भाई-बहनों के बीच होने वाले विवाह को 'दूध लौटावा' कहा जाता है, जिसे समाज में अत्यंत श्रेष्ठ और सम्मानजनक माना जाता है।"}, {"q": "पारंपरिक बीजों के संरक्षण एवं 'मिलेट (श्री अन्न) क्वीन' के नाम से प्रसिद्ध बैगा जनजाति की महिला कौन हैं?", "options": ["बाबूलाल दहिया", "अर्जुन सिंह धुर्वे", "जोधाबाई बैगा", "लहरी बाई"], "ans": 3, "exp": "डिंडोरी जिले के सिलपीड़ी गाँव की बैगा जनजाति की महिला 'लहरी बाई' ने 150 से अधिक दुर्लभ मोटे अनाजों (श्री अन्न) के बीजों का बैंक तैयार किया है, जिसके लिए वे राष्ट्रीय स्तर पर सम्मानित हुई हैं।"}, {"q": "कोरकू जनजाति द्वारा किया जाने वाला 'खंब स्वांग' किस अवसर पर आयोजित किया जाता है?", "options": ["विवाह के अवसर पर", "नवरात्रि से देवप्रबोधिनी एकादशी तक", "मकर संक्रांति पर", "मृत्यु संस्कार पर"], "ans": 1, "exp": "'खंब स्वांग' कोरकू जनजाति का प्रसिद्ध लोकनाट्य है, जो क्वार (आश्विन) मास की नवरात्रि से लेकर कार्तिक मास की देवप्रबोधिनी एकादशी तक मेघनाद स्तंभ के चारों ओर किया जाता है।"}, {"q": "जनगणना 2011 के अनुसार मध्यप्रदेश की कुल जनसंख्या में अनुसूचित जनजाति (ST) का प्रतिशत कितना है?", "options": ["15.6%", "18.4%", "21.1%", "24.5%"], "ans": 2, "exp": "2011 की जनगणना के अनुसार मध्यप्रदेश में अनुसूचित जनजाति की कुल जनसंख्या 1,53,16,784 है, जो राज्य की कुल जनसंख्या का 21.1% है। देश में सर्वाधिक जनजातीय जनसंख्या मध्यप्रदेश में ही निवास करती है।"}, {"q": "अलीराजपुर और झाबुआ क्षेत्र में होली से पूर्व आयोजित होने वाले 'भगोरिया पर्व' के तीन चरणों का सही क्रम क्या है?", "options": ["गुलालिया — गोल गधेड़ो — उजाड़िया", "उजाड़िया — गुलालिया — गोल गधेड़ो", "गोल गधेड़ो — उजाड़िया — गुलालिया", "गुलालिया — उजाड़िया — गोल गधेड़ो"], "ans": 0, "exp": "भगोरिया हाट 7 दिनों तक चलता है जिसे तीन भागों में बांटा जाता है: प्रथम दो दिन 'गुलालिया', अगले तीन दिन 'गोल गधेड़ो' (मुख्य विवाह उत्सव) और अंतिम दो दिन 'उजाड़िया' कहलाते हैं।"}, {"q": "मध्यप्रदेश के किस जिले में गोंड शासकों से संबंधित ऐतिहासिक 'मदन महल' किला स्थित है?", "options": ["मंडला", "जबलपुर", "दमोह", "नरसिंहपुर"], "ans": 1, "exp": "गोंड शासक राजा मदन शाह द्वारा जबलपुर में 'मदन महल' किले का निर्माण कराया गया था, जिसका उपयोग बाद में रानी दुर्गावती और संग्राम शाह ने किया।"}, {"q": "कोल जनजाति की पारंपरिक पंचायत को क्या कहा जाता है?", "options": ["गोहिया", "पटेल", "कोतवार", "मांझी"], "ans": 0, "exp": "मध्यप्रदेश के रीवा, सतना, सीधी और शहडोल जिलों में निवास करने वाली 'कोल' जनजाति की पंचायत को 'गोहिया' कहा जाता है तथा इसके मुखिया को 'चौधरी' कहते हैं।"}, {"q": "वीरांगना रानी दुर्गावती का जन्म किस राजवंश में हुआ था?", "options": ["गोंड राजवंश", "चंदेल राजवंश", "कलचुरी राजवंश", "परमार राजवंश"], "ans": 1, "exp": "वीरांगना रानी दुर्गावती का जन्म कालिंजर के चंदेल राजा कीर्तिसिंह (सालिवाहन) के परिवार में हुआ था। उनका विवाह गढ़ा-मंडला के गोंड शासक दलपत शाह से हुआ था।"}, {"q": "मध्यप्रदेश सरकार द्वारा संचालित 'आहार अनुदान योजना' के तहत विशेष पिछड़ी जनजातियों (बैगा, भारिया, सहरिया) की महिला मुखिया को प्रतिमाह कितनी राशि दी जाती है?", "options": ["₹1000", "₹1250", "₹1500", "₹2000"], "ans": 2, "exp": "कुपोषण से मुक्ति दिलाने के उद्देश्य से मध्यप्रदेश की तीन विशेष पिछड़ी जनजातियों (PVTG) की महिला मुखिया के खाते में आहार अनुदान योजना के तहत ₹1500 प्रतिमाह की सहायता राशि दी जाती है।"}, {"q": "भील जनजाति में 'बदवो' (बड़वा) किसे कहा जाता है?", "options": ["गाँव के मुखिया को", "सबसे पवित्र और पूजनीय व्यक्ति/चिकित्सक को", "विवाह कराने वाले पुरोहित को", "शिकार दल के नेता को"], "ans": 1, "exp": "भील जनजाति में 'बड़वा' (बदवो) को अत्यंत पवित्र व्यक्ति माना जाता है, जो धार्मिक अनुष्ठानों के साथ-साथ पारंपरिक रूप से रोगों का उपचार भी करता है। गाँव के मुखिया को 'तड़वी' या 'पटेल' कहते हैं।"}, {"q": "निम्नलिखित में से कौन-सी जनजाति स्वयं को रामायण काल की माता 'शबरी' का वंशज मानती है?", "options": ["कोल", "सहरिया", "पारधी", "अंध"], "ans": 0, "exp": "कोल जनजाति स्वयं को रामायण काल की माता शबरी का वंशज मानती है। 'कोलदहका' इनका प्रमुख पारंपरिक नृत्य है।"}, {"q": "जनजातीय लोक कला और बोली विकास अकादमी (मध्यप्रदेश संस्कृति परिषद) की स्थापना भोपाल में कब की गई थी?", "options": ["1975", "1980", "1985", "1992"], "ans": 1, "exp": "मध्यप्रदेश की जनजातीय एवं लोक कलाओं के संरक्षण, संवर्धन और अनुसंधान के लिए वर्ष 1980 में भोपाल में 'आदिवासी लोक कला एवं बोली विकास अकादमी' की स्थापना की गई थी।"}, {"q": "1857 की क्रांति के महान नायक भीमा नायक का जन्म मध्यप्रदेश के किस जिले के पंचमोहली गाँव में हुआ था?", "options": ["खरगोन", "बड़वानी", "धार", "खंडवा"], "ans": 1, "exp": "भीमा नायक का जन्म बड़वानी रियासत के पंचमोहली गाँव में हुआ था। उन्होंने सेंधवा और अंबापानी के युद्ध में अंग्रेजों को कड़ी टक्कर दी थी। उन्हें 'निमाड़ का रॉबिनहुड' कहा जाता है।"}, {"q": "बैगा जनजाति द्वारा विवाह के अवसर पर बारात की अगवानी के समय हाथी की आकृति बनाकर किया जाने वाला नृत्य कौन-सा है?", "options": ["परधौनी नृत्य", "बिलमा नृत्य", "सुआ नृत्य", "फाग नृत्य"], "ans": 0, "exp": "'परधौनी' बैगा जनजाति का प्रमुख विवाह नृत्य है, जिसमें वर पक्ष के स्वागत में चारपाई पर कपड़ा ढककर हाथी का रूप बनाया जाता है और नृत्य किया जाता है।"}, {"q": "मध्यप्रदेश का सर्वाधिक अनुसूचित जनजाति (ST) जनसंख्या वाला जिला (2011 जनगणना के अनुसार) कौन-सा है?", "options": ["अलीराजपुर", "झाबुआ", "धार", "बड़वानी"], "ans": 2, "exp": "जनगणना 2011 के अनुसार संख्या की दृष्टि से सर्वाधिक जनजातीय जनसंख्या 'धार' जिले (12,22,814) में निवास करती है, जबकि प्रतिशत की दृष्टि से सर्वाधिक जनजाति 'अलीराजपुर' (89%) में है।"}, {"q": "निम्नलिखित में से किस जनजाति का संबंध 'मुंडारी' या 'कोलेरियन' भाषा परिवार से माना जाता है?", "options": ["भील", "गोंड", "कोरकू", "सहरिया"], "ans": 2, "exp": "कोरकू जनजाति का संबंध 'मुंडा' या 'कोलेरियन' भाषा परिवार से है, जबकि गोंड जनजाति 'द्रविड़' परिवार से संबंधित है।"}, {"q": "गोंड जनजाति के प्रसिद्ध 'बाना' वाद्ययंत्र का संबंध किस उपजाति से है?", "options": ["अगरिया", "प्रधान", "ओझा", "नगारची"], "ans": 1, "exp": "गोंड जनजाति के 'प्रधान' उपवर्ग के लोग 'बाना' नामक पारंपरिक तंतु वाद्ययंत्र बजाकर गोंड राजाओं और देवताओं की गाथाएं (पंडवानी और गोंडवानी) गाते हैं।"}, {"q": "मध्यप्रदेश में 'जनजातीय गौरव दिवस' प्रतिवर्ष किस तिथि को मनाया जाता है?", "options": ["9 अगस्त", "15 नवंबर", "4 दिसंबर", "24 जून"], "ans": 1, "exp": "भगवान बिरसा मुंडा की जयंती के अवसर पर प्रतिवर्ष '15 नवंबर' को पूरे देश और मध्यप्रदेश में जनजातीय गौरव दिवस मनाया जाता है। 9 अगस्त को विश्व आदिवासी दिवस मनाया जाता है।"}, {"q": "निम्नलिखित में से कौन-सा आभूषण भील महिलाओं द्वारा पैरों में पहना जाता है?", "options": ["कंदोरा", "रमझोल", "हंसली", "बोरला"], "ans": 1, "exp": "'रमझोल' भील महिलाओं द्वारा पैरों में पहना जाने वाला पीतल या चांदी का घुंघरूदार आभूषण है। 'कंदोरा' कमर में, 'हंसली' गले में तथा 'बोरला' माथे पर पहना जाता है।"}, {"q": "अशोकनगर और गुना क्षेत्र में सहरिया जनजाति द्वारा पुरुषों के सिर पर बांधे जाने वाले साफे को क्या कहा जाता है?", "options": ["खपट्टा", "सलूका", "पंछा", "फेंटा"], "ans": 0, "exp": "सहरिया जनजाति के पुरुषों द्वारा सिर पर बांधे जाने वाले साफे को 'खपट्टा' कहा जाता है, जबकि कमर से नीचे पहनी जाने वाली धोती को 'पंछा' और अंगरखे को 'सलूका' कहते हैं।"}, {"q": "भोपाल स्थित 'इंदिरा गांधी राष्ट्रीय मानव संग्रहालय' की स्थापना किस वर्ष हुई थी?", "options": ["1977", "1982", "1985", "1990"], "ans": 0, "exp": "मानव विकास और जनजातीय संस्कृति को प्रदर्शित करने वाले 'इंदिरा गांधी राष्ट्रीय मानव संग्रहालय' की स्थापना मार्च 1977 में (प्रारंभ में दिल्ली में, बाद में श्यामला हिल्स भोपाल में स्थानांतरित) की गई थी।"}, {"q": "गोंड जनजाति में वधू की 'बिदाई' या 'गौना' के समय गाया जाने वाला प्रमुख लोकगीत कौन-सा है?", "options": ["बिरहा", "सजनी", "सुआ", "फाग"], "ans": 1, "exp": "गोंड जनजाति में वधू की विदाई के समय 'सजनी' गीत गाया जाता है। 'सुआ' गीत मुख्य रूप से दीपावली के आसपास महिलाओं द्वारा तोते को संबोधित करके गाया जाता है।"}, {"q": "मध्यप्रदेश की कौन-सी जनजाति मुख्यतः 'शिकार' और 'पक्षी पकड़ने' के पारंपरिक व्यवसाय से जुड़ी रही है?", "options": ["पारधी", "पनिका", "सौर", "कंवर"], "ans": 0, "exp": "भोपाल, रायसेन और सीहोर क्षेत्रों में निवास करने वाली 'पारधी' जनजाति पारंपरिक रूप से आखेट (शिकार) और पक्षियों को फांसने में निपुण मानी जाती है।"}, {"q": "रानी कमलापति, जिनके नाम पर भोपाल के हबीबगंज रेलवे स्टेशन का नामकरण किया गया है, किस गोंड रियासत की शासिका थीं?", "options": ["गढ़ा-मंडला", "गिन्नौरगढ़", "देवगढ़", "चंदागढ़"], "ans": 1, "exp": "रानी कमलापति गिन्नौरगढ़ (सीहोर/रायसेन क्षेत्र) के गोंड राजा निजाम शाह की पत्नी थीं। वे भोपाल की अंतिम हिंदू गोंड शासिका मानी जाती हैं।"}, {"q": "पातालकोट की भारिया जनजाति की पारंपरिक बोली को क्या कहा जाता है?", "options": ["भरनोटी", "कोरकू", "गोंडी", "भिली"], "ans": 0, "exp": "पातालकोट की भारिया जनजाति द्वारा बोली जाने वाली पारंपरिक बोली को 'भरनोटी' कहा जाता है, जिस पर बुंदेली और गोंडी का प्रभाव देखा जाता है।"}, {"q": "संविधान की 'पाँचवीं अनुसूची' के तहत किसी क्षेत्र को 'अनुसूचित क्षेत्र' घोषित करने की शक्ति किसके पास है?", "options": ["संसद", "राष्ट्रपति", "राज्यपाल", "जनजातीय कार्य मंत्रालय"], "ans": 1, "exp": "संविधान की पाँचवीं अनुसूची के पैरा 6(1) के अनुसार, भारत के राष्ट्रपति को किसी क्षेत्र को 'अनुसूचित क्षेत्र' घोषित करने, उसकी सीमाओं में परिवर्तन करने या उसे समाप्त करने का संवैधानिक अधिकार प्राप्त है।"}, {"q": "मध्यप्रदेश के किस लोकनाट्य को 'लोकनाट्यों का सिरमौर' कहा जाता है, जो मालवा क्षेत्र में प्रचलित है?", "options": ["माच", "स्वांग", "गम्मत", "काठी"], "ans": 0, "exp": "'माच' मध्यप्रदेश का राजकीय लोकनाट्य है, जिसका उद्गम उज्जैन (मालवा) से माना जाता है। इसके प्रमुख कलाकारों में सिद्धेश्वर सेन और ओमप्रकाश शर्मा शामिल हैं।"}, {"q": "सहरिया जनजाति के प्रमुख लोकनृत्य 'लहंगी' का आयोजन किस महीने में किया जाता है?", "options": ["चैत्र", "श्रावण (राखी के समय)", "कार्तिक", "माघ"], "ans": 1, "exp": "'लहंगी' सहरिया जनजाति का प्रसिद्ध लोकनृत्य है, जो श्रावण मास में रक्षाबंधन के अवसर पर किया जाता है। 'दुलदुल घोड़ी' और 'रागिनी' भी सहरिया जनजाति के प्रमुख नृत्य हैं।"}, {"q": "निम्नलिखित में से किस जनजाति में 'मृत्यु भोज' को 'नुक्ता' या 'काज' कहा जाता है?", "options": ["भील", "कोल", "बैगा", "कोरकू"], "ans": 0, "exp": "भील जनजाति में किसी व्यक्ति की मृत्यु के बारहवें दिन किए जाने वाले मृत्युभोज को 'नुक्ता' या 'काज' कहा जाता है।"}, {"q": "गोंड जनजाति के 'मेघनाद पर्व' का आयोजन मुख्य रूप से किस माह में होता है?", "options": ["चैत्र माह (होली के बाद)", "श्रावण माह", "पौष माह", "भाद्रपद माह"], "ans": 0, "exp": "गोंड जनजाति द्वारा चैत्र माह में होली के पश्चात 'मेघनाद पर्व' मनाया जाता है, जिसमें एक ऊँचे लकड़ी के खंभे पर झूलते हुए मनौती पूरी होने की पूजा की जाती है।"}, {"q": "बुंदेलखंड क्षेत्र का प्रसिद्ध लोकगीत 'आल्हा गायन' किस वीर रस के ग्रंथ पर आधारित है, जिसकी रचना जगनिक ने की थी?", "options": ["पृथ्वीराज रासो", "परमाल रासो (आल्हखंड)", "हम्मीर रासो", "खुमान रासो"], "ans": 1, "exp": "महोबा के राजा परमाल के सेनापतियों आल्हा और ऊदल की 52 लड़ाइयों का वर्णन महाकवि जगनिक द्वारा रचित 'परमाल रासो' (आल्हखंड) में मिलता है, जिसे वर्षा ऋतु में गाया जाता है।"}, {"q": "मध्यप्रदेश के निमाड़ अंचल में गणगौर पर्व के दौरान किया जाने वाला पारंपरिक नृत्य कौन-सा है?", "options": ["राई नृत्य", "काठी नृत्य", "मटकी नृत्य", "सैला नृत्य"], "ans": 1, "exp": "'काठी' और 'गणगौर' निमाड़ अंचल के प्रमुख पारंपरिक नृत्य हैं। 'राई' बुंदेलखंड का राजकीय नृत्य है, 'मटकी' मालवा का तथा 'सैला' बघेलखंड एवं जनजातीय क्षेत्रों का नृत्य है।"}];
+
+        const qContainer = document.getElementById('questions-container');
+        const palGrid = document.getElementById('palette-grid');
+        let submitted = false;
+
+        function initTest() {
+            let qHTML = '';
+            let palHTML = '';
+
+            quizData.forEach((item, idx) => {
+                palHTML += '<button type="button" class="pal-btn" id="pal-' + idx + '" onclick="scrollToQ(' + idx + ')">' + (idx + 1) + '</button>';
+
+                let optsHTML = '';
+                item.options.forEach((opt, oIdx) => {
+                    const letter = String.fromCharCode(65 + oIdx);
+                    optsHTML += '<label class="opt-label" id="lbl-' + idx + '-' + oIdx + '">' +
+                        '<input type="radio" name="q' + idx + '" value="' + oIdx + '" onchange="markAnswered(' + idx + ')">' +
+                        '<span><strong>(' + letter + ')</strong> ' + opt + '</span>' +
+                        '</label>';
+                });
+
+                const correctLetter = String.fromCharCode(65 + item.ans);
+                qHTML += '<div class="q-card" id="qcard-' + idx + '">' +
+                    '<div class="q-header"><span class="q-badge">प्रश्न ' + (idx + 1) + '</span> ' + item.q + '</div>' +
+                    '<div class="options-list">' + optsHTML + '</div>' +
+                    '<div class="exp-box" id="exp-' + idx + '">' +
+                    '<strong>✅ सही उत्तर: (' + correctLetter + ') ' + item.options[item.ans] + '</strong><br>' +
+                    '<strong>📌 विस्तृत व्याख्या:</strong> ' + item.exp +
+                    '</div></div>';
+            });
+
+            qContainer.innerHTML = qHTML;
+            palGrid.innerHTML = palHTML;
+        }
+
+        function scrollToQ(idx) {
+            const el = document.getElementById('qcard-' + idx);
+            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function markAnswered(idx) {
+            if (submitted) return;
+            const palBtn = document.getElementById('pal-' + idx);
+            if (palBtn) palBtn.classList.add('pal-answered');
+        }
+
+        let secondsLeft = 60 * 60;
+        const timerDisplay = document.getElementById('timer');
+        const countdown = setInterval(() => {
+            if (secondsLeft <= 0) {
+                clearInterval(countdown);
+                submitTest();
+            } else {
+                secondsLeft--;
+                const m = Math.floor(secondsLeft / 60);
+                const s = secondsLeft % 60;
+                timerDisplay.textContent = (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+            }
+        }, 1000);
+
+        function submitTest() {
+            if (submitted) return;
+            submitted = true;
+            clearInterval(countdown);
+
+            let correct = 0;
+            let wrong = 0;
+            let unattempted = 0;
+
+            quizData.forEach((item, idx) => {
+                const chosen = document.querySelector('input[name="q' + idx + '"]:checked');
+                const expDiv = document.getElementById('exp-' + idx);
+                const palBtn = document.getElementById('pal-' + idx);
+                expDiv.style.display = 'block';
+
+                document.querySelectorAll('input[name="q' + idx + '"]').forEach(inp => inp.disabled = true);
+
+                const rightLbl = document.getElementById('lbl-' + idx + '-' + item.ans);
+                rightLbl.classList.add('opt-correct');
+                palBtn.classList.remove('pal-answered');
+
+                if (!chosen) {
+                    unattempted++;
+                } else {
+                    const val = parseInt(chosen.value);
+                    if (val === item.ans) {
+                        correct++;
+                        palBtn.classList.add('pal-correct');
+                    } else {
+                        wrong++;
+                        const wrongLbl = document.getElementById('lbl-' + idx + '-' + val);
+                        wrongLbl.classList.add('opt-wrong');
+                        palBtn.classList.add('pal-wrong');
+                    }
+                }
+            });
+
+            document.getElementById('res-marks').textContent = (correct * 2) + ' / 100';
+            document.getElementById('res-correct').textContent = correct;
+            document.getElementById('res-wrong').textContent = wrong;
+            document.getElementById('res-unattempted').textContent = unattempted;
+
+            const panel = document.getElementById('result-panel');
+            panel.style.display = 'block';
+            panel.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        initTest();
+    </script>
+</body>
+</html>
