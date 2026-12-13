@@ -1,1 +1,457 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MPPSC Prelims 2027 - Unit-9 (Test-2)</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        html, body {
+            width: 100%;
+            min-height: 100vh;
+            background-color: #f0f2f5;
+            color: #1f2937;
+            overflow-x: hidden;
+        }
+        .header {
+            width: 100%;
+            background: linear-gradient(135deg, #0f294a 0%, #1e3a8a 100%);
+            color: #ffffff;
+            padding: 14px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .header-title h1 {
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+        .header-title p {
+            font-size: 0.82rem;
+            color: #cbd5e1;
+            margin-top: 2px;
+        }
+        .header-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .timer-box {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 7px 14px;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            border: 1px solid rgba(255,255,255,0.25);
+        }
+        .btn {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.88rem;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+        .btn:hover { opacity: 0.9; }
+        .btn-submit { background-color: #10b981; color: white; }
+        .btn-reset { background-color: #64748b; color: white; }
+        .btn-print { background-color: #f59e0b; color: #111827; }
 
+        .main-wrapper {
+            width: 100%;
+            max-width: 100%;
+            margin: 0;
+            padding: 16px;
+            display: flex;
+            gap: 18px;
+            align-items: flex-start;
+        }
+        .questions-column {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .sidebar-column {
+            width: 310px;
+            flex-shrink: 0;
+            background: #ffffff;
+            border-radius: 10px;
+            padding: 16px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+            position: sticky;
+            top: 76px;
+            border: 1px solid #e2e8f0;
+        }
+        .question-card {
+            width: 100%;
+            background: #ffffff;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+            border: 1px solid #e2e8f0;
+        }
+        .q-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            font-size: 0.85rem;
+        }
+        .q-num {
+            color: #1d4ed8;
+            font-weight: 700;
+        }
+        .q-tag {
+            background: #eff6ff;
+            color: #1e40af;
+            padding: 3px 9px;
+            border-radius: 12px;
+            font-size: 0.78rem;
+            font-weight: 600;
+        }
+        .q-text {
+            font-size: 1.05rem;
+            font-weight: 600;
+            line-height: 1.55;
+            margin-bottom: 14px;
+            color: #0f172a;
+        }
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .option-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 11px 14px;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.15s;
+            font-size: 0.98rem;
+        }
+        .option-label:hover {
+            background-color: #f8fafc;
+            border-color: #94a3b8;
+        }
+        .option-label.selected {
+            background-color: #eff6ff;
+            border-color: #2563eb;
+            font-weight: 600;
+        }
+        .option-label.correct {
+            background-color: #dcfce7 !important;
+            border-color: #16a34a !important;
+            color: #14532d;
+            font-weight: 700;
+        }
+        .option-label.wrong {
+            background-color: #fee2e2 !important;
+            border-color: #dc2626 !important;
+            color: #7f1d1d;
+        }
+        .explanation-box {
+            display: none;
+            margin-top: 14px;
+            padding: 12px 15px;
+            background-color: #f0fdf4;
+            border-left: 4px solid #16a34a;
+            border-radius: 6px;
+            font-size: 0.93rem;
+            line-height: 1.55;
+            color: #1e293b;
+        }
+        .palette-title {
+            font-size: 0.98rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #e2e8f0;
+            color: #0f172a;
+        }
+        .palette-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 7px;
+            margin-bottom: 14px;
+        }
+        .p-btn {
+            padding: 8px 0;
+            border: 1px solid #cbd5e1;
+            background: #f8fafc;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            text-align: center;
+        }
+        .p-btn.answered {
+            background-color: #2563eb;
+            color: white;
+            border-color: #1d4ed8;
+        }
+        .p-btn.p-correct {
+            background-color: #16a34a !important;
+            color: white !important;
+            border-color: #15803d !important;
+        }
+        .p-btn.p-wrong {
+            background-color: #dc2626 !important;
+            color: white !important;
+            border-color: #b91c1c !important;
+        }
+        .legend {
+            font-size: 0.8rem;
+            color: #475569;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 10px;
+        }
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 3px;
+            display: inline-block;
+        }
+        .score-banner {
+            display: none;
+            width: 100%;
+            background: #ffffff;
+            border: 2px solid #2563eb;
+            border-radius: 10px;
+            padding: 18px;
+            margin-bottom: 6px;
+            box-shadow: 0 4px 12px rgba(37,99,235,0.1);
+        }
+        .score-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-top: 12px;
+            text-align: center;
+        }
+        .score-stat {
+            padding: 10px;
+            border-radius: 8px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+        }
+        .score-stat h3 { font-size: 1.3rem; }
+        .score-stat p { font-size: 0.82rem; color: #64748b; }
+
+        @media (max-width: 900px) {
+            .main-wrapper {
+                flex-direction: column;
+                padding: 10px;
+            }
+            .sidebar-column {
+                width: 100%;
+                position: static;
+            }
+        }
+        @media print {
+            .header-controls, .sidebar-column { display: none !important; }
+            .explanation-box { display: block !important; }
+            .main-wrapper { padding: 0; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <div class="header-title">
+        <h1>MPPSC Prelims 2027 Portal — Unit-9 (Test-2)</h1>
+        <p>सूचना एवं संचार प्रौद्योगिकी (ICT) | 50 अति-संभावित प्रश्न (No Repeat • Full Width)</p>
+    </div>
+    <div class="header-controls">
+        <div class="timer-box">⏱ <span id="timer">60:00</span></div>
+        <button class="btn btn-submit" onclick="submitTest()">Submit Test</button>
+        <button class="btn btn-reset" onclick="resetTest()">Reset</button>
+        <button class="btn btn-print" onclick="window.print()">Print / PDF</button>
+    </div>
+</div>
+
+<div class="main-wrapper">
+    <div class="questions-column">
+        <div id="scoreBanner" class="score-banner">
+            <h2 style="color:#1e3a8a; font-size:1.2rem;">📊 परीक्षा परिणाम (Unit-9 Test-2 Scorecard)</h2>
+            <div class="score-grid">
+                <div class="score-stat"><h3 id="totalScore" style="color:#2563eb;">0 / 100</h3><p>कुल अंक (2 अंक/प्रश्न)</p></div>
+                <div class="score-stat"><h3 id="correctCount" style="color:#16a34a;">0</h3><p>सही उत्तर</p></div>
+                <div class="score-stat"><h3 id="wrongCount" style="color:#dc2626;">0</h3><p>गलत उत्तर</p></div>
+                <div class="score-stat"><h3 id="unattemptedCount" style="color:#64748b;">0</h3><p>अनुत्तरित</p></div>
+            </div>
+        </div>
+        <div id="questionsContainer" style="display:flex; flex-direction:column; gap:16px;"></div>
+    </div>
+
+    <div class="sidebar-column">
+        <div class="palette-title">प्रश्न नेविगेशन (Question Palette)</div>
+        <div class="palette-grid" id="paletteGrid"></div>
+        <div class="legend">
+            <div class="legend-item"><span class="dot" style="background:#f8fafc; border:1px solid #cbd5e1;"></span> अनुत्तरित (Not Visited)</div>
+            <div class="legend-item"><span class="dot" style="background:#2563eb;"></span> उत्तर दिया गया (Answered)</div>
+            <div class="legend-item"><span class="dot" style="background:#16a34a;"></span> सही (Submit के बाद)</div>
+            <div class="legend-item"><span class="dot" style="background:#dc2626;"></span> गलत (Submit के बाद)</div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const questions = [{"q": "प्रसिद्ध अर्थशास्त्री एवं वैज्ञानिक हर्बर्ट साइमन और एलन नेवेल द्वारा वर्ष 1956 में विकसित पहला कार्यशील आर्टिफिशियल इंटेलिजेंस (AI) प्रोग्राम कौन-सा था?", "options": ["लॉजिक थ्योरिस्ट (Logic Theorist)", "अल्फागो (AlphaGo)", "एलिजा (ELIZA)", "डीप ब्लू (Deep Blue)"], "ans": 0, "exp": "एलन नेवेल, हर्बर्ट ए. साइमन और क्लिफ शॉ द्वारा 1956 में निर्मित 'लॉजिक थ्योरिस्ट' (Logic Theorist) को इतिहास का पहला कार्यशील AI प्रोग्राम माना जाता है, जिसने 'प्रिंसिपिया मैथेमेटिका' के कई प्रमेयों को सिद्ध किया था।"}, {"q": "मशीन लर्निंग (Machine Learning) के किस प्रतिमान (Paradigm) में एक 'एजेंट' (Agent) किसी वातावरण में क्रियाएँ (Actions) करता है और 'पुरस्कार व दंड' (Reward and Penalty) के आधार पर सीखता है?", "options": ["अनसुपरवाइज्ड लर्निंग", "सेमी-सुपरवाइज्ड लर्निंग", "रीइन्फोर्समेंट लर्निंग (Reinforcement Learning)", "सुपरवाइज्ड लर्निंग"], "ans": 2, "exp": "रीइन्फोर्समेंट लर्निंग (सुदृढीकरण अधिगम) में सॉफ्टवेयर एजेंट ट्रायल-एंड-एरर के माध्यम से वातावरण से अंतःक्रिया करता है; सही निर्णय पर उसे रिवॉर्ड और गलत पर पेनल्टी मिलती है। इसका उपयोग स्वचालित वाहनों और गेमिंग AI (जैसे AlphaGo) में होता है।"}, {"q": "कंप्यूटर विज़न और इमेज रिकग्निशन (Image Recognition) कार्यों के लिए विशेष रूप से डिज़ाइन किया गया डीप लर्निंग न्यूरल नेटवर्क आर्किटेक्चर कौन-सा है?", "options": ["कन्वोल्यूशनल न्यूरल नेटवर्क (CNN)", "सपोर्ट वेक्टर मशीन (SVM)", "जनरेटिव एडवरसैरियल नेटवर्क (GAN)", "रिकरंट न्यूरल नेटवर्क (RNN)"], "ans": 0, "exp": "कन्वोल्यूशनल न्यूरल नेटवर्क (CNN) ग्रिड-आधारित डेटा जैसे छवियों (Images) और वीडियो को प्रोसेस करने, फीचर एक्सट्रैक्शन तथा चेहरे की पहचान (Facial Recognition) के लिए सर्वाधिक उपयुक्त आर्किटेक्चर है।"}, {"q": "भारत सरकार द्वारा देश में AI पारिस्थितिकी तंत्र, कंप्यूटिंग क्षमता (10,000+ GPU) और स्वदेशी फाउंडेशनल मॉडल विकसित करने हेतु स्वीकृत 'IndiaAI मिशन' के लिए कुल कितना बजट परिव्यय निर्धारित किया गया है?", "options": ["₹15,500 करोड़", "₹10,371.92 करोड़", "₹20,000 करोड़", "₹5,000 करोड़"], "ans": 1, "exp": "केंद्रीय मंत्रिमंडल ने मार्च 2024 में ₹10,371.92 करोड़ के परिव्यय के साथ 'IndiaAI मिशन' को मंजूरी दी, जिसका उद्देश्य सार्वजनिक-निजी भागीदारी के माध्यम से AI कंप्यूट इन्फ्रास्ट्रक्चर, डेटासेट प्लेटफॉर्म और स्टार्टअप फाइनेंसिंग को सशक्त बनाना है।"}, {"q": "चिकित्सा क्षेत्र में जटिल सर्जरी करने के लिए विश्व स्तर पर सर्वाधिक प्रयुक्त होने वाली रोबोटिक सर्जिकल प्रणाली का नाम क्या है?", "options": ["आसिमो (ASIMO)", "दा विंची सर्जिकल सिस्टम (da Vinci Surgical System)", "एटलस (Atlas)", "सोफिया (Sophia)"], "ans": 1, "exp": "इंटीट्यूटिव सर्जिकल द्वारा विकसित 'दा विंची सर्जिकल सिस्टम' एक टेली-रोबोटिक प्रणाली है, जो शल्य चिकित्सकों को 3D हाई-डेफिनिशन विज़न और सूक्ष्म यांत्रिक भुजाओं की सहायता से न्यूनतम इनवेसिव (Minimally Invasive) सर्जरी करने में सक्षम बनाती है।"}, {"q": "रोबोटिक्स के इतिहास में वर्ष 1961 में जनरल मोटर्स की असेंबली लाइन पर स्थापित विश्व का पहला औद्योगिक रोबोट कौन-सा था?", "options": ["प्यूमा (PUMA)", "यूनिमेट (Unimate)", "शैकी (Shakey)", "कियोबो (Kibo)"], "ans": 1, "exp": "जॉर्ज डेवोल (George Devol) और जोसेफ एंगेलबर्गर द्वारा विकसित 'यूनिमेट' (Unimate) विश्व का पहला प्रोग्रामेबल औद्योगिक रोबोट था, जिसे 1961 में न्यू जर्सी स्थित जनरल मोटर्स के संयंत्र में डाई-कास्टिंग कार्य हेतु लगाया गया था।"}, {"q": "निम्नलिखित में से किस प्रकार का रोबोटिक सेंसर ध्वनि तरंगों (अल्ट्रासोनिक तरंगों) को उत्सर्जित करके और उनके परावर्तित होकर लौटने के समय को मापकर किसी अवरोध की दूरी का पता लगाता है?", "options": ["थर्मिस्टर (Thermistor)", "अल्ट्रासोनिक प्रॉक्सिमिटी सेंसर", "जाइरोस्कोप (Gyroscope)", "एक्सेलेरोमीटर (Accelerometer)"], "ans": 1, "exp": "अल्ट्रासोनिक सेंसर उच्च-आवृत्ति वाली ध्वनि तरंगें भेजता है और इको (Echo) लौटने में लगे समय की गणना कर वस्तु की सटीक दूरी मापता है, जबकि जाइरोस्कोप कोणीय वेग व अभिविन्यास (Orientation) मापता है।"}, {"q": "मोबाइल और औद्योगिक रोबोटों में स्थानिक मानचित्रण (Mapping) और नेविगेशन के लिए प्रयुक्त 'SLAM' तकनीक का पूर्ण रूप क्या है?", "options": ["Systematic Location and Movement", "Sensor Linked Autonomous Machine", "Standard Logic and Motion", "Simultaneous Localization and Mapping"], "ans": 3, "exp": "SLAM (Simultaneous Localization and Mapping) एक कंप्यूटेशनल तकनीक है जिसके द्वारा कोई स्वायत्त रोबोट या ड्रोन किसी अज्ञात वातावरण का मानचित्र बनाता है और साथ ही उस मानचित्र में अपनी सटीक स्थिति भी ट्रैक करता है।"}, {"q": "सूचना प्रौद्योगिकी अधिनियम, 2000 (IT Act, 2000) की कौन-सी धारा 'पहचान की चोरी' (Identity Theft—अन्य व्यक्ति के इलेक्ट्रॉनिक हस्ताक्षर या पासवर्ड का कपटपूर्ण उपयोग) से संबंधित है?", "options": ["धारा 66F", "धारा 66B", "धारा 66D", "धारा 66C"], "ans": 3, "exp": "IT Act की धारा 66C पहचान की चोरी (Identity Theft) के लिए 3 वर्ष तक के कारावास और 1 लाख रुपये तक के जुर्माने का प्रावधान करती है। वहीं धारा 66B चोरी किए गए कंप्यूटर संसाधन प्राप्त करने, 66D छद्म रूप धारण कर धोखाधड़ी करने तथा 66F साइबर आतंकवाद से संबंधित है।"}, {"q": "IT Act, 2000 की किस धारा के अंतर्गत 'साइबर आतंकवाद' (Cyber Terrorism) को परिभाषित किया गया है, जिसमें आजीवन कारावास तक की सजा का प्रावधान है?", "options": ["धारा 66E", "धारा 66F", "धारा 70", "धारा 67A"], "ans": 1, "exp": "सूचना प्रौद्योगिकी (संशोधन) अधिनियम, 2008 द्वारा जोड़ी गई धारा 66F देश की एकता, अखंडता, सुरक्षा या संप्रभुता को खतरे में डालने वाले साइबर हमलों (साइबर आतंकवाद) के लिए आजीवन कारावास तक के दंड का प्रावधान करती है।"}, {"q": "साइबर सुरक्षा में 'मैन-इन-द-मिडल' (Man-in-the-Middle - MitM) हमले का तात्पर्य क्या है?", "options": ["सर्वर पर एक साथ लाखों अनुरोध भेजकर उसे ठप करना", "कीबोर्ड पर दबाए गए प्रत्येक बटन को रिकॉर्ड करना", "ब्राउज़र का होमपेज बदल देना", "दो पक्षों के बीच हो रहे संचार को गुप्त रूप से बीच में रोकना, सुनना या बदलना"], "ans": 3, "exp": "MitM हमले में हमलावर उपयोगकर्ता और सर्वर (जैसे बैंक वेबसाइट या असुरक्षित पब्लिक Wi-Fi) के बीच संचार चैनल में गुप्त रूप से प्रवेश कर डेटा पैकेट्स को पढ़ या परिवर्तित कर सकता है।"}, {"q": "वह दुर्भावनापूर्ण प्रोग्राम जो वैध और उपयोगी सॉफ्टवेयर प्रतीत होता है, लेकिन निष्पादित होने पर बैकडोर खोलता है या डेटा चुराता है (तथा स्वयं की प्रतिलिपि नहीं बनाता), क्या कहलाता है?", "options": ["लॉजिक बॉम्ब (Logic Bomb)", "कंप्यूटर वर्म (Worm)", "रूटकिट (Rootkit)", "ट्रोजन हॉर्स (Trojan Horse)"], "ans": 3, "exp": "ट्रोजन हॉर्स एक छद्म उपयोगी सॉफ्टवेयर के रूप में सिस्टम में प्रवेश करता है। वायरस और वर्म के विपरीत, यह स्वयं की प्रतिकृति (Self-replicate) नहीं बनाता, बल्कि उपयोगकर्ता द्वारा इसे इंस्टॉल करने पर हमलावर को सिस्टम का रिमोट एक्सेस दे देता है।"}, {"q": "नेटवर्क पर एक साथ हजारों संक्रमित कंप्यूटरों (बॉटनेट) के माध्यम से अत्यधिक ट्रैफिक भेजकर किसी वेबसाइट या सर्वर को वैध उपयोगकर्ताओं के लिए अनुपलब्ध कर देने वाला हमला क्या कहलाता है?", "options": ["क्रॉस-साइट स्क्रिप्टिंग (XSS)", "SQL इंजेक्शन", "ब्रूट फोर्स अटैक", "DDoS (Distributed Denial of Service)"], "ans": 3, "exp": "DDoS हमले में हमलावर ज़ोंबी कंप्यूटरों के नेटवर्क (Botnet) का उपयोग कर लक्षित सर्वर की बैंडविड्थ और प्रोसेसिंग क्षमता को पूरी तरह जाम कर देता है, जिससे वास्तविक उपयोगकर्ता सेवा का उपयोग नहीं कर पाते।"}, {"q": "गृह मंत्रालय द्वारा वित्तीय साइबर धोखाधड़ी की त्वरित रिपोर्टिंग और धन की निकासी को तत्काल रोकने (Freeze करने) हेतु संचालित राष्ट्रीय पोर्टल कौन-सा है?", "options": ["sancharsaathi.gov.in", "cybercrime.gov.in (NCRP)", "meity.gov.in", "cert-in.org.in"], "ans": 1, "exp": "राष्ट्रीय साइबर अपराध रिपोर्टिंग पोर्टल (cybercrime.gov.in) और हेल्पलाइन नंबर 1930 के माध्यम से नागरिक वित्तीय धोखाधड़ी की शिकायत दर्ज करा सकते हैं, जिससे 'गोल्डन ऑवर' में ठगी गई राशि को बैंक खाते में फ्रीज किया जा सके।"}, {"q": "मध्यप्रदेश राज्य में ई-गवर्नेंस परियोजनाओं के क्रियान्वयन, तकनीकी परामर्श और आईटी अवसंरचना प्रबंधन के लिए गठित शीर्ष राज्य एजेंसी कौन-सी है?", "options": ["MPSEDC (म.प्र. स्टेट इलेक्ट्रॉनिक्स डेवलपमेंट कॉर्पोरेशन)", "MPONLINE", "MPRDC", "MAP_IT (मध्यप्रदेश एजेंसी फॉर प्रमोशन ऑफ इंफॉर्मेशन टेक्नोलॉजी)"], "ans": 0, "exp": "MPSEDC (मध्यप्रदेश स्टेट इलेक्ट्रॉनिक्स डेवलपमेंट कॉर्पोरेशन लिमिटेड) राज्य में आईटी नीतियों के क्रियान्वयन, स्टेट डेटा सेंटर, SWAN और ई-गवर्नेंस परियोजनाओं के संचालन की प्रमुख नोडल एजेंसी है।"}, {"q": "भारत सरकार के 'डिजिलॉकर' (DigiLocker) प्लेटफॉर्म पर जारी किए गए इलेक्ट्रॉनिक दस्तावेजों को सूचना प्रौद्योगिकी नियम, 2016 के किस नियम के तहत मूल भौतिक दस्तावेजों के समकक्ष कानूनी मान्यता प्राप्त है?", "options": ["नियम 15C", "नियम 4A", "नियम 12B", "नियम 9A"], "ans": 3, "exp": "सूचना प्रौद्योगिकी (डिजिटल लॉकर सुविधाओं का संरक्षण और प्रतिधारण) नियम, 2016 के नियम 9A के तहत डिजिलॉकर से जारी दस्तावेज (जैसे ड्राइविंग लाइसेंस, मार्कशीट, RC) मूल भौतिक प्रमाणपत्रों के समान वैध माने जाते हैं।"}, {"q": "कृषि उपज के लिए एकीकृत राष्ट्रीय बाजार उपलब्ध कराने हेतु शुरू किए गए ई-गवर्नेंस पोर्टल 'e-NAM' (राष्ट्रीय कृषि बाजार) का शुभारंभ किस वर्ष हुआ था?", "options": ["2016", "2014", "2018", "2020"], "ans": 0, "exp": "e-NAM (Electronic National Agriculture Market) को 14 अप्रैल 2016 को लॉन्च किया गया था, जो देश भर की APMC मंडियों को एक ऑनलाइन प्लेटफॉर्म पर जोड़कर किसानों को पारदर्शी मूल्य खोज की सुविधा देता है।"}, {"q": "ई-गवर्नेंस में 'PRAGATI' (प्रगति) प्लेटफॉर्म, जिसकी अध्यक्षता स्वयं प्रधानमंत्री करते हैं, का पूर्ण रूप क्या है?", "options": ["Pro-Active Governance and Timely Implementation", "Progressive Administration and General Transparency Index", "Prime Rural Agriculture Growth and Technology Interface", "Public Reforms and Government Action Technology Initiative"], "ans": 0, "exp": "PRAGATI (Pro-Active Governance and Timely Implementation) वर्ष 2015 में लॉन्च किया गया एक मल्टी-मॉडल आईसीटी प्लेटफॉर्म है, जो केंद्र और राज्य सरकारों की प्रमुख परियोजनाओं की वास्तविक समय में निगरानी व समीक्षा करता है।"}, {"q": "केंद्र और राज्य सरकारों की वेबसाइटों के मानकीकरण, सुगम्यता (Accessibility) और सुरक्षा के लिए जारी दिशानिर्देशों को किस संक्षिप्त नाम से जाना जाता है?", "options": ["NeGP-2.0", "GIGW (Guidelines for Indian Government Websites)", "CERT-Guidelines", "NICNET"], "ans": 1, "exp": "GIGW (भारतीय सरकारी वेबसाइटों के लिए दिशानिर्देश) NIC द्वारा तैयार किए गए मानक हैं, जिनका उद्देश्य सरकारी वेबसाइटों को दिव्यांगजनों के लिए सुगम, सुरक्षित और उपयोगकर्ता-अनुकूल बनाना है।"}, {"q": "ई-कॉमर्स और डिजिटल कॉमर्स के लोकतांत्रिकरण के लिए भारत सरकार के उद्योग संवर्धन और आंतरिक व्यापार विभाग (DPIIT) द्वारा शुरू की गई ओपन-नेटवर्क पहल कौन-सी है?", "options": ["ONDC (Open Network for Digital Commerce)", "GeM-Plus", "BharatMart", "e-Vyapar"], "ans": 0, "exp": "ONDC (ओपन नेटवर्क फॉर डिजिटल कॉमर्स) एक गैर-लाभकारी ओपन-प्रोटोकॉल नेटवर्क है जो एकाधिकार को समाप्त कर छोटे व्यापारियों और स्थानीय दुकानदारों को किसी भी बायर-साइड ऐप के माध्यम से ग्राहकों तक पहुँचने में सक्षम बनाता है।"}, {"q": "इलेक्ट्रॉनिक भुगतान प्रणालियों में 'CVV' (Card Verification Value) कोड, जो डेबिट या क्रेडिट कार्ड के पीछे मुद्रित 3 या 4 अंकों की संख्या होती है, का मुख्य उद्देश्य क्या है?", "options": ["कार्ड की वैधता तिथि दर्शाना", "कार्ड-नॉट-प्रेजेंट (ऑनलाइन) लेनदेन में धोखाधड़ी से सुरक्षा प्रदान करना", "बैंक शाखा का कोड बताना", "ATM से नकद निकासी सीमा तय करना"], "ans": 1, "exp": "CVV एक सुरक्षा कोड है जिसे मैग्नेटिक स्ट्राइप या चिप पर संग्रहीत नहीं किया जाता; यह सुनिश्चित करता है कि ऑनलाइन भुगतान करते समय कार्ड भौतिक रूप से उपयोगकर्ता के पास मौजूद है।"}, {"q": "भारतीय राष्ट्रीय भुगतान निगम (NPCI) द्वारा विकसित वह प्रणाली कौन-सी है जो केवल आधार संख्या और बायोमेट्रिक प्रमाणीकरण का उपयोग करके माइक्रो-ATM पर बैंकिंग लेनदेन की अनुमति देती है?", "options": ["IMPS", "AePS (Aadhaar Enabled Payment System)", "NACH", "BBPS"], "ans": 1, "exp": "AePS (आधार सक्षम भुगतान प्रणाली) के माध्यम से कोई भी व्यक्ति बिना डेबिट कार्ड या पिन के केवल अपने आधार नंबर और फिंगरप्रिंट/आइरिस स्कैन द्वारा बैलेंस पूछताछ, नकद निकासी और जमा कर सकता है।"}, {"q": "ऑनलाइन खरीदारी वेबसाइटों पर उपयोगकर्ता की ब्राउज़िंग गतिविधियों और लॉगिन सेशन को याद रखने के लिए ब्राउज़र में संग्रहीत छोटी टेक्स्ट फाइलों को क्या कहा जाता है?", "options": ["प्लगइन्स (Plugins)", "स्निपेट्स (Snippets)", "कुकीज़ (Cookies)", "कैश (Cache)"], "ans": 2, "exp": "HTTP कुकीज़ (Cookies) वेबसाइटों द्वारा उपयोगकर्ता के कंप्यूटर पर सहेजी गई छोटी डेटा फाइलें होती हैं, जो लॉगिन स्थिति, शॉपिंग कार्ट की वस्तुओं और व्यक्तिगत प्राथमिकताओं को याद रखती हैं।"}, {"q": "इंटरनेट ऑफ थिंग्स (IoT) उपकरणों के बीच कम बिजली की खपत के साथ हल्के संदेश भेजने के लिए सर्वाधिक उपयोग किया जाने वाला मानक प्रोटोकॉल कौन-सा है?", "options": ["FTP", "SNMP", "Telnet", "MQTT (Message Queuing Telemetry Transport)"], "ans": 3, "exp": "MQTT एक पब्लिश-सब्सक्राइब (Publish-Subscribe) आधारित हल्का मैसेजिंग प्रोटोकॉल है, जिसे सीमित बैंडविड्थ और कम बैटरी वाले रिमोट सेंसर व IoT उपकरणों के लिए डिज़ाइन किया गया है।"}, {"q": "जब डेटा की प्रोसेसिंग दूरस्थ क्लाउड डेटा सेंटर के बजाय सीधे डेटा उत्पन्न करने वाले स्थानीय उपकरण (जैसे स्मार्ट कैमरा या IoT गेटवे) के निकट की जाती है, तो इस तकनीक को क्या कहते हैं?", "options": ["वर्चुअलाइजेशन", "एज कंप्यूटिंग (Edge Computing)", "मेनफ्रेम कंप्यूटिंग", "ग्रिड कंप्यूटिंग (Grid Computing)"], "ans": 1, "exp": "एज कंप्यूटिंग डेटा को उसके स्रोत (Edge) के पास प्रोसेस करती है, जिससे डेटा को क्लाउड तक भेजने में लगने वाली देरी (Latency) समाप्त होती है और बैंडविड्थ की बचत होती है।"}, {"q": "इलेक्ट्रॉनिक्स में 'OLED' डिस्प्ले तकनीक की तुलना में पारंपरिक 'LCD' डिस्प्ले से यह किस प्रकार भिन्न है?", "options": ["OLED अधिक मोटा और भारी होता है", "LCD में कार्बनिक यौगिकों का उपयोग होता है", "OLED केवल श्वेत-श्याम चित्र दिखाता है", "OLED में बैकलाइट की आवश्यकता नहीं होती क्योंकि प्रत्येक पिक्सेल स्वयं प्रकाश उत्सर्जित करता है"], "ans": 3, "exp": "OLED (Organic Light Emitting Diode) डिस्प्ले में प्रत्येक पिक्सेल विद्युत प्रवाह मिलने पर स्वयं प्रकाश उत्पन्न करता है, इसलिए इसमें अलग से बैकलाइट पैनल की आवश्यकता नहीं होती और यह गहरे काले रंग (True Black) तथा लचीली स्क्रीन की सुविधा देता है।"}, {"q": "कंप्यूटर मदरबोर्ड पर स्थित वह स्थायी (Non-volatile) फर्मवेयर कौन-सा है जो कंप्यूटर चालू (Boot) होने पर हार्डवेयर की जांच (POST) करता है और ऑपरेटिंग सिस्टम लोड करता है?", "options": ["CMOS बैटरी", "ALU", "रजिस्टर", "BIOS / UEFI"], "ans": 3, "exp": "BIOS (Basic Input/Output System) या आधुनिक UEFI फर्मवेयर पावर ऑन सेल्फ-टेस्ट (POST) निष्पादित करता है और सेकेंडरी स्टोरेज से ऑपरेटिंग सिस्टम को RAM में लोड करता है।"}, {"q": "निम्नलिखित में से किस प्रकार का ट्रांसमिशन माध्यम (Transmission Media) डेटा को विद्युत संकेतों के बजाय प्रकाश तरंगों (Light Pulses) के रूप में पूर्ण आंतरिक परावर्तन के सिद्धांत पर संचारित करता है?", "options": ["ट्विस्टेड पेयर केबल", "माइक्रोवेव लिंक", "ऑप्टिकल फाइबर केबल", "कोएक्सियल केबल"], "ans": 2, "exp": "ऑप्टिकल फाइबर केबल कांच या प्लास्टिक के अत्यंत पतले रेशों से बनी होती है जो पूर्ण आंतरिक परावर्तन (Total Internal Reflection) के सिद्धांत पर प्रकाश संकेतों के माध्यम से अत्यधिक उच्च गति से डेटा संचारित करती है।"}, {"q": "किसी स्थानीय क्षेत्र नेटवर्क (LAN) में जुड़े प्रत्येक नेटवर्क इंटरफेस कार्ड (NIC) को निर्माता द्वारा दिया गया 48-बिट का अद्वितीय भौतिक पता (Physical Address) क्या कहलाता है?", "options": ["URL", "पोर्ट नंबर", "MAC एड्रेस", "IP एड्रेस"], "ans": 2, "exp": "MAC (Media Access Control) एड्रेस 48-बिट (6 बाइट) का हेक्साडेसिमल हार्डवेयर पता होता है जो OSI मॉडल की डेटा लिंक लेयर पर कार्य करता है।"}, {"q": "OSI मॉडल की किस परत (Layer) को 'हार्ट ऑफ OSI' कहा जाता है, जो दो उपकरणों के बीच एंड-टू-एंड विश्वसनीय डेटा डिलीवरी, त्रुटि सुधार और प्रवाह नियंत्रण (Flow Control) सुनिश्चित करती है?", "options": ["प्रेजेंटेशन लेयर", "फिजिकल लेयर", "नेटवर्क लेयर", "ट्रांसपोर्ट लेयर"], "ans": 3, "exp": "चौथी परत 'ट्रांसपोर्ट लेयर' (जहाँ TCP और UDP प्रोटोकॉल कार्य करते हैं) डेटा को सेगमेंट्स में विभाजित करने, त्रुटि नियंत्रण और विश्वसनीय एंड-टू-एंड संचार सुनिश्चित करने का कार्य करती है।"}, {"q": "कंप्यूटर नेटवर्क में 'DHCP' प्रोटोकॉल का मुख्य कार्य क्या है?", "options": ["स्पैम ईमेल को ब्लॉक करना", "फाइलों को कंप्रेस करना", "नेटवर्क पर जुड़े उपकरणों को स्वचालित रूप से डायनामिक IP एड्रेस आवंटित करना", "वेबसाइटों को एन्क्रिप्ट करना"], "ans": 2, "exp": "DHCP (Dynamic Host Configuration Protocol) नेटवर्क प्रशासक के हस्तक्षेप के बिना नेटवर्क से जुड़ने वाले प्रत्येक डिवाइस को स्वचालित रूप से IP एड्रेस, सबनेट मास्क और डिफ़ॉल्ट गेटवे प्रदान करता है।"}, {"q": "वेब ब्राउज़र और वेब सर्वर के बीच सुरक्षित एवं एन्क्रिप्टेड संचार स्थापित करने के लिए HTTPS प्रोटोकॉल किस सुरक्षा प्रोटोकॉल का उपयोग करता है?", "options": ["FTP", "ICMP", "ARP", "SSL / TLS"], "ans": 3, "exp": "HTTPS (Hypertext Transfer Protocol Secure) डेटा को एन्क्रिप्ट करने के लिए TLS (Transport Layer Security) या इसके पूर्ववर्ती SSL (Secure Sockets Layer) प्रोटोकॉल का उपयोग करता है।"}, {"q": "सोशल नेटवर्किंग प्लेटफॉर्म 'लिंक्डइन' (LinkedIn), जो पेशेवर नेटवर्किंग के लिए जाना जाता है, का अधिग्रहण वर्ष 2016 में किस प्रमुख प्रौद्योगिकी कंपनी द्वारा किया गया था?", "options": ["माइक्रोसॉफ्ट (Microsoft)", "मेटा (Facebook)", "गूगल (Alphabet)", "अमेज़न (Amazon)"], "ans": 0, "exp": "माइक्रोसॉफ्ट ने वर्ष 2016 में $26.2 बिलियन में प्रोफेशनल नेटवर्किंग प्लेटफॉर्म LinkedIn का अधिग्रहण किया था। इसकी स्थापना 2002 में रीड हॉफमैन द्वारा की गई थी।"}, {"q": "इंटरनेट पर सूचना खोजने के लिए उपयोग किए जाने वाले सर्च इंजन के कार्य करने का सही क्रम क्या है?", "options": ["रैंकिंग → इंडेक्सिंग → क्रॉलिंग", "क्रॉलिंग (Crawling) → इंडेक्सिंग (Indexing) → रैंकिंग (Ranking)", "इंडेक्सिंग → क्रॉलिंग → रैंकिंग", "क्रॉलिंग → रैंकिंग → इंडेक्सिंग"], "ans": 1, "exp": "सर्च इंजन के बॉट्स (Spiders) पहले वेब पेजों को स्कैन (Crawling) करते हैं, फिर प्राप्त सामग्री को डेटाबेस में व्यवस्थित (Indexing) करते हैं, और अंत में उपयोगकर्ता की क्वेरी के अनुसार प्रासंगिक क्रम में परिणाम दिखाते (Ranking) हैं।"}, {"q": "सोशल मीडिया और डिजिटल साक्षरता के संदर्भ में 'डीपफेक' (Deepfake) तकनीक किस पर आधारित होती है?", "options": ["क्वांटम क्रिप्टोग्राफी", "ब्लॉकचेन और स्मार्ट कॉन्ट्रैक्ट", "डीप लर्निंग और जनरेटिव एडवरसैरियल नेटवर्क (GANs)", "सैटेलाइट इमेजरी"], "ans": 2, "exp": "डीपफेक तकनीक डीप लर्निंग (Deep Learning) और GANs (Generative Adversarial Networks) का उपयोग करके किसी व्यक्ति के चेहरे या आवाज़ को दूसरे के वीडियो/ऑडियो में अत्यंत यथार्थवादी ढंग से बदल देती है।"}, {"q": "भारत में डेटा सुरक्षा और डिजिटल गोपनीयता के क्षेत्र में ऐतिहासिक 'पुट्टस्वामी निर्णय' (2017) में सर्वोच्च न्यायालय की 9-न्यायाधीशों की पीठ ने निजता के अधिकार (Right to Privacy) को संविधान के किस अनुच्छेद के अंतर्गत मौलिक अधिकार घोषित किया?", "options": ["अनुच्छेद 14", "अनुच्छेद 21", "अनुच्छेद 19", "अनुच्छेद 32"], "ans": 1, "exp": "न्यायमूर्ति के.एस. पुट्टस्वामी (सेवानिवृत्त) बनाम भारत संघ (2017) वाद में सुप्रीम कोर्ट ने निजता के अधिकार को अनुच्छेद 21 (जीवन और व्यक्तिगत स्वतंत्रता का अधिकार) का अभिन्न अंग घोषित किया।"}, {"q": "कंप्यूटर प्रोग्रामिंग में उच्च-स्तरीय भाषा (High-Level Language) में लिखे गए संपूर्ण सोर्स कोड को एक ही बार में मशीन कोड में परिवर्तित करने वाला प्रोग्राम क्या कहलाता है?", "options": ["डीबगर (Debugger)", "असेंबलर (Assembler)", "कंपाइलर (Compiler)", "इंटरप्रेटर (Interpreter)"], "ans": 2, "exp": "कंपाइलर (Compiler) पूरे प्रोग्राम को एक साथ स्कैन कर ऑब्जेक्ट/मशीन कोड में बदलता है (जैसे C, C++), जबकि इंटरप्रेटर कोड को एक-एक पंक्ति (Line-by-Line) निष्पादित करता है (जैसे Python)।"}, {"q": "निम्नलिखित में से कौन-सी संख्या प्रणाली (Number System) 0 से 9 तक के अंकों और A से F तक के अक्षरों (कुल 16 प्रतीकों) का उपयोग करती है?", "options": ["हेक्साडेसिमल (Hexadecimal)", "डेसिमल (Decimal)", "ऑक्टल (Octal)", "बाइनरी (Binary)"], "ans": 0, "exp": "हेक्साडेसिमल प्रणाली का आधार (Base) 16 होता है, जिसमें 0–9 के बाद 10 से 15 के मानों को क्रमशः A, B, C, D, E, F से दर्शाया जाता है। इसका उपयोग मेमोरी एड्रेस और MAC एड्रेस लिखने में होता है।"}, {"q": "सुपर कंप्यूटरों की प्रसंस्करण गति (Processing Speed) को मापने के लिए किस मानक इकाई का उपयोग किया जाता है?", "options": ["FLOPS (Floating Point Operations Per Second)", "MIPS", "DPI", "BPS"], "ans": 0, "exp": "सुपर कंप्यूटरों की गणना क्षमता को FLOPS (जैसे टेराफ्लॉप्स या पेटाफ्लॉप्स) में मापा जाता है। भारत का सबसे तेज AI सुपर कंप्यूटर 'ऐरावत' (AIRAWAT) C-DAC पुणे में स्थापित है।"}, {"q": "कृत्रिम बुद्धिमत्ता के नैतिक एवं सुरक्षित विकास पर पहला वैश्विक शिखर सम्मेलन 'AI Safety Summit 2023' किस देश में आयोजित किया गया था, जहाँ 'ब्लेचली घोषणापत्र' पर हस्ताक्षर हुए?", "options": ["फ्रांस", "जापान", "यूनाइटेड किंगडम (UK)", "संयुक्त राज्य अमेरिका"], "ans": 2, "exp": "नवंबर 2023 में यूनाइटेड किंगडम के ब्लेचली पार्क (Bletchley Park) में पहला वैश्विक AI सुरक्षा शिखर सम्मेलन आयोजित हुआ, जिसमें भारत सहित 28 देशों और यूरोपीय संघ ने 'ब्लेचली घोषणापत्र' पर हस्ताक्षर किए।"}, {"q": "भारत सरकार द्वारा देश की भाषाई विविधता को डिजिटल रूप से सशक्त बनाने और AI आधारित रीयल-टाइम भाषा अनुवाद प्रदान करने के लिए विकसित प्लेटफॉर्म कौन-सा है?", "options": ["भाषिणी (BHASHINI)", "दीक्षा (DIKSHA)", "निष्ठा (NISHTHA)", "स्वयं (SWAYAM)"], "ans": 0, "exp": "'भाषिणी' (BHASHINI - BHASHa INterface for India) राष्ट्रीय भाषा अनुवाद मिशन का AI-आधारित प्लेटफॉर्म है, जो भारतीय नागरिकों को उनकी अपनी भाषा में इंटरनेट और डिजिटल सेवाओं तक पहुँच प्रदान करता है।"}, {"q": "रोबोटिक्स में 'काइनेमेटिक्स' (Kinematics) की वह शाखा कौन-सी है जो किसी रोबोटिक भुजा के जोड़ों (Joints) के कोण ज्ञात होने पर उसके अंतिम छोर (End-Effector) की स्थिति की गणना करती है?", "options": ["डायनामिक्स (Dynamics)", "एक्चुएशन (Actuation)", "इनवर्स काइनेमेटिक्स (Inverse Kinematics)", "फॉरवर्ड काइनेमेटिक्स (Forward Kinematics)"], "ans": 3, "exp": "फॉरवर्ड काइनेमेटिक्स जोड़ों के कोणों से एंड-इफेक्टर की स्थिति ज्ञात करता है, जबकि इनवर्स काइनेमेटिक्स (Inverse Kinematics) वांछित लक्ष्य स्थिति तक पहुँचने के लिए आवश्यक जोड़ों के कोणों की गणना करता है।"}, {"q": "भारत के किस संस्थान द्वारा 'सॉफ्ट रोबोटिक्स' और कृत्रिम मांसपेशियों के विकास के साथ-साथ स्वदेशी 'श्वसन' और 'प्रयास' जैसी सहायक रोबोटिक तकनीकों पर अनुसंधान किया जा रहा है?", "options": ["भारतीय भूवैज्ञानिक सर्वेक्षण", "राष्ट्रीय समुद्र विज्ञान संस्थान", "भारतीय प्रौद्योगिकी संस्थान (IIT) कानपुर एवं मद्रास", "भारतीय कृषि अनुसंधान संस्थान"], "ans": 2, "exp": "IIT कानपुर और IIT मद्रास देश में मेडिकल रोबोटिक्स, एक्सोस्केलेटन (Exoskeleton) और पुनर्वास रोबोटिक्स (Rehabilitation Robotics) के प्रमुख अनुसंधान केंद्र हैं।"}, {"q": "साइबर सुरक्षा में 'टू-फैक्टर ऑथेंटिकेशन' (2FA) सुरक्षा की किस अवधारणा पर आधारित है?", "options": ["पहचान सत्यापन के लिए दो भिन्न श्रेणियों के प्रमाणों (जैसे पासवर्ड + OTP/बायोमेट्रिक) का संयोजन", "दो कंप्यूटरों को एक साथ जोड़ना", "दो अलग-अलग एंटीवायरस चलाना", "केवल लंबे पासवर्ड का उपयोग"], "ans": 0, "exp": "2FA में सुरक्षा के दो अलग-अलग कारक शामिल होते हैं: (1) जो आप जानते हैं (पासवर्ड/पिन), और (2) जो आपके पास है (OTP/टोकन) या जो आप स्वयं हैं (फिंगरप्रिंट/फेस आईडी)।"}, {"q": "भारत में किसी भी बैंक, टेलीकॉम या डिजिटल सेवा प्रदाता द्वारा ग्राहक की पहचान का ऑनलाइन सत्यापन करने के लिए प्रयुक्त 'e-KYC' में मुख्य रूप से किस राष्ट्रीय पहचान प्रणाली का उपयोग होता है?", "options": ["पैन कार्ड", "मतदाता पहचान पत्र", "आधार (UIDAI)", "ड्राइविंग लाइसेंस"], "ans": 2, "exp": "e-KYC (Electronic Know Your Customer) प्रक्रिया में भारतीय विशिष्ट पहचान प्राधिकरण (UIDAI) के आधार डेटाबेस के माध्यम से OTP या बायोमेट्रिक प्रमाणीकरण द्वारा तत्काल कागज रहित सत्यापन किया जाता है।"}, {"q": "मध्यप्रदेश शासन द्वारा राजस्व न्यायालयों के प्रकरणों की ऑनलाइन स्थिति, आदेश और भूमि अभिलेखों की पारदर्शी जानकारी उपलब्ध कराने हेतु संचालित ई-गवर्नेंस पोर्टल कौन-सा है?", "options": ["RCMS (Revenue Case Management System)", "SAMAGRA", "SPARSH", "e-Uparjan"], "ans": 0, "exp": "RCMS (राजस्व न्यायालय प्रबंधन प्रणाली) मध्यप्रदेश सरकार का एक प्रमुख ई-गवर्नेंस पोर्टल है, जिसके माध्यम से नागरिक नामांतरण, बँटवारा और सीमांकन जैसे राजस्व मामलों की ऑनलाइन ट्रैकिंग कर सकते हैं।"}, {"q": "मध्यप्रदेश के प्रत्येक परिवार और नागरिक को एक अद्वितीय 8-अंकीय और 9-अंकीय पहचान आईडी प्रदान कर सरकारी योजनाओं का लाभ देने वाला राज्य का प्रमुख डेटाबेस कौन-सा है?", "options": ["सहकार पोर्टल", "जनधन पोर्टल", "समग्र पोर्टल (SAMAGRA)", "आधार-MP"], "ans": 2, "exp": "मध्यप्रदेश के 'समग्र सामाजिक सुरक्षा मिशन' के अंतर्गत समग्र पोर्टल पर प्रत्येक परिवार को 8 अंकों की परिवार आईडी और प्रत्येक सदस्य को 9 अंकों की सदस्य आईडी दी जाती है, जिससे पात्र हितग्राहियों को स्वतः लाभ मिलता है।"}, {"q": "ई-कॉमर्स लेनदेन में 'पेमेंट गेटवे' (Payment Gateway) की क्या भूमिका होती है?", "options": ["व्यापारी की वेबसाइट और बैंक के बीच भुगतान डेटा को सुरक्षित रूप से एन्क्रिप्ट कर अधिकृत करना", "वेबसाइट की होस्टिंग करना", "जीएसटी रिटर्न दाखिल करना", "उत्पाद की होम डिलीवरी करना"], "ans": 0, "exp": "पेमेंट गेटवे (जैसे Razorpay, PayU, BillDesk) एक सुरक्षित डिजिटल माध्यम है जो ग्राहक के कार्ड या UPI विवरण को एन्क्रिप्ट कर अधिग्रहणकर्ता और जारीकर्ता बैंक के बीच लेनदेन को स्वीकृत कराता है।"}, {"q": "इलेक्ट्रॉनिक घटकों में 'ट्रांजिस्टर' (Transistor) का आविष्कार वर्ष 1947 में बेल लेबोरेटरीज में किन वैज्ञानिकों द्वारा किया गया था?", "options": ["जैक किल्बी और रॉबर्ट नॉयस", "चार्ल्स बैबेज और एडा लवलेस", "जॉन बार्डीन, वाल्टर ब्रैटन और विलियम शॉक्ले", "टिम बर्नर्स-ली और विंट सर्फ"], "ans": 2, "exp": "वर्ष 1947 में बेल लेबोरेटरीज में जॉन बार्डीन, वाल्टर ब्रैटन और विलियम शॉक्ले ने ट्रांजिस्टर का आविष्कार किया (जिसके लिए उन्हें 1956 में भौतिकी का नोबेल पुरस्कार मिला), जिसने वैक्यूम ट्यूब का स्थान लेकर इलेक्ट्रॉनिक्स में क्रांति ला दी।"}, {"q": "वर्ल्ड वाइड वेब (WWW) के आविष्कारक टिम बर्नर्स-ली द्वारा वेब पेजों को आपस में जोड़ने के लिए विकसित हाइपरटेक्स्ट मार्कअप भाषा कौन-सी है?", "options": ["XML", "HTML", "COBOL", "SQL"], "ans": 1, "exp": "टिम बर्नर्स-ली ने 1989–1991 के बीच CERN में कार्य करते हुए WWW के साथ HTML (HyperText Markup Language), HTTP और URL का विकास किया था।"}];
+    let userAnswers = new Array(questions.length).fill(null);
+    let isSubmitted = false;
+    let timeLeft = 60 * 60;
+    let timerInterval;
+
+    function renderQuiz() {
+        const qContainer = document.getElementById('questionsContainer');
+        const pGrid = document.getElementById('paletteGrid');
+        qContainer.innerHTML = '';
+        pGrid.innerHTML = '';
+
+        const labels = ['A', 'B', 'C', 'D'];
+
+        questions.forEach((item, idx) => {
+            const pBtn = document.createElement('button');
+            pBtn.className = 'p-btn';
+            pBtn.id = `p-btn-${idx}`;
+            pBtn.innerText = idx + 1;
+            pBtn.onclick = () => {
+                document.getElementById(`q-card-${idx}`).scrollIntoView({ behavior: 'smooth', block: 'center' });
+            };
+            pGrid.appendChild(pBtn);
+
+            const card = document.createElement('div');
+            card.className = 'question-card';
+            card.id = `q-card-${idx}`;
+
+            let optionsHtml = '';
+            item.options.forEach((opt, optIdx) => {
+                optionsHtml += `
+                    <label class="option-label" id="opt-${idx}-${optIdx}" onclick="selectOption(${idx}, ${optIdx})">
+                        <input type="radio" name="q${idx}" value="${optIdx}" style="accent-color:#2563eb;">
+                        <span><strong>(${labels[optIdx]})</strong> ${opt}</span>
+                    </label>
+                `;
+            });
+
+            card.innerHTML = `
+                <div class="q-meta">
+                    <span class="q-num">प्रश्न ${idx + 1} / ${questions.length}</span>
+                    <span class="q-tag">MPPSC 2027 संभावित</span>
+                </div>
+                <div class="q-text">${item.q}</div>
+                <div class="options-list">${optionsHtml}</div>
+                <div class="explanation-box" id="exp-${idx}">
+                    <strong>✅ सही उत्तर: (${labels[item.ans]}) ${item.options[item.ans]}</strong><br>
+                    <strong>व्याख्या:</strong> ${item.exp}
+                </div>
+            `;
+            qContainer.appendChild(card);
+        });
+    }
+
+    function selectOption(qIdx, optIdx) {
+        if (isSubmitted) return;
+        userAnswers[qIdx] = optIdx;
+
+        for (let i = 0; i < 4; i++) {
+            const lbl = document.getElementById(`opt-${qIdx}-${i}`);
+            lbl.classList.remove('selected');
+            lbl.querySelector('input').checked = (i === optIdx);
+        }
+        document.getElementById(`opt-${qIdx}-${optIdx}`).classList.add('selected');
+        document.getElementById(`p-btn-${qIdx}`).classList.add('answered');
+    }
+
+    function submitTest() {
+        if (isSubmitted) return;
+        isSubmitted = true;
+        clearInterval(timerInterval);
+
+        let correct = 0;
+        let wrong = 0;
+        let unattempted = 0;
+
+        questions.forEach((item, idx) => {
+            const chosen = userAnswers[idx];
+            const pBtn = document.getElementById(`p-btn-${idx}`);
+            document.getElementById(`exp-${idx}`).style.display = 'block';
+
+            const correctLbl = document.getElementById(`opt-${idx}-${item.ans}`);
+            correctLbl.classList.add('correct');
+
+            if (chosen === null) {
+                unattempted++;
+            } else if (chosen === item.ans) {
+                correct++;
+                pBtn.classList.add('p-correct');
+            } else {
+                wrong++;
+                document.getElementById(`opt-${idx}-${chosen}`).classList.add('wrong');
+                pBtn.classList.add('p-wrong');
+            }
+        });
+
+        document.getElementById('totalScore').innerText = `${correct * 2} / ${questions.length * 2}`;
+        document.getElementById('correctCount').innerText = correct;
+        document.getElementById('wrongCount').innerText = wrong;
+        document.getElementById('unattemptedCount').innerText = unattempted;
+        document.getElementById('scoreBanner').style.display = 'block';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function resetTest() {
+        isSubmitted = false;
+        userAnswers = new Array(questions.length).fill(null);
+        document.getElementById('scoreBanner').style.display = 'none';
+        clearInterval(timerInterval);
+        timeLeft = 60 * 60;
+        startTimer();
+        renderQuiz();
+    }
+
+    function startTimer() {
+        timerInterval = setInterval(() => {
+            if (timeLeft <= 0) {
+                clearInterval(timerInterval);
+                submitTest();
+                return;
+            }
+            timeLeft--;
+            const mins = String(Math.floor(timeLeft / 60)).padStart(2, '0');
+            const secs = String(timeLeft % 60).padStart(2, '0');
+            document.getElementById('timer').innerText = `${mins}:${secs}`;
+        }, 1000);
+    }
+
+    renderQuiz();
+    startTimer();
+</script>
+</body>
+</html>
