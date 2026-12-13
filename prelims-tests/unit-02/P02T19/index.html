@@ -1,1 +1,664 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MPPSC Prelims 2027 Portal - Unit 2 (Test 19)</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+  body {
+    background-color: #f0f2f5;
+    color: #1f2937;
+    width: 100%;
+    min-height: 100vh;
+  }
+  .portal-header {
+    width: 100%;
+    background: linear-gradient(90deg, #0f2942 0%, #1a4b7c 100%);
+    color: #ffffff;
+    padding: 12px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .brand-area {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .brand-badge {
+    background: #f59e0b;
+    color: #0f2942;
+    font-weight: 800;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+  }
+  .brand-title h1 {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+  }
+  .brand-title p {
+    font-size: 12px;
+    color: #cbd5e1;
+  }
+  .header-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .timer-box {
+    background: #1e293b;
+    border: 1px solid #38bdf8;
+    color: #38bdf8;
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .timer-box.warning {
+    border-color: #ef4444;
+    color: #fca5a5;
+    animation: pulse 1s infinite;
+  }
+  @keyframes pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.6; }
+    100% { opacity: 1; }
+  }
+  .btn {
+    border: none;
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .btn-back {
+    background: #475569;
+    color: #fff;
+  }
+  .btn-back:hover { background: #334155; }
+  .btn-reset {
+    background: #d97706;
+    color: #fff;
+  }
+  .btn-reset:hover { background: #b45309; }
+  .btn-print {
+    background: #0284c7;
+    color: #fff;
+  }
+  .btn-print:hover { background: #0369a1; }
+  .btn-submit {
+    background: #16a34a;
+    color: #fff;
+    font-size: 14px;
+    padding: 8px 18px;
+  }
+  .btn-submit:hover { background: #15803d; }
 
+  .main-wrapper {
+    width: 100%;
+    display: flex;
+    align-items: flex-start;
+    padding: 16px 20px;
+    gap: 20px;
+  }
+  .questions-column {
+    flex: 1;
+    min-width: 0;
+  }
+  .palette-column {
+    width: 310px;
+    flex-shrink: 0;
+    position: sticky;
+    top: 76px;
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 16px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    border: 1px solid #e2e8f0;
+  }
+
+  .exam-info-bar {
+    background: #ffffff;
+    border-left: 5px solid #1a4b7c;
+    border-radius: 8px;
+    padding: 12px 18px;
+    margin-bottom: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  }
+  .exam-info-bar span {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #334155;
+  }
+  .marking-tag {
+    background: #eff6ff;
+    color: #1d4ed8;
+    padding: 4px 10px;
+    border-radius: 4px;
+    border: 1px solid #bfdbfe;
+  }
+
+  #scorecard-panel {
+    display: none;
+    background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+    border: 2px solid #16a34a;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 15px rgba(22, 163, 74, 0.15);
+  }
+  .score-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+  }
+  .score-header h2 {
+    color: #0f2942;
+    font-size: 20px;
+  }
+  .score-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+  }
+  .score-card-box {
+    background: #f1f5f9;
+    padding: 12px;
+    border-radius: 8px;
+    text-align: center;
+    border: 1px solid #e2e8f0;
+  }
+  .score-card-box .val {
+    font-size: 22px;
+    font-weight: 800;
+    margin-bottom: 4px;
+  }
+  .score-card-box .lbl {
+    font-size: 12px;
+    color: #475569;
+    font-weight: 600;
+  }
+
+  .q-card {
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 18px 20px;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.06);
+    border: 1px solid #e2e8f0;
+    scroll-margin-top: 85px;
+  }
+  .q-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .q-num {
+    background: #1a4b7c;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 13px;
+    padding: 4px 10px;
+    border-radius: 5px;
+  }
+  .q-status-badge {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 4px;
+    display: none;
+  }
+  .q-text {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.55;
+    color: #111827;
+    margin-bottom: 14px;
+  }
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .opt-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 14px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    font-size: 15px;
+    line-height: 1.45;
+  }
+  .opt-label:hover {
+    background-color: #f8fafc;
+    border-color: #1a4b7c;
+  }
+  .opt-label input[type="radio"] {
+    margin-top: 3px;
+    transform: scale(1.15);
+    accent-color: #1a4b7c;
+  }
+  .opt-code {
+    font-weight: 700;
+    color: #1e3a8a;
+    min-width: 22px;
+  }
+  .opt-correct {
+    background-color: #dcfce7 !important;
+    border-color: #16a34a !important;
+    color: #14532d;
+    font-weight: 600;
+  }
+  .opt-wrong {
+    background-color: #fee2e2 !important;
+    border-color: #dc2626 !important;
+    color: #7f1d1d;
+  }
+
+  .exp-box {
+    display: none;
+    margin-top: 14px;
+    padding: 12px 15px;
+    background-color: #f0f9ff;
+    border-left: 4px solid #0284c7;
+    border-radius: 6px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #0c4a6e;
+  }
+  .exp-title {
+    font-weight: 700;
+    color: #0369a1;
+    margin-bottom: 4px;
+    display: block;
+  }
+
+  .palette-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #0f2942;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #e2e8f0;
+    display: flex;
+    justify-content: space-between;
+  }
+  .palette-legend {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    font-size: 11.5px;
+    margin-bottom: 12px;
+    color: #475569;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+    display: inline-block;
+  }
+  .palette-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 7px;
+    max-height: 62vh;
+    overflow-y: auto;
+    padding-right: 2px;
+  }
+  .pal-btn {
+    padding: 7px 0;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    border-radius: 5px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #334155;
+    cursor: pointer;
+    text-align: center;
+  }
+  .pal-btn:hover {
+    border-color: #1a4b7c;
+  }
+  .pal-answered {
+    background: #2563eb;
+    color: #ffffff;
+    border-color: #1d4ed8;
+  }
+  .pal-correct {
+    background: #16a34a !important;
+    color: #ffffff !important;
+    border-color: #15803d !important;
+  }
+  .pal-wrong {
+    background: #dc2626 !important;
+    color: #ffffff !important;
+    border-color: #b91c1c !important;
+  }
+
+  @media (max-width: 900px) {
+    .main-wrapper {
+      flex-direction: column;
+    }
+    .palette-column {
+      width: 100%;
+      position: static;
+    }
+  }
+  @media print {
+    .portal-header, .palette-column, .btn {
+      display: none !important;
+    }
+    .main-wrapper {
+      padding: 0;
+    }
+    .exp-box {
+      display: block !important;
+    }
+    .q-card {
+      break-inside: avoid;
+      border: 1px solid #999;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header class="portal-header">
+  <div class="brand-area">
+    <div class="brand-badge">MPPSC PORTAL</div>
+    <div class="brand-title">
+      <h1>MPPSC Prelims 2027 — General Studies (Paper-I)</h1>
+      <p>New Syllabus | Unit-2: मध्य प्रदेश का इतिहास, संस्कृति एवं साहित्य | Mock Test - 19 (20-Test Series)</p>
+    </div>
+  </div>
+  <div class="header-controls">
+    <div class="timer-box" id="timer-display">⏱ 60:00</div>
+    <button class="btn btn-back" onclick="window.history.back()">⬅ Back</button>
+    <button class="btn btn-reset" onclick="resetExam()">↻ Reset</button>
+    <button class="btn btn-print" onclick="window.print()">🖨 Print / PDF</button>
+    <button class="btn btn-submit" id="submit-btn" onclick="submitExam()">✔ Submit Test</button>
+  </div>
+</header>
+
+<div class="main-wrapper">
+  <div class="questions-column">
+    <div class="exam-info-bar">
+      <span>📘 कुल प्रश्न: 50 | पूर्णांक: 100 | समय: 60 मिनट</span>
+      <span class="marking-tag">अंकन पद्धति: सही +2.00 | गलत -0.66 (1/3 Negative Marking)</span>
+    </div>
+
+    <div id="scorecard-panel">
+      <div class="score-header">
+        <h2>📊 परीक्षा परिणाम एवं विश्लेषण (Test-19 Scorecard)</h2>
+        <button class="btn btn-print" onclick="window.print()">विस्तृत व्याख्या सहित PDF सेव करें</button>
+      </div>
+      <div class="score-grid">
+        <div class="score-card-box">
+          <div class="val" id="sc-total" style="color:#1e3a8a;">0.00 / 100</div>
+          <div class="lbl">कुल प्राप्तांक (Net Score)</div>
+        </div>
+        <div class="score-card-box">
+          <div class="val" id="sc-correct" style="color:#16a34a;">0</div>
+          <div class="lbl">सही उत्तर (+2.00)</div>
+        </div>
+        <div class="score-card-box">
+          <div class="val" id="sc-wrong" style="color:#dc2626;">0</div>
+          <div class="lbl">गलत उत्तर (-0.66)</div>
+        </div>
+        <div class="score-card-box">
+          <div class="val" id="sc-unattempted" style="color:#64748b;">50</div>
+          <div class="lbl">अनुत्तरित प्रश्न (0)</div>
+        </div>
+        <div class="score-card-box">
+          <div class="val" id="sc-accuracy" style="color:#d97706;">0%</div>
+          <div class="lbl">सटीकता (Accuracy)</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="questions-container"></div>
+  </div>
+
+  <aside class="palette-column">
+    <div class="palette-title">
+      <span>Question Palette (1–50)</span>
+      <span id="attempted-counter" style="color:#2563eb;">0/50</span>
+    </div>
+    <div class="palette-legend">
+      <div class="legend-item"><span class="dot" style="background:#f8fafc;border:1px solid #cbd5e1;"></span> अनुत्तरित</div>
+      <div class="legend-item"><span class="dot" style="background:#2563eb;"></span> उत्तरित</div>
+      <div class="legend-item"><span class="dot" style="background:#16a34a;"></span> सही (सबमिट बाद)</div>
+      <div class="legend-item"><span class="dot" style="background:#dc2626;"></span> गलत (सबमिट बाद)</div>
+    </div>
+    <div class="palette-grid" id="palette-grid"></div>
+  </aside>
+</div>
+
+<script>
+const quizData = [{"q": "मध्य प्रदेश के किस ताम्रपाषाणकालीन स्थल से उत्खनन के दौरान 'काले और लाल मृद्भांडों' (Black and Red Ware) के साथ-साथ शंख की चूड़ियाँ, तांबे की छैनी और झोपड़ियों के गोलाकार फर्श के प्रमाण मिले हैं?", "options": ["महेश्वर (खरगोन)", "नवदाटोली (खरगोन)", "आवरा (मंदसौर)", "बिलावली (देवास)"], "ans": 1, "exp": "नर्मदा नदी के दक्षिणी तट पर महेश्वर के ठीक सामने स्थित 'नवदाटोली' का उत्खनन डॉ. एच.डी. संकालिया ने करवाया था; यहाँ से गोलाकार व आयताकार झोपड़ियों के साक्ष्य, अनाजों (गेहूँ, चना, मसूर, चावल) के दाने तथा शंख व तांबे की वस्तुएँ प्राप्त हुई हैं।"}, {"q": "प्राचीन 'अवंति महाजनपद' के उत्तरी और दक्षिणी भागों को विभाजित करने वाली प्रमुख नदी कौन-सी थी, जिसके तट पर उज्जयिनी और महिष्मती नगर बसे थे?", "options": ["वेत्रवती (बेतवा) नदी", "नेत्रावती / नर्मदा नदी", "चर्मण्वती (चंबल) नदी", "क्षिता (क्षिप्रा) नदी"], "ans": 1, "exp": "प्राचीन अवंति महाजनपद दो भागों में विभक्त था—उत्तरी अवंति की राजधानी उज्जयिनी तथा दक्षिणी अवंति की राजधानी महिष्मती थी; दोनों भागों को विभाजित करने वाली प्रमुख भौगोलिक सीमा विंध्य पर्वतमाला एवं नर्मदा नदी थी।"}, {"q": "शुंग वंश के शासक 'अग्निमित्र' (जो विदिशा का प्रांतीय शासक था) और विदर्भ की राजकुमारी 'मालविका' की प्रणय कथा पर आधारित महाकवि कालिदास का प्रथम नाटक कौन-सा है?", "options": ["विक्रमोर्वशीयम्", "मालविकाग्निमित्रम्", "अभिज्ञानशाकुंतलम्", "ऋतुसंहारम्"], "ans": 1, "exp": "कालिदास ने अपने प्रथम नाटक 'मालविकाग्निमित्रम्' में पुष्यमित्र शुंग के पुत्र एवं विदिशा के उपराजा अग्निमित्र तथा मालविका के विवाह और शुंग-यवन संघर्ष का ऐतिहासिक चित्रण किया है।"}, {"q": "गुप्त सम्राट समुद्रगुप्त के 'एरण अभिलेख' (सागर जिला) में एरण नगर को किस नाम से संबोधित किया गया है, जहाँ समुद्रगुप्त अपनी पत्नी दत्तदेवी के साथ विहार करने आए थे?", "options": ["स्वभोगनगर", "दशार्णनगर", "तुम्बवन", "इंद्रपुर"], "ans": 0, "exp": "सागर जिले के बीना तहसील में स्थित एरण से प्राप्त समुद्रगुप्त के पाषाण अभिलेख में एरण को उनका 'स्वभोगनगर' (आनंद और विहार का नगर) बताया गया है।"}, {"q": "510 ई. का 'एरण स्तंभ अभिलेख' (भानुगुप्त कालीन) भारतीय इतिहास में किस प्रथा का प्रथम अभिलेखीय प्रमाण प्रस्तुत करता है?", "options": ["सती प्रथा", "दास प्रथा", "जौहर प्रथा", "देवदासी प्रथा"], "ans": 0, "exp": "गुप्त संवत् 191 (510 ई.) के भानुगुप्त के एरण अभिलेख में उनके सेनापति 'गोपराज' के हूणों के विरुद्ध युद्ध में वीरगति प्राप्त करने पर उनकी पत्नी के चिता में सती होने का उल्लेख है, जो सती प्रथा का पहला अभिलेखीय साक्ष्य है।"}, {"q": "प्रतिहार वंश के किस शक्तिशाली शासक के 'ग्वालियर प्रशस्ति अभिलेख' (चतुर्भुज मंदिर लेख) से प्रतिहारों की वंशावली तथा म्लेच्छों (अरबों) पर उनकी विजय का विस्तृत विवरण प्राप्त होता है?", "options": ["नागभट्ट प्रथम", "वत्सराज", "मिहिरभोज", "महेंद्रपाल प्रथम"], "ans": 2, "exp": "गुर्जर-प्रतिहार वंश के सर्वश्रेष्ठ शासक मिहिरभोज (836-885 ई.) की संस्कृत में उत्कीर्ण 'ग्वालियर प्रशस्ति' (रचयिता: बालादित्य) से नागभट्ट प्रथम द्वारा अरब आक्रमणकारियों को पराजित करने और मिहिरभोज की विजयों की जानकारी मिलती है।"}, {"q": "चंदेल वंश के किस शासक ने महमूद गजनवी के आक्रमण (1019-20 ई.) का सफलतापूर्वक प्रतिरोध किया था और कन्नौज के प्रतिहार शासक राज्यपाल को कायरता के कारण दंडित किया था?", "options": ["धंगदेव", "गंडदेव", "विद्याधर", "मदनवर्मन"], "ans": 2, "exp": "चंदेल शासक विद्याधर (1019-1029 ई.) उत्तरी भारत का एकमात्र ऐसा भारतीय शासक था जिसने महमूद गजनवी की महत्वाकांक्षाओं को रोका; उसने कंदरिया महादेव मंदिर का निर्माण भी करवाया था।"}, {"q": "गोंडवाना की शासिका रानी दुर्गावती ने अपनी राजधानी 'सिंगौरगढ़' (दमोह) से स्थानांतरित कर किसे बनाया था, जो पहाड़ियों से घिरा अधिक सुरक्षित दुर्ग था?", "options": ["चौरागढ़ (नरसिंहपुर)", "मदन महल (जबलपुर)", "मंडला दुर्ग", "बांधवगढ़ दुर्ग"], "ans": 0, "exp": "रानी दुर्गावती ने सामरिक सुरक्षा की दृष्टि से अपनी राजधानी सिंगौरगढ़ के स्थान पर सतपुड़ा की पहाड़ियों में स्थित 'चौरागढ़' (जिला नरसिंहपुर) को बनाया था, जहाँ राज्य का प्रमुख कोषागार भी सुरक्षित था।"}, {"q": "मालवा के किस सुल्तान ने मांडू में 'जहाज महल' का निर्माण करवाया था, जो मुंज तालाब और कपूर तालाब के मध्य किसी विशाल जलपोत की भाँति दिखाई देता है?", "options": ["होशंगशाह गौरी", "महमूद खिलजी प्रथम", "गयासुद्दीन खिलजी", "नासिरुद्दीन खिलजी"], "ans": 2, "exp": "महमूद खिलजी प्रथम के पुत्र गयासुद्दीन खिलजी (1469-1500 ई.) ने अपनी विशाल हरम की स्त्रियों के निवास हेतु मुंज और कपूर तालाब के बीच दो मंजिला 'जहाज महल' का निर्माण करवाया था।"}, {"q": "ओरछा के किस बुंदेला शासक ने मुगल बादशाह अकबर के दरबारी विद्वान 'अबुल फजल' की 1602 ई. में आंतरी (ग्वालियर) के निकट हत्या कर सलीम (जहाँगीर) को प्रसन्न किया था?", "options": ["राजा मधुकर शाह", "राजा वीरसिंह देव बुंदेला", "राजा जुझार सिंह", "राजा चंपत राय"], "ans": 1, "exp": "शहजादा सलीम के कहने पर ओरछा के वीरसिंह देव बुंदेला ने अगस्त 1602 में दक्कन से लौट रहे अबुल फजल की ग्वालियर के पास आंतरी में हत्या कर दी थी; सम्राट बनने पर जहाँगीर ने वीरसिंह देव को ओरछा की गद्दी और ऊँचा मनसब प्रदान किया।"}, {"q": "1857 के प्रथम स्वतंत्रता संग्राम के दौरान 'मंडला' की रामगढ़ रियासत की किस वीरांगना रानी ने अंग्रेज अधिकारी 'वाडिंग्टन' की सेना से खैरी के युद्ध में लोहा लिया और अंततः स्वयं कटार घोंपकर बलिदान दिया?", "options": ["रानी अवंतीबाई लोधी", "रानी दुर्गावती", "रानी कमलापति", "रानी गिरिजा कुमारी"], "ans": 0, "exp": "रामगढ़ (डिंडोरी-मंडला) की शासिका रानी अवंतीबाई लोधी ने 1857 की क्रांति में अपनी अंगरक्षिका गिरधारीबाई के साथ मिलकर ब्रिटिश सेनापति वाडिंग्टन को पराजित किया और 20 मार्च 1858 को देवहारगढ़ के जंगलों में घिर जाने पर आत्मबलिदान दिया।"}, {"q": "मध्य प्रदेश के किस क्रांतिकारी को अंग्रेजों ने 'इंडियन रॉबिनहुड' की उपाधि दी थी, जिन्होंने निमाड़ व मालवा के वन क्षेत्रों में अंग्रेजों व साहूकारों का खजाना लूटकर गरीब आदिवासियों में बाँटा था?", "options": ["टंट्या भील (टंट्या मामा)", "भीमा नायक", "खाज्या नायक", "सीताराम कंवर"], "ans": 0, "exp": "खंडवा जिले के बड़दा ग्राम में जन्मे जननायक टंट्या भील (टंट्या मामा) को न्यूयॉर्क टाइम्स और ब्रिटिश अधिकारियों ने 'इंडियन रॉबिनहुड' कहा था; 4 दिसंबर 1889 को जबलपुर में उन्हें फांसी दी गई और पातालपानी (इंदौर) में उनकी समाधि है।"}, {"q": "1930 के जंगल सत्याग्रह के दौरान सिवनी जिले के 'टूरिया' के अतिरिक्त किस स्थान पर 'विष्णु सिंह गोंड' के नेतृत्व में आदिवासियों ने जंगल सत्याग्रह किया था?", "options": ["चंदन बगीचा (सिवनी)", "घोड़ाडोंगरी (बैतूल)", "उमरिया (शहडोल)", "ओरछा (निवाड़ी)"], "ans": 0, "exp": "सिवनी जिले में 1930 के सविनय अवज्ञा आंदोलन के दौरान दुर्गाशंकर मेहता के साथ-साथ आदिवासी नेता विष्णु सिंह गोंड ने भी जंगल सत्याग्रह का सफल संचालन किया था।"}, {"q": "मध्य प्रदेश के किस जिले में 1939 में 'हिंदुस्तान सोशलिस्ट रिपब्लिकन एसोसिएशन' (HSRA) के क्रांतिकारियों से जुड़े रहे 'चंद्रशेखर आजाद' का जन्म हुआ था?", "options": ["भाबरा (वर्तमान चंद्रशेखर आजाद नगर, अलीराजपुर)", "पेटलावद (झाबुआ)", "मनावर (धार)", "सेंधवा (बड़वानी)"], "ans": 0, "exp": "महान क्रांतिकारी चंद्रशेखर आजाद का जन्म 23 जुलाई 1906 को तत्कालीन झाबुआ और वर्तमान अलीराजपुर जिले के 'भाबरा' (अब चंद्रशेखर आजाद नगर) ग्राम में हुआ था।"}, {"q": "1942 के 'भारत छोड़ो आंदोलन' के समय मध्य प्रदेश के किस स्थान पर 'चिचली गोलीकांड' घटित हुआ था, जिसमें मंसाराम और गौराबाई शहीद हुए थे?", "options": ["नरसिंहपुर (गाडरवारा)", "मंडला", "दमोह", "होशंगाबाद"], "ans": 0, "exp": "23 अगस्त 1942 को नरसिंहपुर जिले के गाडरवारा तहसील स्थित चिचली ग्राम में भारत छोड़ो आंदोलन के जुलूस पर पुलिस द्वारा की गई गोलीबारी में मंसाराम और गौराबाई शहीद हुए थे।"}, {"q": "मध्य प्रदेश के किस जिले में 'उदयगिरि की गुफाएँ' स्थित हैं, जहाँ गुप्तकालीन वराह अवतार की विशाल प्रतिमा तथा चंद्रगुप्त द्वितीय के मंत्री वीरसेन शैव का अभिलेख उत्कीर्ण है?", "options": ["विदिशा", "रायसेन", "धार", "मंदसौर"], "ans": 0, "exp": "विदिशा नगर के निकट बेतवा और बेश नदियों के मध्य स्थित उदयगिरि की पहाड़ी में कुल 20 गुफाएँ हैं (गुफा सं. 1 व 20 जैन धर्म से तथा शेष हिंदू धर्म से संबंधित हैं), जिनमें गुफा सं. 5 की वराह प्रतिमा विश्वप्रसिद्ध है।"}, {"q": "धार जिले में बाघिनी नदी के तट पर स्थित 'बाघ की गुफाएँ' (Bagh Caves) मुख्य रूप से किस धर्म और कला शैली से संबंधित हैं, जिनकी खोज 1818 में लेफ्टिनेंट डेंजरफील्ड ने की थी?", "options": ["बौद्ध धर्म (गुप्तकालीन भित्तिचित्र अजंता के समकालीन)", "जैन धर्म (राष्ट्रकूट शैली)", "शैव धर्म (कलचुरी शैली)", "वैष्णव धर्म (परमार शैली)"], "ans": 0, "exp": "विंध्य पर्वत की दक्षिणी ढलान पर बाघिनी नदी के किनारे स्थित बाघ की कुल 9 बौद्ध गुफाएँ (वर्तमान में 5 सुरक्षित) गुप्तकालीन भित्तिचित्र कला (रंगमहल गुफा सं. 4) के लिए प्रसिद्ध हैं।"}, {"q": "मध्य प्रदेश के किस ऐतिहासिक नगर में 'मकबूल फिदा हुसैन' (प्रसिद्ध चित्रकार) का प्रारंभिक जीवन और कला शिक्षा व्यतीत हुई थी?", "options": ["इंदौर", "ग्वालियर", "भोपाल", "जबलपुर"], "ans": 0, "exp": "विश्वविख्यात चित्रकार मकबूल फिदा हुसैन (M.F. Husain) ने इंदौर के देवलालीकर कला वीथिका (दत्तात्रेय दामोदर देवलालीकर के सान्निध्य में) से अपनी चित्रकला की औपचारिक शिक्षा प्राप्त की थी।"}, {"q": "बघेलखंड अंचल में प्रचलित 'बसुदेवा' (Basdeva) लोकगायन मुख्य रूप से किस समुदाय के पारंपरिक गायकों (हरबोले) द्वारा पीले वस्त्र पहनकर और सिर पर कृष्ण की मूर्ति रखकर गाया जाता है?", "options": ["हरबोला समुदाय", "गोंड प्रधान समुदाय", "बैगा समुदाय", "सहरिया समुदाय"], "ans": 0, "exp": "बघेलखंड क्षेत्र में हरबोला जाति के पारंपरिक गायक पीला वस्त्र धारण कर, सिर पर भगवान कृष्ण की प्रतिमा रखकर 'चुटकी' और 'पैजन' की ध्वनि के साथ श्रवण कुमार, रामायण और कर्ण की कथाएँ 'बसुदेवा गायन' शैली में गाते हैं।"}, {"q": "मालवा अंचल का प्रसिद्ध लोकगायन 'निर्गुणी भजन' मुख्य रूप से किस संत कवि की आध्यात्मिक परंपरा से प्रेरित होकर गाया जाता है?", "options": ["संत कबीर एवं सिंगाजी", "सूरदास", "तुलसीदास", "मीराबाई"], "ans": 0, "exp": "मालवा एवं निमाड़ अंचल में संत कबीर, रैदास और संत सिंगाजी के निर्गुण दर्शन पर आधारित 'निर्गुणी भजन' एकतारा और खंजरी की संगत पर प्रह्लाद सिंह टिपानिया जैसे कलाकारों द्वारा गाए जाते हैं।"}, {"q": "मध्य प्रदेश के किस अंचल में 'बधाई नृत्य' (Badhai Dance) पुत्र जन्म, विवाह एवं तीज-त्योहारों के मांगलिक अवसरों पर ढपला, रमतूला और मृदंग की थाप पर किया जाता है?", "options": ["बुंदेलखंड", "मालवा", "निमाड़", "चंबल"], "ans": 0, "exp": "बुंदेलखंड में शिशु जन्म, विवाह और मनोकामना पूर्ण होने पर स्त्री-पुरुषों द्वारा उत्साहपूर्वक 'बधाई नृत्य' किया जाता है, जिसमें वाद्य यंत्रों की धुन पर घोड़ी नृत्य भी आकर्षण का केंद्र होता है।"}, {"q": "बघेलखंड अंचल की पारंपरिक भित्ति चित्रकला 'कोहबर' (Kohbar) किस अवसर पर बनाई जाती है?", "options": ["विवाह के अवसर पर वर-वधू के कक्ष की दीवार पर", "श्राद्ध पक्ष में", "मकर संक्रांति पर", "नागपंचमी पर"], "ans": 0, "exp": "'कोहबर' बघेलखंड एवं बुंदेलखंड की अत्यंत शुभ भित्ति चित्रकला है, जिसे विवाह के अवसर पर कुलदेवता की स्थापना के साथ घर की दीवार पर मांगलिक प्रतीकों के रूप में चित्रित किया जाता है।"}, {"q": "रीतिकाल के किस महान कवि को 'कठिन काव्य का प्रेत' कहा जाता है, जिन्होंने ओरछा के राजा इंद्रजीत सिंह के दरबार में रहते हुए 'रामचंद्रिका' और 'कविप्रिया' की रचना की?", "options": ["आचार्य केशवदास", "कवि भूषण", "कवि पद्माकर", "कवि बिहारी"], "ans": 0, "exp": "ओरछा (निवाड़ी) में जन्मे आचार्य केशवदास (1555-1617 ई.) रीतिकाल के प्रवर्तक माने जाते हैं; क्लिष्ट शब्दावली व चमत्कार प्रदर्शन के कारण आचार्य रामचंद्र शुक्ल ने उन्हें 'कठिन काव्य का प्रेत' कहा था।"}, {"q": "छत्रसाल बुंदेला और छत्रपति शिवाजी के दरबार में वीर रस की ओजस्वी कविताएँ रचने वाले किस रीतिकालीन कवि को चित्रकूट के राजा रुद्रप्रताप सोलंकी ने 'भूषण' की उपाधि प्रदान की थी?", "options": ["कवि भूषण (घनश्याम/मणिराम)", "कवि लाल", "कवि ईसुरी", "कवि घाघ"], "ans": 0, "exp": "वीर रस के अद्वितीय कवि भूषण ने 'शिवराज भूषण', 'शिवा बावनी' और 'छत्रसाल दशक' की रचना की; महाराजा छत्रसाल ने स्वयं उनकी पालकी को कंधा लगाया था।"}, {"q": "संस्कृत के किस महाकवि ने सम्राट हर्षवर्धन के दरबार में रहते हुए 'हर्षचरित' और 'कादंबरी' की रचना की, जिनमें विंध्य पर्वत की वनस्पतियों व शबर जनजाति का अत्यंत सजीव वर्णन है?", "options": ["बाणभट्ट", "भवभूति", "कालिदास", "भर्तृहरि"], "ans": 0, "exp": "सोन नदी के तटवर्ती क्षेत्र (प्रीतिकूट) से संबंधित महाकवि बाणभट्ट ने 'कादंबरी' में विंध्याटवी (विंध्य वन क्षेत्र) और वहाँ की लोकसंस्कृति का अद्भुत चित्रण किया है।"}, {"q": "मध्य प्रदेश की 'बैगा' जनजाति में पारंपरिक कृषि (स्थानांतरित/झूम कृषि) को किस नाम से जाना जाता है, जिसमें हल चलाना धरती माता की छाती चीरने के समान वर्जित माना जाता है?", "options": ["बेवार या पोंडू कृषि", "चिमाता कृषि", "दहिया कृषि", "पेण्डा कृषि"], "ans": 0, "exp": "बैगा जनजाति धरती को माता मानती है इसलिए उस पर हल नहीं चलाती; उनकी पारंपरिक झूम कृषि को 'बेवार' (Bewar) या पोंडू कहा जाता है (भीलों की झूम कृषि को 'चिमाता' या 'दजिया' कहते हैं)।"}, {"q": "मध्य प्रदेश की किस जनजाति में 'मेघनाथ पर्व' (Megnath Festival) फाल्गुन मास में खंभ गाड़कर अत्यंत उत्साह और साहसिक करतबों के साथ मनाया जाता है?", "options": ["गोंड एवं कोरकू जनजाति", "सहरिया जनजाति", "कोल जनजाति", "पनिहा जनजाति"], "ans": 0, "exp": "छिंदवाड़ा, बैतूल और सतपुड़ा अंचल की गोंड और कोरकू जनजातियाँ होली के बाद फाल्गुन मास में 'मेघनाथ पर्व' मनाती हैं, जिसमें एक ऊँचे लकड़ी के स्तंभ (खंभ) के शीर्ष पर घूमते हुए करतब दिखाए जाते हैं।"}, {"q": "मध्य प्रदेश की 'भील' जनजाति का वह पारंपरिक चित्रकार कौन है, जिन्हें पिथोरा भित्ति चित्रकला के लिए भारत सरकार द्वारा 'पद्मश्री' (2021) से सम्मानित किया गया?", "options": ["भूरी बाई", "जोधैया बाई बैगा", "दुर्गाबाई व्याम", "लाडो बाई"], "ans": 0, "exp": "झाबुआ जिले के पिटोल ग्राम में जन्मी भील कलाकार 'भूरी बाई' कागज और कैनवास पर पारंपरिक पिथोरा चित्रांकन करने वाली प्रथम भील महिला चित्रकार हैं, जिन्हें 2021 में पद्मश्री सम्मान प्राप्त हुआ।"}, {"q": "मध्य प्रदेश के किस जिले में 'जागेश्वरी देवी का मेला' प्रतिवर्ष चैत्र माह में आयोजित किया जाता है, जिसके संबंध में प्रचलित कथा स्थानीय शासक कीर्तिपाल से जुड़ी है?", "options": ["चंदेरी (अशोकनगर)", "सोनगिरी (दतिया)", "ओरछा (निवाड़ी)", "मैहर (सतना)"], "ans": 0, "exp": "अशोकनगर जिले के चंदेरी में प्रतिवर्ष चैत्र माह में प्रसिद्ध 'जागेश्वरी देवी का मेला' आयोजित किया जाता है।"}, {"q": "मध्य प्रदेश में 'गरीबनाथ का मेला' (Garibnath Fair) प्रतिवर्ष किस जिले में आयोजित किया जाता है?", "options": ["शाजापुर (अवंतीपुर बड़ोदिया)", "मंदसौर (भानपुरा)", "खरगोन (महेश्वर)", "सीहोर (सलकनपुर)"], "ans": 0, "exp": "शाजापुर जिले के अवंतीपुर बड़ोदिया में नाथ संप्रदाय के संत गरीबनाथ की स्मृति में प्रतिवर्ष चैत्र माह में 'गरीबनाथ का मेला' लगता है।"}, {"q": "मध्य प्रदेश शासन के संस्कृति विभाग द्वारा 'राष्ट्रीय लता मंगेशकर सम्मान' किस क्षेत्र में उत्कृष्ट योगदान के लिए प्रदान किया जाता है?", "options": ["सुगम संगीत (पार्श्व गायन एवं संगीत निर्देशन)", "शास्त्रीय ध्रुपद गायन", "लोकनृत्य", "वाद्य यंत्र निर्माण"], "ans": 0, "exp": "इंदौर में जन्मी स्वर कोकिला लता मंगेशकर के नाम पर वर्ष 1984 में स्थापित 'राष्ट्रीय लता मंगेशकर सम्मान' सुगम संगीत के क्षेत्र में गायन एवं संगीत निर्देशन के लिए बारी-बारी से दिया जाता है।"}, {"q": "इंदौर संगीत घराने के संस्थापक 'उस्ताद अमीर खान' किस गायन शैली के विश्वप्रसिद्ध गायक थे, जिन्होंने 'तराना' और 'विलंबित ख्याल' को एक नई ऊँचाई दी?", "options": ["ख्याल गायन (इंदौर घराना)", "टप्पा गायन", "ठुमरी गायन", "धमार गायन"], "ans": 0, "exp": "इंदौर में जन्मे उस्ताद अमीर खान ने मेरुखंड पद्धति पर आधारित 'इंदौर घराने' की स्थापना की, जो अपने गंभीर और विलंबित ख्याल गायन के लिए विख्यात है।"}, {"q": "मध्य प्रदेश के किस प्रसिद्ध बाँसुरी वादक का जन्म मैहर में हुआ था और उन्होंने उस्ताद अलाउद्दीन खान से शिक्षा प्राप्त कर भारतीय शास्त्रीय संगीत में बाँसुरी को प्रमुख एकल वाद्य बनाया?", "options": ["पंडित पन्नालाल घोष", "पंडित हरिप्रसाद चौरसिया", "पंडित राजेंद्र प्रसन्ना", "पंडित रोनू मजूमदार"], "ans": 0, "exp": "पंडित पन्नालाल घोष (अमल ज्योति घोष) ने मैहर में उस्ताद अलाउद्दीन खान से संगीत शिक्षा ग्रहण की और सात छिद्रों वाली बड़ी बाँसुरी का निर्माण कर उसे शास्त्रीय मंच पर स्थापित किया।"}, {"q": "मध्य प्रदेश के किस पुरातात्विक स्थल से 'भर्तृहरि की गुफाएँ' स्थित हैं, जिनका निर्माण 11वीं शताब्दी में परमार राजाओं द्वारा करवाया गया था?", "options": ["उज्जैन", "धार", "विदिशा", "रायसेन"], "ans": 0, "exp": "उज्जैन नगर के बाहरी क्षेत्र में क्षिप्रा नदी के तट पर परमार शासकों द्वारा उज्जैन के राजा भर्तृहरि की तपस्या स्थली के रूप में 'भर्तृहरि की गुफाओं' का निर्माण करवाया गया था।"}, {"q": "मध्य प्रदेश के किस जिले में 'मारा की गुफाएँ' (Mara Caves) स्थित हैं, जो बौद्ध एवं हिंदू शैलकृत वास्तुकला का उदाहरण हैं?", "options": ["सिंगरौली", "अनूपपुर", "उमरिया", "डिंडोरी"], "ans": 0, "exp": "सिंगरौली जिले की माड़ा तहसील में 7वीं-8वीं शताब्दी ई. की शैलकृत 'मारा की गुफाएँ' (विवाह मारा, गणेश मारा, शंकर मारा, जलजलिया आदि) स्थित हैं।"}, {"q": "बुंदेलखंड के किस शासक ने 'पन्ना' को अपनी राजधानी बनाया था और औरंगजेब की मुगल सेना को 52 युद्धों में पराजित कर बुंदेलखंड को स्वतंत्र कराया था?", "options": ["महाराजा छत्रसाल बुंदेला", "राजा चंपत राय", "राजा हृदयशाह", "राजा जगतराज"], "ans": 0, "exp": "छत्रपति शिवाजी से प्रेरणा लेकर 'महाबली' महाराजा छत्रसाल बुंदेला ने पन्ना को अपनी राजधानी बनाया और जीवन पर्यंत मुगलों से संघर्ष कर स्वतंत्र बुंदेला राज्य की स्थापना की।"}, {"q": "भोपाल रियासत की स्थापना किस अफगान सरदार ने 1723-24 ई. में रानी कमलापति से जगदीशपुर (इस्लामनगर) प्राप्त करने के पश्चात की थी?", "options": ["दोस्त मोहम्मद खान", "यार मोहम्मद खान", "फैज मोहम्मद खान", "नजर मोहम्मद खान"], "ans": 0, "exp": "अफगानिस्तान के तीराह क्षेत्र से आए दोस्त मोहम्मद खान ने 1723-24 ई. में गोंड रानी कमलापति की मृत्यु के बाद भोपाल पर अधिकार कर आधुनिक भोपाल रियासत की नींव रखी और जगदीशपुर का नाम 'इस्लामनगर' रखा।"}, {"q": "1920 में 'रौलेट एक्ट' और 'असहयोग आंदोलन' के दौरान मध्य प्रदेश के किस स्थान से 'शहीद भगत सिंह' के सहयोगी क्रांतिकारी 'शिववर्मा' और 'भगवानदास माहौर' सक्रिय रहे थे?", "options": ["ग्वालियर एवं झाँसी-बुंदेलखंड क्षेत्र", "बुरहानपुर एवं खंडवा", "मंदसौर एवं नीमच", "शहडोल एवं उमरिया"], "ans": 0, "exp": "क्रांतिकारी भगवानदास माहौर, सदाशिवराव मलकापुरकर और शिववर्मा ग्वालियर व बुंदेलखंड क्षेत्र में चंद्रशेखर आजाद एवं भगत सिंह के क्रांतिकारी संगठन (HSRA) की गतिविधियों के प्रमुख केंद्र थे।"}, {"q": "मध्य प्रदेश की किस जनजाति का पारंपरिक नृत्य 'लहंगी' (Lahangi) है, जो श्रावण मास में तीज और रक्षाबंधन के अवसर पर किया जाता है?", "options": ["सहरिया एवं कंजर जनजाति", "बैगा जनजाति", "गोंड जनजाति", "कोरकू जनजाति"], "ans": 0, "exp": "ग्वालियर-चंबल व बुंदेलखंड क्षेत्र की सहरिया एवं कंजर जनजाति की स्त्रियों द्वारा श्रावण मास में कजली तीज व रक्षाबंधन पर 'लहंगी नृत्य' किया जाता है।"}, {"q": "मध्य प्रदेश के किस जिले में 'तूमैन' और 'कडवाया' के प्राचीन मंदिर समूह स्थित हैं, जो 10वीं-11वीं शताब्दी के मत्तमयूर शैव संप्रदाय के मठों के लिए प्रसिद्ध हैं?", "options": ["अशोकनगर", "शिवपुरी", "दतिया", "गुना"], "ans": 0, "exp": "अशोकनगर जिले के कडवाया (ईसागढ़ तहसील) में 10वीं-11वीं शताब्दी के भव्य शैव मंदिर समूह और प्राचीन मत्तमयूर शैव मठ के अवशेष स्थित हैं।"}, {"q": "खजुराहो के किस मंदिर को 'चतुर्भुज मंदिर' के नाम से जाना जाता है, जो खजुराहो का एकमात्र ऐसा मंदिर है जिसमें किसी भी प्रकार की कामुक (मिथुन) प्रतिमाएँ उत्कीर्ण नहीं हैं?", "options": ["चतुर्भुज मंदिर (दक्षिणी समूह)", "दूल्हादेव मंदिर", "वामन मंदिर", "जवारी मंदिर"], "ans": 0, "exp": "खजुराहो के दक्षिणी समूह में स्थित 'चतुर्भुज मंदिर' (जतकरी ग्राम के निकट) में भगवान विष्णु की भव्य चतुर्भुज प्रतिमा स्थापित है और इसकी बाहरी दीवारों पर मिथुन मूर्तियों का पूर्णतः अभाव है।"}, {"q": "मध्य प्रदेश के किस साहित्यकार ने 'प्रलय सृजन', 'विश्वास बढ़ता ही गया' और 'पर आँखें नहीं भरीं' जैसी ओजस्वी काव्य कृतियों की रचना की?", "options": ["डॉ. शिवमंगल सिंह 'सुमन'", "माखनलाल चतुर्वेदी", "बालकृष्ण शर्मा 'नवीन'", "भवानी प्रसाद मिश्र"], "ans": 0, "exp": "डॉ. शिवमंगल सिंह 'सुमन' (1915-2002) ने 'हिल्लोल', 'जीवन के गान', 'प्रलय सृजन', 'विश्वास बढ़ता ही गया', 'पर आँखें नहीं भरीं' और 'मिट्टी की बारात' जैसे प्रसिद्ध काव्य संग्रह रचे।"}, {"q": "मध्य प्रदेश के किस अंचल में 'बुंदेली' बोली बोली जाती है, जिसका नामकरण जॉर्ज ग्रियर्सन ने किया था और जिसका विकास 'शौरसेनी अपभ्रंश' से हुआ है?", "options": ["सागर, छतरपुर, टीकमगढ़, दमोह, पन्ना और दतिया", "इंदौर, देवास, उज्जैन और रतलाम", "रीवा, सतना, सीधी और सिंगरौली", "खंडवा, खरगोन और बड़वानी"], "ans": 0, "exp": "शौरसेनी अपभ्रंश से विकसित 'बुंदेली' बोली मध्य प्रदेश के सर्वाधिक जिलों (सागर, दमोह, छतरपुर, टीकमगढ़, निवाड़ी, पन्ना, दतिया, नरसिंहपुर, सिवनी आदि) में बोली जाती है।"}, {"q": "मध्य प्रदेश के किस ऐतिहासिक स्थल पर 'रानी कमलापति महल' स्थित है, जिसे अंतिम गोंड शासिका रानी कमलापति ने छोटे तालाब और बड़े तालाब के मध्य बनवाया था?", "options": ["भोपाल", "मंडला", "जबलपुर", "रायसेन"], "ans": 0, "exp": "भोपाल के बड़े तालाब और छोटे तालाब को अलग करने वाले बंध (पुल) पर स्थित 'कमलापति महल' का निर्माण 1722 ई. में गिन्नौरगढ़ के गोंड शासक निजाम शाह की रानी कमलापति ने करवाया था।"}, {"q": "1857 के प्रथम स्वतंत्रता संग्राम के दौरान 'सागर' के किस क्रांतिकारी ने 'बोधान दौआ' के साथ मिलकर शाहगढ़ के राजा बख्तबली की सेना का नेतृत्व किया और अंग्रेजों को परास्त किया?", "options": ["सेनापति बोधान दौआ", "तात्या टोपे", "ठाकुर रणमत सिंह", "राजा मर्दन सिंह"], "ans": 0, "exp": "शाहगढ़ (सागर जिला) के राजा बख्तबली के मुख्य सेनापति 'बोधान दौआ' ने 1857 की क्रांति में गढ़ाकोटा, रहली और दमोह क्षेत्रों से ब्रिटिश सत्ता को उखाड़ फेंकने में निर्णायक भूमिका निभाई थी।"}, {"q": "मध्य प्रदेश की किस जनजाति में 'नवाखानी' (नया अन्न खाने का उत्सव) और 'बिदरी पूजा' (अच्छी फसल के लिए पूजा) अत्यंत श्रद्धा से मनाई जाती है?", "options": ["गोंड एवं बैगा जनजाति", "सहरिया जनजाति", "भील जनजाति", "कोल जनजाति"], "ans": 0, "exp": "गोंड और बैगा जनजातियों में नई फसल कटने पर सर्वप्रथम अपने कुलदेवता (बड़ा देव) को नया अन्न अर्पित करने का उत्सव 'नवाखानी' तथा बुवाई से पूर्व धरती की पूजा 'बिदरी' कहलाती है।"}, {"q": "मध्य प्रदेश के किस जिले में 'सोनगिरी' (Sonagiri) के 108 दिगंबर जैन मंदिर स्थित हैं, जहाँ से नंग-अनंग कुमार ने मोक्ष प्राप्त किया था?", "options": ["दतिया", "भिंड", "मुरैना", "ग्वालियर"], "ans": 0, "exp": "दतिया जिले में स्थित 'सोनगिरी' (स्वर्णगिरि) दिगंबर जैन धर्म का प्रमुख सिद्ध क्षेत्र है, जहाँ पहाड़ी पर श्वेत रंग के 108 कलात्मक जैन मंदिर बने हुए हैं।"}, {"q": "मध्य प्रदेश के किस प्रसिद्ध व्यंग्यकार एवं कहानीकार का जन्म होशंगाबाद (नर्मदापुरम) में हुआ था और उन्होंने 'जबलपुर' से 'वसुधा' नामक साहित्यिक पत्रिका का प्रकाशन किया था?", "options": ["हरिशंकर परसाई", "शरद जोशी", "मुक्तिबोध", "नंददुलारे वाजपेयी"], "ans": 0, "exp": "हरिशंकर परसाई ने जबलपुर में रहकर साहित्यिक पत्रिका 'वसुधा' का संपादन किया तथा 'प्रहरी' व 'नई दुनिया' में 'सुनो भाई साधो' स्तंभ के माध्यम से सामाजिक-राजनीतिक विसंगतियों पर करारा प्रहार किया।"}, {"q": "निमाड़ अंचल में प्रचलित 'सिंगाजी' और 'दलूजी' के लोकगीतों के अतिरिक्त 'मसान्या' (कायाखोज गीत) मुख्य रूप से किस अवसर पर गाया जाता है?", "options": ["किसी व्यक्ति की मृत्यु के अवसर पर (आत्मा की अमरता का गीत)", "विवाह के अवसर पर बारात स्वागत में", "होली के अवसर पर फाग के रूप में", "फसल कटाई के उत्सव पर"], "ans": 0, "exp": "निमाड़ अंचल में मृत्यु के अवसर पर शोक संतप्त परिवार को सांत्वना देने और आत्मा की नश्वरता-अमरता का बोध कराने के लिए झांझ व मृदंग के साथ 'मसान्या' (कायाखोज) गीत गाए जाते हैं।"}, {"q": "मध्य प्रदेश शासन के संस्कृति विभाग द्वारा 'राष्ट्रीय किशोर कुमार सम्मान' किस क्षेत्र में उत्कृष्ट योगदान के लिए प्रदान किया जाता है?", "options": ["सिनेमा (अभिनय, पटकथा, गीत लेखन एवं निर्देशन)", "शास्त्रीय संगीत", "हिंदी उपन्यास लेखन", "जनजातीय नृत्य"], "ans": 0, "exp": "खंडवा में जन्मे महान पार्श्व गायक व अभिनेता किशोर कुमार की स्मृति में वर्ष 1997 में स्थापित 'राष्ट्रीय किशोर कुमार सम्मान' सिनेमा के चार क्षेत्रों (निर्देशन, अभिनय, पटकथा व गीत लेखन) में बारी-बारी से प्रदान किया जाता है।"}];
+const optionCodes = ['A', 'B', 'C', 'D'];
+let userAnswers = new Array(quizData.length).fill(null);
+let isSubmitted = false;
+let timeLeft = 60 * 60;
+let timerInterval = null;
+
+function initTest() {
+  const qContainer = document.getElementById('questions-container');
+  const pGrid = document.getElementById('palette-grid');
+  qContainer.innerHTML = '';
+  pGrid.innerHTML = '';
+
+  quizData.forEach((item, idx) => {
+    const card = document.createElement('div');
+    card.className = 'q-card';
+    card.id = 'q-card-' + idx;
+
+    let optionsHTML = '';
+    item.options.forEach((optText, optIdx) => {
+      optionsHTML += `
+        <label class="opt-label" id="opt-label-${idx}-${optIdx}">
+          <input type="radio" name="q_${idx}" value="${optIdx}" onchange="selectOption(${idx}, ${optIdx})">
+          <span class="opt-code">(${optionCodes[optIdx]})</span>
+          <span>${optText}</span>
+        </label>
+      `;
+    });
+
+    card.innerHTML = `
+      <div class="q-header">
+        <span class="q-num">प्रश्न ${idx + 1}</span>
+        <span class="q-status-badge" id="q-badge-${idx}"></span>
+      </div>
+      <div class="q-text">${item.q}</div>
+      <div class="options-list">${optionsHTML}</div>
+      <div class="exp-box" id="exp-box-${idx}">
+        <span class="exp-title">✔ सही उत्तर: (${optionCodes[item.ans]}) ${item.options[item.ans]} — विस्तृत व्याख्या:</span>
+        ${item.exp}
+      </div>
+    `;
+    qContainer.appendChild(card);
+
+    const pBtn = document.createElement('button');
+    pBtn.className = 'pal-btn';
+    pBtn.id = 'pal-btn-' + idx;
+    pBtn.textContent = idx + 1;
+    pBtn.onclick = () => {
+      document.getElementById('q-card-' + idx).scrollIntoView({ behavior: 'smooth' });
+    };
+    pGrid.appendChild(pBtn);
+  });
+
+  startTimer();
+}
+
+function selectOption(qIdx, optIdx) {
+  if (isSubmitted) return;
+  userAnswers[qIdx] = optIdx;
+  const palBtn = document.getElementById('pal-btn-' + qIdx);
+  palBtn.classList.add('pal-answered');
+  updateAttemptCounter();
+}
+
+function updateAttemptCounter() {
+  const count = userAnswers.filter(v => v !== null).length;
+  document.getElementById('attempted-counter').textContent = `${count}/${quizData.length}`;
+}
+
+function startTimer() {
+  clearInterval(timerInterval);
+  timerInterval = setInterval(() => {
+    if (isSubmitted) {
+      clearInterval(timerInterval);
+      return;
+    }
+    timeLeft--;
+    if (timeLeft <= 0) {
+      timeLeft = 0;
+      updateTimerDisplay();
+      submitExam(true);
+      return;
+    }
+    updateTimerDisplay();
+  }, 1000);
+}
+
+function updateTimerDisplay() {
+  const mins = Math.floor(timeLeft / 60);
+  const secs = timeLeft % 60;
+  const display = document.getElementById('timer-display');
+  display.textContent = `⏱ ${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+  if (timeLeft <= 300) {
+    display.classList.add('warning');
+  } else {
+    display.classList.remove('warning');
+  }
+}
+
+function submitExam(auto = false) {
+  if (isSubmitted) return;
+  if (!auto) {
+    const unattempted = userAnswers.filter(v => v === null).length;
+    const msg = unattempted > 0
+      ? `आपने अभी ${unattempted} प्रश्न अनुत्तरित छोड़े हैं। क्या आप वाकई टेस्ट सबमिट करना चाहते हैं?`
+      : `क्या आप अपना टेस्ट सबमिट करना चाहते हैं?`;
+    if (!confirm(msg)) return;
+  }
+
+  isSubmitted = true;
+  clearInterval(timerInterval);
+  document.getElementById('submit-btn').disabled = true;
+  document.getElementById('submit-btn').style.opacity = '0.6';
+
+  let correct = 0;
+  let wrong = 0;
+  let unattempted = 0;
+
+  quizData.forEach((item, idx) => {
+    const chosen = userAnswers[idx];
+    const badge = document.getElementById('q-badge-' + idx);
+    const palBtn = document.getElementById('pal-btn-' + idx);
+    const expBox = document.getElementById('exp-box-' + idx);
+
+    const radios = document.querySelectorAll(`input[name="q_${idx}"]`);
+    radios.forEach(r => r.disabled = true);
+
+    document.getElementById(`opt-label-${idx}-${item.ans}`).classList.add('opt-correct');
+    expBox.style.display = 'block';
+    badge.style.display = 'inline-block';
+
+    if (chosen === null) {
+      unattempted++;
+      badge.textContent = 'अनुत्तरित (0)';
+      badge.style.background = '#e2e8f0';
+      badge.style.color = '#475569';
+    } else if (chosen === item.ans) {
+      correct++;
+      badge.textContent = '✔ सही (+2.00)';
+      badge.style.background = '#dcfce7';
+      badge.style.color = '#15803d';
+      palBtn.classList.add('pal-correct');
+    } else {
+      wrong++;
+      document.getElementById(`opt-label-${idx}-${chosen}`).classList.add('opt-wrong');
+      badge.textContent = '✖ गलत (-0.66)';
+      badge.style.background = '#fee2e2';
+      badge.style.color = '#b91c1c';
+      palBtn.classList.add('pal-wrong');
+    }
+  });
+
+  const rawScore = (correct * 2.0) - (wrong * (2.0 / 3.0));
+  const netScore = Math.max(0, rawScore).toFixed(2);
+  const attemptedTotal = correct + wrong;
+  const accuracy = attemptedTotal > 0 ? ((correct / attemptedTotal) * 100).toFixed(1) : '0.0';
+
+  document.getElementById('sc-total').textContent = `${netScore} / 100`;
+  document.getElementById('sc-correct').textContent = correct;
+  document.getElementById('sc-wrong').textContent = wrong;
+  document.getElementById('sc-unattempted').textContent = unattempted;
+  document.getElementById('sc-accuracy').textContent = `${accuracy}%`;
+
+  const scPanel = document.getElementById('scorecard-panel');
+  scPanel.style.display = 'block';
+  scPanel.scrollIntoView({ behavior: 'smooth' });
+}
+
+function resetExam() {
+  if (!confirm('क्या आप इस टेस्ट को रीसेट करके पुनः प्रारंभ करना चाहते हैं?')) return;
+  isSubmitted = false;
+  userAnswers = new Array(quizData.length).fill(null);
+  timeLeft = 60 * 60;
+  document.getElementById('submit-btn').disabled = false;
+  document.getElementById('submit-btn').style.opacity = '1';
+  document.getElementById('scorecard-panel').style.display = 'none';
+  updateAttemptCounter();
+  updateTimerDisplay();
+  initTest();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+window.onload = initTest;
+</script>
+</body>
+</html>
