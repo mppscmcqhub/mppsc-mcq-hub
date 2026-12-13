@@ -1,1 +1,602 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MPPSC Prelims 2027 - Unit-10 (Test-16)</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f6f9;
+    color: #1e293b;
+    width: 100%;
+    overflow-x: hidden;
+  }
+  /* Top Header Bar */
+  .top-header {
+    background-color: #112240;
+    color: #ffffff;
+    padding: 14px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  }
+  .header-left h1 {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    margin-bottom: 4px;
+  }
+  .header-left p {
+    font-size: 12.5px;
+    color: #cbd5e1;
+  }
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .timer-box {
+    background-color: #1e3a5f;
+    border: 1px solid #3b82f6;
+    color: #ffffff;
+    padding: 7px 14px;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s;
+  }
+  .btn:hover {
+    opacity: 0.9;
+  }
+  .btn-submit {
+    background-color: #16a34a;
+    color: white;
+  }
+  .btn-reset {
+    background-color: #475569;
+    color: white;
+  }
+  .btn-print {
+    background-color: #ea580c;
+    color: white;
+  }
 
+  /* Main Container - Full Screen Width */
+  .main-container {
+    display: flex;
+    width: 100%;
+    padding: 18px 20px;
+    gap: 20px;
+    align-items: flex-start;
+  }
+  .questions-column {
+    flex: 1;
+    min-width: 0;
+  }
+
+  /* Negative Marking Info Bar */
+  .neg-info-bar {
+    background-color: #fffbeb;
+    border: 1px solid #fde68a;
+    color: #92400e;
+    padding: 9px 16px;
+    border-radius: 6px;
+    font-size: 13.5px;
+    font-weight: 600;
+    margin-bottom: 16px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  /* Scorecard Section (Shown after Submit) */
+  .scorecard {
+    display: none;
+    background-color: #eef2f6;
+    border: 1px solid #cbd5e1;
+    border-left: 5px solid #1e3a8a;
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+  }
+  .scorecard-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .score-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+  }
+  .badge {
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .badge-total {
+    background-color: #e2e8f0;
+    color: #1e293b;
+  }
+  .badge-correct {
+    background-color: #dcfce7;
+    color: #15803d;
+    border: 1px solid #86efac;
+  }
+  .badge-wrong {
+    background-color: #fee2e2;
+    color: #b91c1c;
+    border: 1px solid #fca5a5;
+  }
+  .badge-unattempted {
+    background-color: #f1f5f9;
+    color: #475569;
+    border: 1px solid #cbd5e1;
+  }
+  .badge-neg {
+    background-color: #ffedd5;
+    color: #c2410c;
+    border: 1px solid #fdba74;
+  }
+  .badge-final {
+    background-color: #fef9c3;
+    color: #854d0e;
+    border: 1px solid #fde047;
+    font-size: 15px;
+  }
+
+  /* Question Card */
+  .question-card {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 18px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+    scroll-margin-top: 85px;
+  }
+  .q-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .q-number {
+    font-size: 14px;
+    font-weight: 700;
+    color: #1d4ed8;
+  }
+  .q-tag {
+    background-color: #eff6ff;
+    color: #1d4ed8;
+    border: 1px solid #bfdbfe;
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 12px;
+  }
+  .q-text {
+    font-size: 16px;
+    font-weight: 600;
+    color: #0f172a;
+    line-height: 1.55;
+    margin-bottom: 15px;
+    white-space: pre-line;
+  }
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .option-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+    background-color: #ffffff;
+    transition: all 0.15s ease;
+  }
+  .option-label:hover {
+    background-color: #f8fafc;
+    border-color: #94a3b8;
+  }
+  .option-label input[type="radio"] {
+    width: 17px;
+    height: 17px;
+    accent-color: #2563eb;
+    cursor: pointer;
+  }
+  .option-label.selected {
+    background-color: #eff6ff;
+    border-color: #3b82f6;
+  }
+  .option-label.correct-opt {
+    background-color: #dcfce7 !important;
+    border-color: #22c55e !important;
+    color: #14532d;
+    font-weight: 600;
+  }
+  .option-label.wrong-opt {
+    background-color: #fee2e2 !important;
+    border-color: #ef4444 !important;
+    color: #7f1d1d;
+  }
+
+  /* Explanation Box */
+  .explanation-box {
+    display: none;
+    margin-top: 15px;
+    padding: 13px 16px;
+    background-color: #f1f5f9;
+    border-left: 4px solid #2563eb;
+    border-radius: 4px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #1e293b;
+  }
+  .explanation-box .ans-line {
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 4px;
+  }
+
+  /* Right Sidebar - Question Palette */
+  .palette-column {
+    width: 280px;
+    flex-shrink: 0;
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 16px;
+    position: sticky;
+    top: 82px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+  }
+  .palette-title {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #1e3a8a;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #e2e8f0;
+    margin-bottom: 14px;
+  }
+  .palette-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 7px;
+    margin-bottom: 16px;
+  }
+  .pal-btn {
+    height: 34px;
+    border: 1px solid #cbd5e1;
+    background-color: #ffffff;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 600;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .pal-btn:hover {
+    border-color: #2563eb;
+  }
+  .pal-btn.answered {
+    background-color: #2563eb;
+    color: #ffffff;
+    border-color: #1d4ed8;
+  }
+  .pal-btn.pal-correct {
+    background-color: #16a34a !important;
+    color: #ffffff !important;
+    border-color: #15803d !important;
+  }
+  .pal-btn.pal-wrong {
+    background-color: #dc2626 !important;
+    color: #ffffff !important;
+    border-color: #b91c1c !important;
+  }
+  .legend {
+    border-top: 1px solid #e2e8f0;
+    padding-top: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 12.5px;
+    color: #475569;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .legend-box {
+    width: 14px;
+    height: 14px;
+    border-radius: 3px;
+    display: inline-block;
+    border: 1px solid #cbd5e1;
+  }
+  .leg-not-visited { background-color: #ffffff; }
+  .leg-answered { background-color: #2563eb; border-color: #1d4ed8; }
+  .leg-correct { background-color: #16a34a; border-color: #15803d; }
+  .leg-wrong { background-color: #dc2626; border-color: #b91c1c; }
+
+  .marking-note {
+    margin-top: 12px;
+    padding: 8px 10px;
+    background-color: #fef2f2;
+    border: 1px solid #fecaca;
+    border-radius: 5px;
+    font-size: 12px;
+    color: #991b1b;
+    line-height: 1.45;
+  }
+
+  @media print {
+    .top-header, .palette-column {
+      display: none !important;
+    }
+    .main-container {
+      padding: 0;
+    }
+    .explanation-box, .scorecard {
+      display: block !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header class="top-header">
+  <div class="header-left">
+    <h1>MPPSC Prelims 2027 Portal — Unit-10 (Test-16)</h1>
+    <p>मध्यप्रदेश की जनजातियाँ, विरासत, लोक संस्कृति एवं लोक साहित्य • संपूर्ण यूनिट कवरेज • 50 अति संभावित प्रश्न (Negative Marking सहित)</p>
+  </div>
+  <div class="header-right">
+    <div class="timer-box">🕒 <span id="timer">60:00</span></div>
+    <button class="btn btn-submit" onclick="submitTest()">Submit Test</button>
+    <button class="btn btn-reset" onclick="resetTest()">Reset</button>
+    <button class="btn btn-print" onclick="window.print()">Print / PDF</button>
+  </div>
+</header>
+
+<div class="main-container">
+  <div class="questions-column">
+    <div class="neg-info-bar">
+      <span>📌 अंक योजना (Marking Scheme): प्रत्येक सही उत्तर = <b>+2.00 अंक</b></span>
+      <span>⚠️ ऋणात्मक मूल्यांकन (Negative Marking): प्रत्येक गलत उत्तर = <b>-0.66 अंक (1/3 कटौती)</b> | अनुत्तरित = <b>0 अंक</b></span>
+    </div>
+
+    <!-- Scorecard Section -->
+    <div class="scorecard" id="scorecard">
+      <div class="scorecard-title">📊 परीक्षा परिणाम — Unit-10 (Test-16 Scorecard)</div>
+      <div class="score-badges">
+        <span class="badge badge-total">कुल प्रश्न: 50</span>
+        <span class="badge badge-correct" id="sc-correct">सही उत्तर: 0</span>
+        <span class="badge badge-wrong" id="sc-wrong">गलत उत्तर: 0</span>
+        <span class="badge badge-unattempted" id="sc-unattempted">अनुत्तरित: 50</span>
+        <span class="badge badge-neg" id="sc-neg">नेगेटिव कटौती (-1/3): 0.00</span>
+        <span class="badge badge-final" id="sc-total-marks">कुल अंक: 0.00 / 100</span>
+      </div>
+    </div>
+
+    <!-- Questions Container -->
+    <div id="questions-container"></div>
+  </div>
+
+  <!-- Right Sticky Question Palette -->
+  <aside class="palette-column">
+    <div class="palette-title">प्रश्न नेविगेशन (Question Palette)</div>
+    <div class="palette-grid" id="palette-grid"></div>
+    <div class="legend">
+      <div class="legend-item"><span class="legend-box leg-not-visited"></span> अनुत्तरित (Not Visited)</div>
+      <div class="legend-item"><span class="legend-box leg-answered"></span> उत्तर दिया गया (Answered)</div>
+      <div class="legend-item"><span class="legend-box leg-correct"></span> सही (Submit के बाद)</div>
+      <div class="legend-item"><span class="legend-box leg-wrong"></span> गलत (Submit के बाद)</div>
+    </div>
+    <div class="marking-note">
+      <b>नेगेटिव मार्किंग नियम:</b><br>
+      • सही उत्तर: +2 अंक<br>
+      • गलत उत्तर: -0.66 अंक (1/3)<br>
+      • कुल पूर्णांक: 100 अंक
+    </div>
+  </aside>
+</div>
+
+<script>
+const questionsData = [{"q": "मध्य प्रदेश की 'भील' जनजाति की आवास व्यवस्था के संदर्भ में निम्नलिखित शब्दावली को सुमेलित कीजिए:\n1. कू — (a) भीलों का पारंपरिक घर\n2. फाल्या — (b) कई घरों का समूह या मोहल्ला\n3. पाल — (c) अनेक फाल्या से मिलकर बना बड़ा गांव\n4. गमेती — (d) पाल या गांव का प्रमुख मुखिया\nसही कूट चुनिए:", "options": ["1-(a), 2-(b), 3-(c), 4-(d)", "1-(b), 2-(a), 3-(d), 4-(c)", "1-(a), 2-(c), 3-(b), 4-(d)", "1-(d), 2-(b), 3-(c), 4-(a)"], "ans": 0, "exp": "भील जनजाति की पारंपरिक बसाहट में एकल घर को 'कू', घरों के समूह या मोहल्ले को 'फाल्या', कई फाल्या से मिलकर बने बड़े गांव को 'पाल' तथा पाल के प्रमुख को 'गमेती' या 'तड़वी' कहा जाता है।"}, {"q": "गोंड जनजाति के 'पारंपरिक विवाह प्रकारों' में निम्नलिखित में से किस विवाह में वधू पक्ष द्वारा वर का अपहरण करके विवाह किया जाता है?", "options": ["पठौनी विवाह", "चढ़ विवाह", "लामसेना विवाह", "दूध लौटावा विवाह"], "ans": 0, "exp": "गोंड जनजाति में प्रचलित 'पठौनी विवाह' में वधू पक्ष बारात लेकर वर के घर जाता है और विवाह संपन्न होता है, जबकि 'चढ़ विवाह' में वर बारात लेकर वधू के घर जाता है। इसके अतिरिक्त 'पायसोतुर' (अपहरण विवाह) भी प्रचलित रहा है।"}, {"q": "मध्य प्रदेश की विशेष पिछड़ी जनजाति 'भारिया' के पारंपरिक 'युवागृह' को किस नाम से जाना जाता है?", "options": ["रंगबंग", "घोटुल", "गीतिओड़ा", "धूमकुरिया"], "ans": 0, "exp": "छिंदवाड़ा के पातालकोट क्षेत्र में निवास करने वाली 'भारिया' जनजाति के पारंपरिक युवागृह को 'रंगबंग' कहा जाता है। (घोटुल गोंडों में, धूमकुरिया उरांव में और गीतिओड़ा मुंडा जनजाति में पाया जाता है)।"}, {"q": "निम्नलिखित में से किस जनजाति में 'सहराना' के बीचों-बीच एक सामुदायिक भवन बनाया जाता है, जिसे 'बंगला' कहा जाता है?", "options": ["सहरिया जनजाति", "कोरकू जनजाति", "कोल जनजाति", "पनिका जनजाति"], "ans": 0, "exp": "सहरिया जनजाति की बस्ती ('सहराना') के मध्य में एक बड़ा सामुदायिक भवन या चौपाल निर्मित की जाती है, जिसे 'बंगला' कहा जाता है। यहीं पर मेहमानों के ठहरने और पंचायत की बैठकों की व्यवस्था होती है।"}, {"q": "बैगा जनजाति के पारंपरिक 'वैद्य' या औषधि-चिकित्सक को समाज में अत्यंत सम्मान प्राप्त होता है, उन्हें किस नाम से संबोधित किया जाता है?", "options": ["गुनिया / भूमिका", "बड़वा", "पुंजारो", "कोटवार"], "ans": 0, "exp": "बैगा जनजाति को 'मेडिसिन मैन ऑफ द फॉरेस्ट' कहा जाता है। इनके पारंपरिक ओझा, पुजारी और जड़ी-बूटी चिकित्सक को 'गुनिया' या 'भूमिका' कहा जाता है, जिनकी सलाह पर गोंड समुदाय भी धार्मिक अनुष्ठान करता है।"}, {"q": "मध्य प्रदेश के 'मंडला' जिले से 1930 के जंगल सत्याग्रह के दौरान गिरफ्तार होने वाले प्रमुख जनजातीय क्रांतिकारी कौन थे?", "options": ["गिरधारी बाई", "बादल भोई", "गंजन सिंह कोरकू", "मंशु ओझा (बैतूल)"], "ans": 1, "exp": "छिंदवाड़ा एवं महाकौशल क्षेत्र के महान आदिवासी नेता श्री बादल भोई ने 1930 के जंगल सत्याग्रह में जनजातीय समाज को संगठित कर ब्रिटिश वन कानूनों का विरोध किया था, जिसके कारण उन्हें गिरफ्तार कर अमरावती जेल भेजा गया था।"}, {"q": "1857 की क्रांति के दौरान 'ख्वाजा नायक' किस क्रांतिकारी के प्रमुख सहयोगी थे और उन्होंने किस क्षेत्र में अंग्रेजों से संघर्ष किया?", "options": ["भीमा नायक — बड़वानी एवं सेंधवा क्षेत्र", "टंट्या भील — खंडवा क्षेत्र", "राजा शंकर शाह — जबलपुर क्षेत्र", "राजा भभूत सिंह — पचमढ़ी क्षेत्र"], "ans": 0, "exp": "ख्वाजा नायक (खाज्या नायक) बड़वानी रियासत के अंतर्गत भीमा नायक के प्रमुख सहयोगी और रिश्तेदार थे। उन्होंने 1857 की क्रांति में भील पलटन का नेतृत्व करते हुए सेंधवा और अंबापानी के युद्धों में अंग्रेजी सेना के छक्के छुड़ा दिए थे।"}, {"q": "गोंडवाना शासक 'संग्राम शाह' (आमहण दास) द्वारा रचित संस्कृत ग्रंथ का नाम क्या है, जिससे उनकी विद्वता का प्रमाण मिलता है?", "options": ["रसरत्नमाला", "आल्हखण्ड", "गोंडवाना दर्पण", "विवेक दीपिका"], "ans": 0, "exp": "गोंडवाना वंश के प्रतापी शासक संग्राम शाह (1491–1541) ने 52 गढ़ों पर विजय प्राप्त की थी। वे स्वयं एक महान विद्वान थे और उन्होंने संस्कृत भाषा में 'रसरत्नमाला' नामक ग्रंथ की रचना की थी।"}, {"q": "निम्नलिखित में से किस जनजातीय क्रांतिकारी को ब्रिटिश अभिलेखों में 'निमाड़ का रोबिनहुड' कहा गया है?", "options": ["भीमा नायक", "टंट्या भील", "राजा भभूत सिंह", "सीताराम कंवर"], "ans": 0, "exp": "भीमा नायक को 'निमाड़ का रॉबिनहुड' कहा जाता है, जबकि टंट्या भील को 'इंडियन रॉबिनहुड' (भारत का रॉबिनहुड) के नाम से जाना जाता है।"}, {"q": "रानी अवंतीबाई लोधी की अंगरक्षिका एवं वीर सहायिका 'गिरधारी बाई' की समाधि मध्य प्रदेश के किस जिले में स्थित है?", "options": ["मंडला", "जबलपुर", "डिंडौरी", "सिवनी"], "ans": 0, "exp": "रामगढ़ की रानी अवंतीबाई लोधी की विश्वस्त अंगरक्षिका वीरांगना गिरधारी बाई ने 1857 के संग्राम में अद्वितीय शौर्य का प्रदर्शन किया था। उनकी समाधि मंडला जिले में स्थित है।"}, {"q": "भारतीय संविधान का अनुच्छेद 275(1) जनजातीय कल्याण से किस प्रकार संबंधित है?", "options": ["केंद्र सरकार द्वारा राज्यों को अनुसूचित जनजातियों के कल्याण एवं अनुसूचित क्षेत्रों के प्रशासन हेतु विशेष अनुदान प्रदान करना", "जनजातीय क्षेत्रों में राष्ट्रपति शासन लागू करना", "जनजातीय भाषाओं को आठवीं अनुसूची में शामिल करना", "जनजातीय भूमि के गैर-आदिवासियों को हस्तांतरण की अनुमति देना"], "ans": 0, "exp": "संविधान के अनुच्छेद 275(1) के अंतर्गत भारत की संचित निधि से राज्यों को अनुसूचित जनजातियों के कल्याण की योजनाओं को बढ़ावा देने और अनुसूचित क्षेत्रों के प्रशासन स्तर को सुधारने के लिए विशेष अनुदान दिया जाता है।"}, {"q": "'राष्ट्रीय अनुसूचित जनजाति आयोग' (NCST) का गठन किस संविधान संशोधन अधिनियम द्वारा अनुच्छेद 338(क) जोड़कर किया गया था?", "options": ["89वां संविधान संशोधन अधिनियम, 2003", "73वां संविधान संशोधन अधिनियम, 1992", "86वां संविधान संशोधन अधिनियम, 2002", "92वां संविधान संशोधन अधिनियम, 2003"], "ans": 0, "exp": "89वें संविधान संशोधन अधिनियम, 2003 के द्वारा तत्कालीन संयुक्त राष्ट्रीय अनुसूचित जाति एवं जनजाति आयोग को विभाजित कर अनुच्छेद 338(क) के अंतर्गत पृथक 'राष्ट्रीय अनुसूचित जनजाति आयोग' (NCST) की स्थापना की गई (प्रभावी: 19 फरवरी 2004)।"}, {"q": "मध्य प्रदेश की किस जनजाति को भारत सरकार द्वारा 'विशेष रूप से कमजोर जनजातीय समूह' (PVTG) का दर्जा प्राप्त नहीं है?", "options": ["बैगा", "भारिया", "सहरिया", "कोरकू"], "ans": 3, "exp": "भारत सरकार द्वारा देश के 75 जनजातीय समूहों को PVTG (विशेष पिछड़ी जनजाति) घोषित किया गया है, जिनमें मध्य प्रदेश की तीन जनजातियाँ शामिल हैं— बैगा, भारिया और सहरिया। कोरकू इस श्रेणी में शामिल नहीं है।"}, {"q": "मध्य प्रदेश में 'जनजातीय उप-योजना' (Tribal Sub-Plan - TSP) की शुरुआत किस पंचवर्षीय योजना के दौरान की गई थी?", "options": ["पाँचवीं पंचवर्षीय योजना (1974-79)", "तीसरी पंचवर्षीय योजना (1961-66)", "सातवीं पंचवर्षीय योजना (1985-90)", "नौवीं पंचवर्षीय योजना (1997-2002)"], "ans": 0, "exp": "जनजातीय क्षेत्रों के त्वरित और समेकित विकास के लिए 'जनजातीय उप-योजना' (TSP) की अवधारणा पाँचवीं पंचवर्षीय योजना (1974–75) से लागू की गई थी।"}, {"q": "मध्य प्रदेश की निम्नलिखित में से किस बोली को 'खल्ताही' (Khaltahi) के नाम से भी जाना जाता है?", "options": ["बालाघाट के पूर्वी भाग में बोली जाने वाली छत्तीसगढ़ी की उपबोली", "झाबुआ में बोली जाने वाली भीली की उपबोली", "श्योपुर में बोली जाने वाली ब्रज की उपबोली", "रीवा में बोली जाने वाली बघेली की उपबोली"], "ans": 0, "exp": "मध्य प्रदेश के बालाघाट जिले के पूर्वी सीमावर्ती क्षेत्रों में बोली जाने वाली छत्तीसगढ़ी की एक विशिष्ट उपबोली को 'खल्ताही' कहा जाता है।"}, {"q": "'गहोड़' (Gahora) और 'जुड़ार' (Judar) मध्य प्रदेश के किस अंचल की प्रमुख उपबोलियाँ हैं?", "options": ["बघेलखंड अंचल (बघेली की उपबोलियाँ)", "मालवा अंचल (मालवी की उपबोलियाँ)", "निमाड़ अंचल (निमाड़ी की उपबोलियाँ)", "चंबल अंचल (ब्रज की उपबोलियाँ)"], "ans": 0, "exp": "बघेली बोली की प्रमुख उपबोलियों में तिरहारी, गहोड़, जुड़ार, गोंडवानी और मरारी शामिल हैं, जो रीवा, सतना, सीधी, शहडोल और उमरिया जिलों में प्रचलित हैं।"}, {"q": "मालवा अंचल की प्रमुख उपबोलियों में 'रांगड़ी' (Rangri) बोली का विकास किन दो भाषाओं के संयोग से हुआ है?", "options": ["मालवी और राजस्थानी (मारवाड़ी) के मिश्रण से", "बुंदेली और अवधी के मिश्रण से", "गोंडी और मराठी के मिश्रण से", "बघेली और भोजपुरी के मिश्रण से"], "ans": 0, "exp": "मालवा के राजपूतों द्वारा बोली जाने वाली 'रांगड़ी' बोली का विकास मालवी और राजस्थानी (मारवाड़ी) भाषाओं के संयोग से हुआ है। इसके अतिरिक्त सोंडवाड़ी और उमठवाड़ी भी मालवी की प्रमुख उपबोलियाँ हैं।"}, {"q": "निम्नलिखित में से कौन-सा लोकगीत 'बुंदेलखंड' अंचल का प्रसिद्ध धार्मिक एवं आध्यात्मिक लोकगीत है, जिसे मुख्य रूप से मकर संक्रांति और बसंत पंचमी पर गाया जाता है?", "options": ["भोला गीत (बंबुलिया)", "भरथरी गीत", "सिंगाजी भजन", "गोटुल पाटा"], "ans": 0, "exp": "बुंदेलखंड अंचल में मकर संक्रांति, बसंत पंचमी और शिवरात्रि पर नर्मदा या स्थानीय नदियों में स्नान करने जाते समय स्त्री-पुरुषों द्वारा प्रश्नोत्तर शैली में बिना वाद्ययंत्र के 'भोला गीत' या 'बंबुलिया' (लमेटे) गाया जाता है।"}, {"q": "निमाड़ अंचल में प्रचलित 'निर्गुणी गायन' की परंपरा को जन-जन तक पहुँचाने वाले समकालीन लोकगायक पद्मश्री 'प्रह्लाद सिंह टिपानिया' किस जिले से संबंधित हैं?", "options": ["देवास (लूनियाखेड़ी ग्राम)", "खरगोन", "खंडवा", "बड़वानी"], "ans": 0, "exp": "देवास जिले के लूनियाखेड़ी गांव के निवासी पद्मश्री प्रह्लाद सिंह टिपानिया मालवा एवं निमाड़ की निर्गुणी लोकगायन परंपरा (कबीर भजन) के विश्वप्रसिद्ध लोकगायक हैं। वे तंबूरा और करताल के साथ गायन करते हैं।"}, {"q": "बघेलखंड अंचल में प्रचलित 'विदेशिया गायन' (Videshiya Gayan) मुख्य रूप से किस सामाजिक या भावनात्मक विषय पर केंद्रित होता है?", "options": ["परदेस गए प्रियतम के वियोग और मिलन की आकांक्षा पर", "युद्ध में राजाओं की विजय गाथा पर", "बच्चों की लोरी पर", "पशुधन की रक्षा हेतु मंत्रों पर"], "ans": 0, "exp": "बघेलखंड अंचल के तेली, गड़रिया और कोटवार समुदायों में प्रचलित 'विदेशिया गायन' (वियोग गीत) आजीविका हेतु परदेस गए पति या प्रियतम के विरह की पीड़ा और मिलन की उत्कंठा को व्यक्त करता है।"}, {"q": "मालवा अंचल का प्रसिद्ध 'बरसाती बारता' (Barsati Barta) लोकगीत किस ऋतु और समय में गाया जाता है?", "options": ["वर्षा ऋतु में रात्रि के समय", "ग्रीष्म ऋतु में दोपहर के समय", "शरद ऋतु में प्रातःकाल", "बसंत ऋतु में होली दहन के समय"], "ans": 0, "exp": "'बरसाती बारता' मालवा अंचल का एक प्रमुख ऋतु-गीत है, जिसे वर्षा ऋतु के दौरान रात्रि में चौपालों पर एकत्रित होकर कथात्मक शैली (चंपू काव्य शैली) में गाया जाता है।"}, {"q": "निम्नलिखित में से कौन-सा लोकनृत्य 'कोरकू' जनजाति द्वारा किया जाने वाला एक प्रमुख पारंपरिक नृत्य है?", "options": ["चटकोरा नृत्य", "लहंगी नृत्य", "परधौनी नृत्य", "भगोरिया नृत्य"], "ans": 0, "exp": "चटकोरा कोरकू जनजाति का अत्यंत प्रसिद्ध लोकनृत्य है, जिसमें पुरुष व महिलाएँ 'चटकोरा' नामक लकड़ी के वाद्ययंत्र (करताल जैसा) को बजाते हुए गोल घेरे में नृत्य करते हैं। इसके अतिरिक्त 'थापटी' और 'ढांढल' भी कोरकू नृत्य हैं।"}, {"q": "सहरिया जनजाति में प्रचलित 'दुलदुल घोड़ी' (Duldul Ghodi) और 'लहंगी' नृत्य मुख्य रूप से किस महीने में किए जाते हैं?", "options": ["श्रावण मास (रक्षाबंधन एवं भुजरिया पर्व के अवसर पर)", "पौष मास में", "वैशाख मास में", "माघ मास में"], "ans": 0, "exp": "सहरिया जनजाति द्वारा श्रावण मास (रक्षाबंधन और कजली तीज/भुजरिया) के अवसर पर 'लहंगी' (डंडों से खेला जाने वाला नृत्य), 'दुलदुल घोड़ी' और 'तेजाजी' नृत्य किए जाते हैं।"}, {"q": "गोंड जनजाति के 'सुआ नृत्य' (Suwa Dance) के संदर्भ में निम्नलिखित में से कौन-सा कथन सही है?", "options": ["यह केवल महिलाओं द्वारा किया जाने वाला नृत्य है, जिसमें टोकरी में मिट्टी का तोता (सुआ) रखकर चारों ओर नृत्य किया जाता है।", "यह केवल पुरुषों द्वारा तलवार लेकर किया जाने वाला युद्ध नृत्य है।", "यह मृतक संस्कार के समय किया जाने वाला शोक नृत्य है।", "यह केवल झाबुआ और अलीराजपुर जिलों में प्रचलित है।"], "ans": 0, "exp": "सुआ नृत्य (तोता नृत्य) मंडला, डिंडौरी और बालाघाट की गोंड व बैगा महिलाओं द्वारा दीपावली के आसपास किया जाता है। इसमें एक टोकरी में धान व मिट्टी का तोता (सुआ) रखकर महिलाएं घेरा बनाकर ताली बजाते हुए नृत्य करती हैं।"}, {"q": "बुंदेलखंड अंचल के किस लोकनृत्य में धोबी समाज के लोग विवाह और जन्म के उत्सवों पर पारंपरिक वेशभूषा में नृत्य करते हैं?", "options": ["कानड़ा नृत्य", "बरेदी नृत्य", "मटकी नृत्य", "काठी नृत्य"], "ans": 0, "exp": "'कानड़ा नृत्य' बुंदेलखंड का प्रसिद्ध जातिगत लोकनृत्य है, जिसे धोबी समाज द्वारा विवाह एवं शुभ अवसरों पर सारंगी, ढोलक और लोटा जैसे वाद्ययंत्रों की धुन पर किया जाता है।"}, {"q": "निमाड़ अंचल के किस लोकनृत्य में नर्तक बांस की लंबी खपच्चियों से बनी संरचना (काठी) को कमर से बांधकर महादेव और पार्वती की गाथा पर नृत्य करते हैं?", "options": ["काठी नृत्य", "आड़ा-खड़ा नृत्य", "डंडा नृत्य", "फेफरिया नृत्य"], "ans": 0, "exp": "'काठी' निमाड़ अंचल का एक प्राचीन अनुष्ठानिक लोकनृत्य है जो देवप्रबोधिनी एकादशी से महाशिवरात्रि तक किया जाता है। नर्तक विशेष पारंपरिक वेशभूषा ('बाना') पहनकर 'ढाक' वाद्ययंत्र की थाप पर नृत्य करते हैं।"}, {"q": "मध्य प्रदेश का राजकीय लोकनाट्य 'माच' किस क्षेत्र में सर्वाधिक प्रचलित है और इसके प्रमुख वाद्ययंत्र कौन-से हैं?", "options": ["मालवा अंचल — ढोलक और सारंगी", "बघेलखंड अंचल — नगाड़ा और शहनाई", "बुंदेलखंड अंचल — मृदंग और रमतूला", "निमाड़ अंचल — चंग और खंजरी"], "ans": 0, "exp": "'माच' मध्य प्रदेश का राजकीय लोकनाट्य है, जिसका उद्भव उज्जैन (मालवा) से माना जाता है। इसमें ढोलक और सारंगी की संगत पर पद्यात्मक संवादों के माध्यम से पौराणिक एवं ऐतिहासिक कथाओं का मंचन होता है।"}, {"q": "बघेलखंड अंचल के प्रसिद्ध लोकनाट्य 'छाहुर' (Chhahur) का मंचन मुख्य रूप से किस समय और किस समुदाय द्वारा किया जाता है?", "options": ["दीपावली से गोपाष्टमी तक — अहीर, तेली और कुम्हार समुदाय द्वारा", "होली के अवसर पर — केवल भील समुदाय द्वारा", "नवरात्रि में — केवल ब्राह्मण समुदाय द्वारा", "मकर संक्रांति पर — सहरिया समुदाय द्वारा"], "ans": 0, "exp": "'छाहुर' बघेलखंड का एक कृषि-आधारित पारंपरिक लोकनाट्य है, जिसका मंचन दीपावली से गोपाष्टमी के बीच अहीर, तेली व कुम्हार समुदायों के पुरुषों द्वारा किया जाता है।"}, {"q": "निम्नलिखित में से कौन-सा लोकनाट्य 'बुंदेलखंड' अंचल से संबंधित है, जिसमें राई नृत्य के विश्राम के दौरान हास्य-व्यंग्य प्रधान लघु नाटिकाएँ प्रस्तुत की जाती हैं?", "options": ["स्वांग (Swang)", "गम्मत", "माच", "मनसुखा"], "ans": 0, "exp": "बुंदेलखंड अंचल में राई नृत्य के बीच-बीच में जब नर्तकी (बेडनी) विश्राम करती है, तब लोक कलाकारों द्वारा सामाजिक व राजनीतिक विसंगतियों पर आधारित हास्य-व्यंग्य प्रधान लघु नाटिका प्रस्तुत की जाती है, जिसे 'स्वांग' कहते हैं।"}, {"q": "मध्य प्रदेश की लोक चित्रकला 'कोहबर' (Kohbar) किस अवसर पर और कहाँ बनाई जाती है?", "options": ["विवाह के अवसर पर वर-वधू के कक्ष (कोहबर घर) की दीवार पर", "मृत्यु के अवसर पर घर के आंगन में", "फसल बुवाई से पूर्व खेत की मेड़ पर", "श्राद्ध पक्ष में गांव के मंदिर में"], "ans": 0, "exp": "'कोहबर' बुंदेलखंड और बघेलखंड अंचलों की अत्यंत प्रसिद्ध पारंपरिक भित्ति चित्रकला है, जिसे विवाह के अवसर पर कुलदेवता की पूजा के साथ घर के भीतरी कक्ष की दीवार पर गेरू, हल्दी व चावल के घोल से बनाया जाता है।"}, {"q": "बुंदेलखंड अंचल की लोक चित्रकला 'सुरैती' (Suraiti) किस पर्व के अवसर पर बनाई जाती है?", "options": ["दीपावली (लक्ष्मी पूजा) के अवसर पर", "होली के अवसर पर", "मकर संक्रांति के अवसर पर", "रक्षाबंधन के अवसर पर"], "ans": 0, "exp": "बुंदेलखंड अंचल में दीपावली के अवसर पर लक्ष्मी पूजन हेतु गेरू और खड़िया से दीवारों पर जालीदार एवं मांगलिक चित्रांकन किया जाता है, जिसे 'सुरैती' कहा जाता है।"}, {"q": "निमाड़ अंचल की लोक चित्रकला 'जिरौती' (Jiroti) किस पर्व पर और किस उद्देश्य से बनाई जाती है?", "options": ["हरियाली अमावस्या के अवसर पर घर की दीवारों पर", "विवाह के अवसर पर मंडप के नीचे", "नागपंचमी पर कुएं के पास", "कार्तिक पूर्णिमा पर नदी तट पर"], "ans": 0, "exp": "'जिरौती' निमाड़ अंचल की पारंपरिक भित्ति चित्रकला है, जिसे श्रावण मास की 'हरियाली अमावस्या' के दिन महिलाओं द्वारा घर की दीवारों पर बनाया जाता है।"}, {"q": "मालवा अंचल की प्रसिद्ध लोक चित्रकला 'मांडाना' (Mandana) किस माध्यम से और कहाँ बनाई जाती है?", "options": ["भूमि (फर्श) एवं दीवारों पर गेरू और खड़िया (चूने) के घोल से", "केवल रेशमी कपड़ों पर सोने के तारों से", "ताड़ के पत्तों पर काजल से", "तांबे की प्लेटों पर नक्काशी करके"], "ans": 0, "exp": "'मांडाना' मालवा और निमाड़ अंचल की प्राचीन भूमि व भित्ति अलंकरण कला है, जिसे दीपावली, भाईदूज, नवरात्रि और विवाह जैसे मांगलिक अवसरों पर गोबर से लिपे आंगन या दीवार पर गेरू और खड़िया से बनाया जाता है।"}, {"q": "मध्य प्रदेश की प्रसिद्ध गोंडी चित्रकार 'भज्जू सिंह श्याम' की किस सचित्र पुस्तक (Illustrated Book) को अंतरराष्ट्रीय स्तर पर सर्वाधिक ख्याति मिली है?", "options": ["द लंदन जंगल बुक (The London Jungle Book)", "भीमायणा", "पाटनगढ़ की कथाएं", "जंगल का देवता"], "ans": 0, "exp": "डिंडौरी के पाटनगढ़ निवासी भज्जू सिंह श्याम (पद्मश्री 2018) ने अपनी लंदन यात्रा के अनुभवों को गोंडी चित्रकला शैली में उकेरते हुए 'द लंदन जंगल बुक' नामक विश्वप्रसिद्ध पुस्तक तैयार की, जिसका कई विदेशी भाषाओं में अनुवाद हुआ है।"}, {"q": "मध्य प्रदेश के किस जनजातीय कलाकार को 'पिथोरा चित्रकला' के संरक्षण हेतु वर्ष 1986 में मध्य प्रदेश शासन के 'शिखर सम्मान' और तुलसी सम्मान से नवाजा गया था?", "options": ["पेमा फाल्या", "जनगढ़ सिंह श्याम", "जोधइया बाई", "ननकुसिया श्याम"], "ans": 0, "exp": "अलीराजपुर जिले के चंद्रशेखर आजाद नगर (भाबरा) क्षेत्र के निवासी स्व. पेमा फाल्या पिथोरा भित्ति चित्रकला के सबसे महान कलाकार माने जाते हैं। उन्हें 1986 में शिखर सम्मान तथा 2017 में तुलसी सम्मान से सम्मानित किया गया।"}, {"q": "मध्य प्रदेश के प्रमुख जनजातीय हस्तशिल्पों में 'कंघी शिल्प' (Comb Craft) के लिए कौन-से जिले विशेष रूप से प्रसिद्ध हैं?", "options": ["उज्जैन, रतलाम और नीमच (बंजारा जनजाति द्वारा)", "सतना और रीवा", "भिंड और मुरैना", "सागर और दमोह"], "ans": 0, "exp": "मध्य प्रदेश के पश्चिमी जिलों (उज्जैन, रतलाम, नीमच, मंदसौर) में बंजारा जनजाति द्वारा लकड़ी, सींग और हाथीदांत पर बारीक नक्काशी कर कलात्मक कंघियाँ बनाई जाती हैं। बंजारा समुदाय को कंघी का आविष्कारक भी माना जाता है।"}, {"q": "मध्य प्रदेश के 'बुधनी' (सीहोर) और 'श्योपुर' क्षेत्र किस पारंपरिक जनजातीय एवं लोक हस्तशिल्प के लिए विख्यात हैं?", "options": ["काष्ठ खिलौना एवं खराद शिल्प (Wood Toy & Lacquer Craft)", "जड़ी-बूटी शिल्प", "जरी-जरदोजी शिल्प", "सुपारी शिल्प"], "ans": 0, "exp": "सीहोर जिले का बुधनी क्षेत्र खराद कला से बने लकड़ी के रंगीन खिलौनों के लिए और श्योपुर क्षेत्र सहरिया जनजाति की बारीक काष्ठ नक्काशी (लकड़ी की कंघी, मुखौटे, खिलौने) के लिए प्रसिद्ध है।"}, {"q": "मध्य प्रदेश सरकार की 'मुख्यमंत्री जन कल्याण (संबल) योजना' की तर्ज पर विशेष पिछड़ी जनजातियों के समग्र विकास हेतु कौन-सा विशेष मिशन संचालित है?", "options": ["पीएम-जनमन (PM-JANMAN — प्रधानमंत्री जनजाति आदिवासी न्याय महाअभियान)", "पीएम-प्रणाम योजना", "पीएम-विश्वकर्मा योजना", "पीएम-सूर्यघर योजना"], "ans": 0, "exp": "देश की 75 विशेष रूप से कमजोर जनजातीय समूहों (PVTGs— जिनमें म.प्र. की बैगा, भारिया और सहरिया शामिल हैं) को आवास, स्वच्छ जल, सड़क, शिक्षा, स्वास्थ्य और आजीविका से जोड़ने के लिए भारत सरकार द्वारा 'पीएम-जनमन' (PM-JANMAN) महाअभियान चलाया जा रहा है।"}, {"q": "मध्य प्रदेश में 'तेंदूपत्ता संग्रहकों' को सामाजिक सुरक्षा और पारिश्रमिक का लाभ देने हेतु संचालित 'चरण पादुका योजना' की शुरुआत किस जिले से की गई थी?", "options": ["सिंगरौली", "झाबुआ", "बालाघाट", "श्योपुर"], "ans": 0, "exp": "तेंदूपत्ता संग्रहकों को नंगे पैर जंगलों में कांटों व पथरीले रास्तों से बचाने के लिए जूते-चप्पल, पानी की बोतल और साड़ी उपलब्ध कराने हेतु 'चरण पादुका योजना' की शुरुआत 19 अप्रैल 2018 को सिंगरौली जिले से की गई थी।"}, {"q": "मध्य प्रदेश की 'सहरिया' जनजाति के विशेष संग्रहालय (सहरिया जनजातीय संग्रहालय) की स्थापना राज्य के किस जिले में की गई है?", "options": ["श्योपुर", "भोपाल", "छिंदवाड़ा", "डिंडौरी"], "ans": 0, "exp": "विशेष पिछड़ी जनजाति सहरिया की संस्कृति, कला, औषधीय ज्ञान और जीवनशैली के संरक्षण हेतु 'सहरिया जनजातीय संग्रहालय' की स्थापना श्योपुर जिले में की गई है।"}, {"q": "मध्य प्रदेश के 'खजुराहो' (छतरपुर) में स्थापित जनजातीय एवं लोक कला राज्य संग्रहालय का नाम क्या रखा गया है?", "options": ["आदिवर्त (Aadivart)", "जनजाति दर्पण", "वनवासी लोक", "विरासत भवन"], "ans": 0, "exp": "छतरपुर जिले के खजुराहो में मध्य प्रदेश संस्कृति विभाग द्वारा स्थापित जनजातीय एवं लोक कला राज्य संग्रहालय का नाम 'आदिवर्त' है, जिसमें प्रदेश की सात प्रमुख जनजातियों के पारंपरिक आवासों व जीवनशैली को प्रदर्शित किया गया है।"}, {"q": "निम्नलिखित में से किस जनजाति में 'नवाखानी' (Nawakhani) पर्व नई फसल (विशेषकर धान या कोदो-कुटकी) के पकने पर कुलदेवता को अर्पित करने के रूप में मनाया जाता है?", "options": ["गोंड एवं बैगा जनजाति", "बंजारा जनजाति", "पारधी जनजाति", "सहरिया जनजाति"], "ans": 0, "exp": "'नवाखानी' मध्य प्रदेश के पूर्वी एवं दक्षिण-पूर्वी जनजातीय अंचलों (गोंड, बैगा, कोल) का प्रमुख कृषि उत्सव है, जिसमें नई फसल का अन्न ग्रहण करने से पूर्व उसे अपने कुलदेवता और पूर्वजों को अर्पित किया जाता है।"}, {"q": "गोंड जनजाति में प्रचलित 'मेघनाद पर्व' मुख्य रूप से किस ऋतु और महीने में मनाया जाता है?", "options": ["फाल्गुन मास (होली के बाद चैत्र कृष्ण पक्ष में)", "श्रावण मास में", "आश्विन मास में", "पौष मास में"], "ans": 0, "exp": "मेघनाद पर्व गोंड और कोरकू जनजातियों का एक अत्यंत महत्वपूर्ण धार्मिक उत्सव है, जो होली के तुरंत बाद (फाल्गुन-चैत्र) मनाया जाता है। इसमें लकड़ी के ऊंचे स्तंभ (मेघनाद खंभ) की पूजा की जाती है।"}, {"q": "भील जनजाति में प्रचलित 'गवरी नाट्य' (Gavari) किस पौराणिक कथा पर आधारित एक अनुष्ठानिक लोकनाट्य है?", "options": ["भगवान शिव और भस्मासुर की कथा पर", "भगवान कृष्ण और कंस की कथा पर", "राजा हरिश्चंद्र की कथा पर", "आल्हा और ऊदल की कथा पर"], "ans": 0, "exp": "भील समुदाय का प्रसिद्ध 'गवरी नाट्य' रक्षाबंधन के बाद सवा महीने तक चलता है, जो मुख्य रूप से भगवान शिव (भैरव/पूरिया) और भस्मासुर की पौराणिक कथा पर आधारित होता है।"}, {"q": "मध्य प्रदेश की 'कोल' जनजाति के पारंपरिक लोकनृत्य को किस नाम से जाना जाता है?", "options": ["कोलदहका नृत्य", "चटकोरा नृत्य", "लहंगी नृत्य", "मटकी नृत्य"], "ans": 0, "exp": "रीवा, सतना, सीधी और शहडोल जिलों में निवास करने वाली कोल जनजाति के पारंपरिक लोकनृत्य को 'कोलदहका' कहा जाता है, जो ढोल और नगाड़े की तेज थाप पर किया जाता है।"}, {"q": "निम्नलिखित में से किस जनजाति में 'माताबाई' (Matabai) और 'ठाकुर देव' के साथ-साथ 'दुल्हादेव' की पूजा विवाह की बाधाओं व बीमारियों से रक्षा के लिए की जाती है?", "options": ["गोंड एवं बैगा जनजाति", "पारधी जनजाति", "बंजारा जनजाति", "सौर जनजाति"], "ans": 0, "exp": "गोंड और बैगा जनजातीय संस्कृति में 'दुल्हादेव' को विवाह एवं परिवार की रक्षा करने वाला तथा बीमारियों से बचाने वाला देवता माना जाता है।"}, {"q": "मध्य प्रदेश की 'जनगणना 2011' के अनुसार, राज्य की अनुसूचित जनजाति (ST) जनसंख्या की दशकीय वृद्धि दर (2001–2011) कितनी रही है?", "options": ["25.2%", "20.3%", "18.4%", "28.9%"], "ans": 0, "exp": "2011 की जनगणना के अनुसार, मध्य प्रदेश की कुल जनसंख्या की दशकीय वृद्धि दर 20.3% रही, जबकि अनुसूचित जनजाति (ST) की दशकीय वृद्धि दर 25.2% दर्ज की गई।"}, {"q": "जनगणना 2011 के अनुसार, मध्य प्रदेश की अनुसूचित जनजाति (ST) जनसंख्या का लिंगानुपात (Sex Ratio) कितना है?", "options": ["984 प्रति हजार पुरुष", "931 प्रति हजार पुरुष", "943 प्रति हजार पुरुष", "965 प्रति हजार पुरुष"], "ans": 0, "exp": "2011 की जनगणना के अनुसार, मध्य प्रदेश का समग्र लिंगानुपात 931 है, जबकि प्रदेश की अनुसूचित जनजाति (ST) जनसंख्या का लिंगानुपात 984 प्रति हजार पुरुष है (सर्वाधिक ST लिंगानुपात बालाघाट जिले में है)।"}, {"q": "मध्य प्रदेश की जनजातियों में 'साक्षरता दर' (जनगणना 2011) के संदर्भ में निम्नलिखित में से कौन-सा तथ्य सही है?", "options": ["मध्य प्रदेश में अनुसूचित जनजाति (ST) की कुल साक्षरता दर 50.6% है।", "सर्वाधिक ST साक्षरता दर वाला जिला बालाघाट है।", "न्यूनतम ST साक्षरता दर वाला जिला अलीराजपुर है।", "उपरोक्त सभी कथन सत्य हैं।"], "ans": 3, "exp": "2011 की जनगणना के अनुसार मध्य प्रदेश में अनुसूचित जनजाति (ST) की कुल साक्षरता दर 50.6% (पुरुष 59.6%, महिला 41.5%) है। सर्वाधिक ST साक्षरता वाला जिला बालाघाट (68.0%) और न्यूनतम ST साक्षरता वाला जिला अलीराजपुर (32.5%) है।"}, {"q": "निम्नलिखित में से किस जनजातीय व्यक्तित्व को वर्ष 2024 में 'बांस शिल्प एवं लोक कला' के क्षेत्र में योगदान हेतु भारत सरकार द्वारा 'पद्मश्री' से सम्मानित किया गया?", "options": ["ओमप्रकाश शर्मा (माच लोकनाट्य) एवं कालूराम बामनिया (कबीर गायन) तथा शांति बाई मरावी व शिवन सिंह मरावी (गोंड चित्रकला)", "केवल भूरी बाई", "केवल पेमा फाल्या", "केवल जनगढ़ सिंह श्याम"], "ans": 0, "exp": "वर्ष 2024 में मध्य प्रदेश से लोक व जनजातीय कला के क्षेत्र में डिंडौरी के दंपत्ति शांति बाई मरावी एवं शिवन सिंह मरावी (गोंड चित्रकला), उज्जैन के पं. ओमप्रकाश शर्मा (माच लोकनाट्य) और देवास के कालूराम बामनिया (निर्गुणी कबीर गायन) को पद्मश्री सम्मान प्रदान किया गया।"}];
+const optionLetters = ['(A)', '(B)', '(C)', '(D)'];
+let userAnswers = new Array(questionsData.length).fill(null);
+let isSubmitted = false;
+let timeRemaining = 60 * 60;
+let timerInterval;
+
+function renderTest() {
+  const qContainer = document.getElementById('questions-container');
+  const pGrid = document.getElementById('palette-grid');
+  qContainer.innerHTML = '';
+  pGrid.innerHTML = '';
+
+  questionsData.forEach((item, index) => {
+    // Render Palette Button
+    const palBtn = document.createElement('button');
+    palBtn.className = 'pal-btn';
+    palBtn.id = `pal-${index}`;
+    palBtn.innerText = index + 1;
+    palBtn.onclick = () => {
+      document.getElementById(`q-card-${index}`).scrollIntoView({ behavior: 'smooth' });
+    };
+    pGrid.appendChild(palBtn);
+
+    // Render Question Card
+    const card = document.createElement('div');
+    card.className = 'question-card';
+    card.id = `q-card-${index}`;
+
+    let optionsHTML = '';
+    item.options.forEach((opt, optIdx) => {
+      optionsHTML += `
+        <label class="option-label" id="opt-label-${index}-${optIdx}">
+          <input type="radio" name="q_${index}" value="${optIdx}" onchange="selectOption(${index}, ${optIdx})">
+          <span><b>${optionLetters[optIdx]}</b> ${opt}</span>
+        </label>
+      `;
+    });
+
+    card.innerHTML = `
+      <div class="q-header">
+        <span class="q-number">प्रश्न ${index + 1} / ${questionsData.length}</span>
+        <span class="q-tag">MPPSC 2027 संभावित</span>
+      </div>
+      <div class="q-text">${item.q}</div>
+      <div class="options-list" id="opts-${index}">
+        ${optionsHTML}
+      </div>
+      <div class="explanation-box" id="exp-${index}">
+        <div class="ans-line">सही उत्तर: ${optionLetters[item.ans]} ${item.options[item.ans]}</div>
+        <div><b>विस्तृत व्याख्या:</b> ${item.exp}</div>
+      </div>
+    `;
+    qContainer.appendChild(card);
+  });
+}
+
+function selectOption(qIdx, optIdx) {
+  if (isSubmitted) return;
+  userAnswers[qIdx] = optIdx;
+
+  // Update option highlight
+  for (let i = 0; i < 4; i++) {
+    const lbl = document.getElementById(`opt-label-${qIdx}-${i}`);
+    if (i === optIdx) {
+      lbl.classList.add('selected');
+    } else {
+      lbl.classList.remove('selected');
+    }
+  }
+
+  // Update palette button
+  const palBtn = document.getElementById(`pal-${qIdx}`);
+  palBtn.classList.add('answered');
+}
+
+function startTimer() {
+  clearInterval(timerInterval);
+  timerInterval = setInterval(() => {
+    if (timeRemaining <= 0) {
+      clearInterval(timerInterval);
+      submitTest();
+      return;
+    }
+    timeRemaining--;
+    const mins = Math.floor(timeRemaining / 60);
+    const secs = timeRemaining % 60;
+    document.getElementById('timer').innerText =
+      `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+  }, 1000);
+}
+
+function submitTest() {
+  if (isSubmitted) return;
+  isSubmitted = true;
+  clearInterval(timerInterval);
+
+  let correctCount = 0;
+  let wrongCount = 0;
+  let unattemptedCount = 0;
+
+  questionsData.forEach((item, idx) => {
+    const userChoice = userAnswers[idx];
+    const palBtn = document.getElementById(`pal-${idx}`);
+    const expBox = document.getElementById(`exp-${idx}`);
+    expBox.style.display = 'block';
+
+    // Disable all radio buttons
+    const radios = document.getElementsByName(`q_${idx}`);
+    radios.forEach(r => r.disabled = true);
+
+    // Highlight correct answer
+    const correctLbl = document.getElementById(`opt-label-${idx}-${item.ans}`);
+    correctLbl.classList.add('correct-opt');
+
+    if (userChoice === null) {
+      unattemptedCount++;
+    } else if (userChoice === item.ans) {
+      correctCount++;
+      palBtn.classList.remove('answered');
+      palBtn.classList.add('pal-correct');
+    } else {
+      wrongCount++;
+      const wrongLbl = document.getElementById(`opt-label-${idx}-${userChoice}`);
+      wrongLbl.classList.add('wrong-opt');
+      palBtn.classList.remove('answered');
+      palBtn.classList.add('pal-wrong');
+    }
+  });
+
+  // Calculate Marks with 1/3 Negative Marking (2 marks per question, -2/3 = -0.6667 per wrong)
+  const positiveMarks = correctCount * 2;
+  const negativeDeduction = wrongCount * (2 / 3);
+  const rawNetScore = positiveMarks - negativeDeduction;
+
+  document.getElementById('sc-correct').innerText = `सही उत्तर: ${correctCount}`;
+  document.getElementById('sc-wrong').innerText = `गलत उत्तर: ${wrongCount}`;
+  document.getElementById('sc-unattempted').innerText = `अनुत्तरित: ${unattemptedCount}`;
+  document.getElementById('sc-neg').innerText = `नेगेटिव कटौती (-1/3): -${negativeDeduction.toFixed(2)}`;
+  document.getElementById('sc-total-marks').innerText = `कुल अंक: ${rawNetScore.toFixed(2)} / 100`;
+
+  const scorecard = document.getElementById('scorecard');
+  scorecard.style.display = 'block';
+  scorecard.scrollIntoView({ behavior: 'smooth' });
+}
+
+function resetTest() {
+  isSubmitted = false;
+  userAnswers = new Array(questionsData.length).fill(null);
+  timeRemaining = 60 * 60;
+  document.getElementById('timer').innerText = '60:00';
+  document.getElementById('scorecard').style.display = 'none';
+  renderTest();
+  startTimer();
+}
+
+// Initialize on load
+renderTest();
+startTimer();
+</script>
+</body>
+</html>
