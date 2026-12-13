@@ -1,145 +1,560 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MPPSC MCQ Hub | Unit 1 Test 17 - Very Hard</title>
-<style>
-*{box-sizing:border-box}
-html,body{margin:0;padding:0;width:100%;font-family:Arial,"Noto Sans Devanagari",sans-serif;color:#172033}
-body{background:#edf1f6}
-header{background:#164f86;color:white;padding:12px 5px;text-align:center}
-.brand{display:flex;align-items:center;justify-content:center;gap:10px}
-.logo{width:46px;height:46px;object-fit:contain;background:white;border-radius:50%;padding:3px}
-h1{font-size:21px;margin:2px}
-header p{margin:5px;font-size:14px}
-main{width:100%;max-width:none;margin:auto;padding:5px}
-.toolbar{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0}
-button{border:0;border-radius:6px;padding:11px 14px;font-size:15px;font-weight:bold;cursor:pointer}
-.back{background:#555;color:white}
-.print{background:#137c55;color:white}
-.submit{background:#b91c1c;color:white}
-button:disabled{opacity:.55;cursor:not-allowed}
-.timer{background:#fff3cd;border:1px solid #e1c66a;border-radius:7px;padding:10px;text-align:center;font-weight:bold}
-.instructions{background:white;padding:10px;border:1px solid #d8e0e9;border-radius:7px;margin:8px 0;line-height:1.6;font-size:14px}
-.question{background:white;border:1px solid #d4dce6;border-radius:7px;margin:8px 0;padding:12px}
-.qtitle{font-weight:bold;line-height:1.65;margin-bottom:10px}
-.option{display:block;border:1px solid #d7dee8;border-radius:6px;padding:9px;margin:6px 0;line-height:1.55;cursor:pointer}
-.option input{accent-color:#164f86;margin-right:7px}
-.option.correct{background:#d8f5df!important;border-color:#218838;color:#145523}
-.option.wrong{background:#ffe0e0!important;border-color:#c62828;color:#8c1515}
-.explanation{display:none;background:#eff7ff;border-left:4px solid #164f86;padding:10px;margin-top:10px;line-height:1.7}
-#result{display:none;background:white;border:2px solid #164f86;border-radius:8px;padding:15px;margin:12px 0;text-align:center}
-#result h2{color:#164f86}
-.score{font-size:28px;font-weight:bold}
-@media print{header,.toolbar,.timer,.instructions,footer{display:none!important}main{padding:0}.question{break-inside:avoid;box-shadow:none}.explanation{display:block!important}}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MPPSC Prelims 2027 Portal - Unit-1 Test-17</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #f0f2f5;
+            color: #1f2937;
+            width: 100%;
+            min-height: 100vh;
+        }
+        .top-header {
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+            color: #ffffff;
+            padding: 14px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            border-bottom: 4px solid #f59e0b;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        .portal-brand {
+            display: flex;
+            flex-direction: column;
+        }
+        .portal-title {
+            font-size: 1.35rem;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            color: #fbbf24;
+        }
+        .portal-subtitle {
+            font-size: 0.9rem;
+            color: #e2e8f0;
+            margin-top: 2px;
+        }
+        .header-controls {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .timer-box {
+            background: #dc2626;
+            color: #fff;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            border: 1px solid #fca5a5;
+            min-width: 135px;
+            text-align: center;
+        }
+        .btn {
+            padding: 9px 16px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.92rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .btn-back {
+            background-color: #475569;
+            color: #fff;
+        }
+        .btn-back:hover { background-color: #334155; }
+        .btn-print {
+            background-color: #0284c7;
+            color: #fff;
+        }
+        .btn-print:hover { background-color: #0369a1; }
+        .btn-reset {
+            background-color: #d97706;
+            color: #fff;
+        }
+        .btn-reset:hover { background-color: #b45309; }
+        .btn-submit {
+            background-color: #16a34a;
+            color: #fff;
+            font-size: 1rem;
+            padding: 9px 20px;
+        }
+        .btn-submit:hover { background-color: #15803d; }
+
+        .marking-bar {
+            background-color: #eff6ff;
+            border-bottom: 1px solid #bfdbfe;
+            padding: 10px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            font-size: 0.9rem;
+            color: #1e3a8a;
+            font-weight: 600;
+        }
+
+        .scorecard-panel {
+            display: none;
+            background: #ffffff;
+            margin: 16px 20px;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 6px solid #16a34a;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+        .scorecard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 14px;
+            margin-top: 14px;
+        }
+        .stat-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            padding: 14px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        .stat-val {
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-top: 4px;
+        }
+
+        .main-container {
+            display: flex;
+            width: 100%;
+            padding: 16px 20px;
+            gap: 20px;
+            align-items: flex-start;
+        }
+        .questions-column {
+            flex: 1;
+            min-width: 0;
+        }
+        .palette-column {
+            width: 310px;
+            background: #ffffff;
+            border-radius: 10px;
+            padding: 16px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 84px;
+            border: 1px solid #e5e7eb;
+        }
+        .palette-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #1e3a8a;
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #e5e7eb;
+            display: flex;
+            justify-content: space-between;
+        }
+        .palette-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+        .pal-btn {
+            padding: 8px 0;
+            border: 1px solid #cbd5e1;
+            background: #f8fafc;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 0.88rem;
+            cursor: pointer;
+            color: #334155;
+            transition: 0.15s;
+        }
+        .pal-btn:hover {
+            border-color: #2563eb;
+        }
+        .pal-btn.attempted {
+            background-color: #2563eb;
+            color: #ffffff;
+            border-color: #1d4ed8;
+        }
+        .pal-btn.correct-pal {
+            background-color: #16a34a !important;
+            color: #fff !important;
+            border-color: #15803d !important;
+        }
+        .pal-btn.wrong-pal {
+            background-color: #dc2626 !important;
+            color: #fff !important;
+            border-color: #b91c1c !important;
+        }
+        .legend-box {
+            font-size: 0.82rem;
+            color: #475569;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            border-top: 1px solid #e5e7eb;
+            padding-top: 10px;
+        }
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 3px;
+            display: inline-block;
+        }
+
+        .q-card {
+            background: #ffffff;
+            border-radius: 10px;
+            padding: 20px 24px;
+            margin-bottom: 18px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+            border: 1px solid #e5e7eb;
+            scroll-margin-top: 90px;
+        }
+        .q-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        .q-badge {
+            background: #1e3a8a;
+            color: #ffffff;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+        .q-marks {
+            font-size: 0.82rem;
+            color: #64748b;
+            font-weight: 600;
+        }
+        .q-text {
+            font-size: 1.08rem;
+            font-weight: 600;
+            line-height: 1.6;
+            color: #111827;
+            margin-bottom: 16px;
+        }
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .opt-label {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 12px 16px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            background-color: #ffffff;
+            line-height: 1.5;
+            font-size: 0.98rem;
+        }
+        .opt-label:hover {
+            background-color: #f1f5f9;
+            border-color: #3b82f6;
+        }
+        .opt-label input[type="radio"] {
+            margin-top: 4px;
+            transform: scale(1.2);
+            accent-color: #1d4ed8;
+            cursor: pointer;
+        }
+        .opt-correct {
+            background-color: #dcfce7 !important;
+            border-color: #16a34a !important;
+            color: #14532d !important;
+            font-weight: 700;
+        }
+        .opt-wrong {
+            background-color: #fee2e2 !important;
+            border-color: #dc2626 !important;
+            color: #7f1d1d !important;
+            font-weight: 600;
+        }
+        .explanation-box {
+            display: none;
+            margin-top: 16px;
+            padding: 14px 18px;
+            background-color: #fffbeb;
+            border-left: 4px solid #f59e0b;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            line-height: 1.65;
+            color: #334155;
+        }
+        .explanation-title {
+            font-weight: 800;
+            color: #b45309;
+            margin-bottom: 4px;
+            display: block;
+        }
+
+        @media (max-width: 900px) {
+            .main-container {
+                flex-direction: column;
+            }
+            .palette-column {
+                width: 100%;
+                position: static;
+            }
+        }
+        @media print {
+            .top-header, .palette-column, .btn {
+                display: none !important;
+            }
+            .main-container {
+                padding: 0;
+            }
+            .q-card {
+                break-inside: avoid;
+                box-shadow: none;
+                border: 1px solid #ccc;
+            }
+            .explanation-box {
+                display: block !important;
+            }
+        }
+    </style>
 </head>
 <body>
-<header style="background:#111;color:white;border-bottom:4px solid #d71920">
- <div class="brand">
-  <img class="logo" src="../../../mppsc-logo.jpg" alt="MPPSC Logo" onerror="this.style.display='none'">
-  <div><h1 style="color:#ff4040">MPPSC PORTAL</h1><p>MPPSC Prelims 2026 | मध्य प्रदेश सामान्य अध्ययन</p><p><b>UNIT 1 — TEST 17 | 50 VERY HARD MCQs</b></p><p><b>VERY HARD Level | 50 MCQs</b></p></div>
- </div>
-</header>
-<main>
- <div class="toolbar">
-  <button class="back" onclick="goBack()">← Back</button>
-  <button class="print" onclick="window.print()">PDF / Print</button>
-  <button class="submit" id="submitTop" onclick="submitTest()">Submit Test</button>
- </div>
- <div class="timer">⏱ समय / Time Remaining: <span id="time">60:00</span></div>
- <div class="instructions">
-  <b>निर्देश / Instructions:</b> कुल 50 प्रश्न। प्रत्येक प्रश्न के लिए एक विकल्प चुनें।
-  Submit करने के बाद स्कोर, सही उत्तर, गलत उत्तर और सभी प्रश्नों की व्याख्या दिखाई देगी।
-  <br>50 questions. Select one option per question. Correct answers are distributed across A, B, C and D.
- </div>
- <div id="quiz"></div>
- <div id="result"></div>
- <div class="toolbar">
-  <button class="submit" id="submitBottom" onclick="submitTest()">Submit Test</button>
-  <button class="print" onclick="window.print()">PDF / Print</button>
- </div>
-</main>
-<footer style="text-align:center;padding:12px;color:#526174;font-size:13px">mppscportal.in | MPPSC Prelims Practice</footer>
-<script>
-const questions = [{"q":"परमारकालीन भोजशाला-धार से संबंधित इतिहासलेखन में सबसे अधिक सावधानी किस बात में आवश्यक है?","o":["स्थल के स्थापत्य, अभिलेखीय साक्ष्य और बाद की परंपराओं को अलग-अलग परखना","हर आधुनिक दावे को समकालीन अभिलेख मान लेना","स्थल का मध्यकालीन इतिहास केवल मौखिक स्रोत से तय करना","धार का परमारों से कोई संबंध न मानना"],"a":0,"e":"धार परमार सत्ता का प्रमुख केंद्र था, लेकिन किसी स्थल की पहचान और उपयोग के बारे में स्थापत्य, अभिलेख और बाद की परंपराओं का आलोचनात्मक मिलान जरूरी है।"},{"q":"परमार शासक भोज की विद्वत्ता के आकलन में कौन-सा तरीका अधिक विश्वसनीय है?","o":["केवल लोकप्रिय उपाधियों की सूची बनाना","भोज से संबद्ध ग्रंथों की पांडुलिपि-परंपरा और लेखकीय attribution की जाँच करना","सभी परंपरागत ग्रंथों को निर्विवाद रूप से उनका मानना","उनके शासनकाल में साहित्यिक गतिविधि न मानना"],"a":1,"e":"मध्यकालीन विद्वान-राजाओं से जुड़े ग्रंथों की लेखकीयता, संकलन और बाद की परंपरा का अलग-अलग परीक्षण करना चाहिए।"},{"q":"मालवा के मध्यकालीन इतिहास में मांडू की भौगोलिक स्थिति ने किस प्रकार की रणनीतिक सुविधा दी?","o":["समुद्री बेड़े का स्थायी अड्डा","गंगा के मैदान पर प्रत्यक्ष नियंत्रण","ऊँचे पठारी दुर्ग, प्राकृतिक ढाल और सीमित पहुँच वाले मार्ग","हिमालयी दर्रों पर नियंत्रण"],"a":2,"e":"मांडू का पठारी स्थान और दुर्गीय भूगोल रक्षा तथा क्षेत्रीय नियंत्रण के लिए उपयोगी था।"},{"q":"मालवा सल्तनत के इतिहास में महमूद खिलजी प्रथम का महत्त्व किस संदर्भ में प्रमुख है?","o":["उसने चंदेल साम्राज्य की स्थापना की","वह मौर्य सम्राट था","उसने मुगल साम्राज्य की नींव रखी","उसके शासन में मालवा सल्तनत की सैन्य-राजनीतिक शक्ति का विस्तार हुआ"],"a":3,"e":"महमूद खिलजी प्रथम 15वीं सदी की मालवा सल्तनत का प्रमुख शासक था और क्षेत्रीय शक्ति-संतुलन में महत्त्वपूर्ण रहा।"},{"q":"मांडू के जहाज महल के नाम की लोकप्रिय व्याख्या किस स्थापत्य विशेषता से जुड़ती है?","o":["दो जलाशयों के बीच स्थित होने से जहाज जैसा दृश्य प्रभाव","भूमिगत रेलमार्ग से","समुद्र के किनारे बने होने से","उसमें नौसेना रखे जाने के प्रमाण से"],"a":0,"e":"जहाज महल का नाम उसके आसपास के जलाशयों के बीच जहाज जैसा दिखने वाले स्थापत्य प्रभाव से जोड़ा जाता है।"},{"q":"मध्यकालीन मध्य भारत में चंदेरी का सामरिक महत्त्व किससे सबसे बेहतर समझा जा सकता है?","o":["केवल समुद्री व्यापार से","उत्तर भारत और मालवा-बुंदेलखंड के संपर्क मार्गों पर उसकी स्थिति से","हिमालयी सीमा होने से","कावेरी डेल्टा पर नियंत्रण से"],"a":1,"e":"चंदेरी का स्थान उत्तर भारत, मालवा और बुंदेलखंड के मार्गों के बीच सामरिक दृष्टि से महत्त्वपूर्ण था।"},{"q":"बुंदेलखंड के इतिहास में ओरछा की राजकीय स्थापत्य परंपरा किसका उदाहरण है?","o":["केवल बौद्ध विहार स्थापत्य","दक्षिण भारतीय द्रविड़ मंदिरों की हूबहू नकल","राजपूत दरबारी, दुर्गीय और धार्मिक स्थापत्य का स्थानीय संयोजन","औपनिवेशिक रेलवे वास्तुकला"],"a":2,"e":"ओरछा में राजमहल, दुर्ग और मंदिरों में स्थानीय तथा उत्तर भारतीय स्थापत्य परंपराओं का संयोजन दिखाई देता है।"},{"q":"खजुराहो मंदिर समूह के अध्ययन में ‘नागर शैली’ की पहचान के लिए कौन-सा लक्षण विशेष उपयोगी है?","o":["गोल गुंबद और मीनार","लकड़ी के पगोडा","केवल सपाट छत","वक्ररेखीय शिखर और गर्भगृह के ऊपर ऊर्ध्वमुखी संरचना"],"a":3,"e":"नागर शैली में गर्भगृह के ऊपर ऊर्ध्वमुखी शिखर प्रमुख स्थापत्य लक्षण है।"},{"q":"खजुराहो के मंदिरों के संरक्षण और इतिहास-लेखन में किस भेद को बनाए रखना चाहिए?","o":["मूल निर्माण-काल, बाद के परिवर्तनों और आधुनिक संरक्षण-हस्तक्षेपों के बीच","मंदिर और संग्रहालय के बीच कोई अंतर नहीं","सभी मूर्तियाँ एक ही वर्ष में बनीं","स्थापत्य शैली से काल निर्धारण असंभव है"],"a":0,"e":"स्थल की वर्तमान अवस्था में मूल निर्माण, ऐतिहासिक बदलाव और आधुनिक संरक्षण की परतों को अलग पहचानना जरूरी है।"},{"q":"चंदेल कला के अध्ययन में शिल्प-प्रतिमाओं को केवल सजावट मानना क्यों अपर्याप्त है?","o":["क्योंकि वे हमेशा आधुनिक हैं","वे धार्मिक अवधारणाओं, सामाजिक कल्पनाओं और शिल्प-कार्यशालाओं के संकेत भी देती हैं","क्योंकि उनमें कोई प्रतीक नहीं","क्योंकि सभी मूर्तियाँ आयातित हैं"],"a":1,"e":"प्रतिमाएँ धार्मिक अर्थों के साथ-साथ सामाजिक, सौंदर्यात्मक और कार्यशाला-संबंधी जानकारी भी दे सकती हैं।"},{"q":"ग्वालियर दुर्ग की ऐतिहासिक भूमिका को केवल सैन्य किले तक सीमित न रखने का कारण क्या है?","o":["वह कभी बसा ही नहीं था","वहाँ केवल आधुनिक भवन हैं","वह सत्ता, धार्मिक स्थापत्य, शिलालेख और कला का बहुस्तरीय केंद्र रहा","वह समुद्री बंदरगाह था"],"a":2,"e":"ग्वालियर दुर्ग में सैन्य, राजकीय, धार्मिक और कलात्मक इतिहास की अनेक परतें मौजूद हैं।"},{"q":"ग्वालियर के मानमंदिर महल को किस शासक की स्थापत्य गतिविधियों से जोड़ा जाता है?","o":["अशोक","अकबर","रानी दुर्गावती","राजा मानसिंह तोमर"],"a":3,"e":"मानमंदिर महल का निर्माण ग्वालियर के तोमर शासक मानसिंह तोमर से संबद्ध है।"},{"q":"ग्वालियर की संगीत परंपरा में राजा मानसिंह तोमर का नाम किस कारण उल्लेखनीय है?","o":["ध्रुपद परंपरा के संरक्षण और विकास से जुड़े होने के कारण","उन्होंने सितार का आविष्कार किया था","वे आधुनिक आकाशवाणी के संस्थापक थे","उन्होंने सभी संगीत परंपराएँ प्रतिबंधित कीं"],"a":0,"e":"मानसिंह तोमर को ध्रुपद परंपरा के संरक्षण और ग्वालियर के सांस्कृतिक जीवन से जोड़ा जाता है।"},{"q":"तानसेन की सांस्कृतिक स्मृति का ग्वालियर से संबंध इतिहास और परंपरा के अध्ययन में किस बात का उदाहरण है?","o":["स्मृति-स्थल हमेशा समकालीन होते हैं","ऐतिहासिक व्यक्ति की स्थानीय स्मृति, संगीत परंपरा और बाद के सांस्कृतिक अनुष्ठानों का मेल","संगीत इतिहास में स्थल का महत्त्व नहीं","तानसेन का ग्वालियर से कोई संबंध नहीं"],"a":1,"e":"तानसेन की स्मृति ग्वालियर की संगीत पहचान से जुड़ी है; स्मृति और समकालीन प्रमाणों को अलग परखना चाहिए।"},{"q":"मध्यकालीन मंदिरों के अभिलेखों में भूमि-दान का उल्लेख किस प्रकार की जानकारी दे सकता है?","o":["केवल शासक की आयु","केवल युद्ध में हथियारों की संख्या","राजस्व-अधिकार, दान की शर्तें, धार्मिक संस्थाएँ और स्थानीय प्रशासन","केवल मौसम का विवरण"],"a":2,"e":"भूमि-दान अभिलेख धार्मिक संस्थानों के आर्थिक आधार, राजस्व अधिकार और स्थानीय प्रशासन के संकेत देते हैं।"},{"q":"किसी मंदिर के अभिलेख में उल्लिखित तिथि को आधुनिक कैलेंडर में बदलते समय कौन-सी समस्या संभव है?","o":["हर कालगणना एक जैसी होती है","मध्यकाल में कोई तिथि नहीं लिखी जाती थी","केवल भाषा बदलती है, गणना नहीं","युग, संवत, चंद्र-सौर गणना और तिथि-परिवर्तन का मिलान करना पड़ सकता है"],"a":3,"e":"ऐतिहासिक तिथियों के रूपांतरण में संवत, मास-पक्ष और चंद्र-सौर गणना का सही मिलान आवश्यक है।"},{"q":"कलचुरि अभिलेखों के अध्ययन में ‘चेदि संवत’ का महत्त्व क्या है?","o":["कुछ कलचुरि अभिलेखों की तिथि-निर्धारण प्रणाली के रूप में उपयोग","यह केवल मुगल सिक्कों का नाम है","यह आधुनिक मध्य प्रदेश की जनगणना है","यह बौद्ध परिषद का नाम है"],"a":0,"e":"चेदि संवत कलचुरि कालक्रम के पुनर्निर्माण में उपयोगी तिथि-प्रणाली है।"},{"q":"त्रिपुरी के कलचुरियों की राजधानी का स्थान वर्तमान किस क्षेत्र से संबंधित है?","o":["उज्जैन के निकट","जबलपुर के निकट तेवर/त्रिपुरी क्षेत्र","इंदौर के पुराने नगर केंद्र","बुरहानपुर के समुद्री तट"],"a":1,"e":"त्रिपुरी को वर्तमान जबलपुर के निकट तेवर क्षेत्र से जोड़ा जाता है।"},{"q":"कलचुरि और परमार राजनीतिक इतिहास की तुलना में कौन-सा दृष्टिकोण उचित है?","o":["दोनों एक ही राजवंश थे","उनके बीच कभी संघर्ष या संपर्क नहीं हुआ","वंशावली, अभिलेख, क्षेत्रीय नियंत्रण और समयानुक्रम का तुलनात्मक परीक्षण","दोनों केवल लोककथाओं में मिलते हैं"],"a":2,"e":"दोनों राजवंशों के संबंधों को समझने के लिए अभिलेखीय कालक्रम और क्षेत्रीय सत्ता-संबंधों का अध्ययन आवश्यक है।"},{"q":"मध्यकालीन मध्य भारत में मंदिर-निर्माण को केवल धार्मिक आस्था का परिणाम मानने से क्या छूट सकता है?","o":["पत्थर की उपलब्धता","स्थापत्य की तकनीक","मौसम का प्रभाव","राजकीय वैधता, दान-संरचना, कारीगर नेटवर्क और आर्थिक संसाधन"],"a":3,"e":"मंदिर निर्माण धार्मिकता के साथ सत्ता-प्रदर्शन, संसाधन-संगठन और स्थानीय अर्थव्यवस्था से भी जुड़ा था।"},{"q":"साँची के स्तूपों की विभिन्न निर्माण-परतों का अध्ययन क्यों महत्त्वपूर्ण है?","o":["वे अलग-अलग कालों में संरक्षण, विस्तार और धार्मिक उपयोग के बदलाव दिखाते हैं","सभी भाग एक ही शासक ने एक ही समय में बनाए","साँची में केवल आधुनिक संरचनाएँ हैं","स्तूपों का काल निर्धारण नहीं किया जा सकता"],"a":0,"e":"साँची में निर्माण और परिवर्धन की परतें बौद्ध स्थापत्य के दीर्घकालीन विकास को दर्शाती हैं।"},{"q":"भरहुत की रेलिंग और तोरणों पर अंकित कथात्मक दृश्य किस शोध-प्रश्न के लिए विशेष उपयोगी हैं?","o":["केवल आधुनिक राजनीति","बौद्ध आख्यानों, दानदाताओं और प्रारंभिक कला-भाषा के अध्ययन","केवल मध्यकालीन फारसी साहित्य","केवल मराठा प्रशासन"],"a":1,"e":"भरहुत की मूर्तिकला बौद्ध कथाओं, दान-परंपरा और प्रारंभिक भारतीय कला की समझ देती है।"},{"q":"उदयगिरि की गुफाओं के गुप्तकालीन संदर्भ में वराह प्रतिमा का राजनीतिक अर्थ किस रूप में व्याख्यायित किया गया है?","o":["केवल कृषि उपकरण का चित्रण","मुगल दरबारी कला","राजकीय संरक्षण, वैष्णव प्रतीकवाद और ब्रह्मांडीय व्यवस्था के दावे से","बौद्ध संघ की स्थापना से"],"a":2,"e":"उदयगिरि का वराह रूप धार्मिक प्रतीकवाद के साथ गुप्तकालीन राजकीय वैधता से भी जोड़ा जाता है।"},{"q":"भीमबेटका के शैलाश्रयों की चित्रकला के अध्ययन में काल निर्धारण की मुख्य चुनौती क्या है?","o":["सभी चित्रों पर लिखित तिथि है","चित्र केवल एक ही काल के हैं","रंगों की पहचान असंभव है","अनेक चित्र-परतें, शैलीगत अंतर और सीमित प्रत्यक्ष तिथियाँ"],"a":3,"e":"भीमबेटका में चित्रों की अनेक परतों और शैलीगत विविधता के कारण काल निर्धारण सावधानी से करना पड़ता है।"},{"q":"आदमगढ़ जैसे मध्य प्रदेश के शैलाश्रय-स्थलों का पुरातात्त्विक महत्त्व किससे जुड़ा है?","o":["प्रागैतिहासिक मानव गतिविधियों और शैलचित्र परंपराओं के साक्ष्य से","केवल मुगल स्थापत्य से","केवल आधुनिक उद्योग से","केवल समुद्री व्यापार से"],"a":0,"e":"आदमगढ़ प्रागैतिहासिक गतिविधियों और शैलचित्रों के अध्ययन में महत्त्वपूर्ण स्थल है।"},{"q":"नर्मदा घाटी के होमिनिन जीवाश्मों के अध्ययन में ‘नर्मदा मानव’ के बारे में सबसे वैज्ञानिक दृष्टिकोण क्या है?","o":["प्रजाति-निर्धारण पर कोई बहस नहीं","जीवाश्म की सीमित सामग्री, संदर्भ और वर्गीकरण संबंधी बहस को ध्यान में रखना","उसे निश्चित रूप से आधुनिक मानव का पूर्ण कंकाल कहना","उसका भूवैज्ञानिक संदर्भ अप्रासंगिक मानना"],"a":1,"e":"नर्मदा से प्राप्त जीवाश्मों के वर्गीकरण और व्याख्या पर वैज्ञानिक चर्चा रही है; निष्कर्ष उपलब्ध सामग्री की सीमाओं के अनुरूप होने चाहिए।"},{"q":"मध्य प्रदेश के ताम्रपाषाणिक स्थलों के अध्ययन में मालवा संस्कृति की पहचान किस साक्ष्य-संयोजन से अधिक मजबूत होती है?","o":["केवल एक प्रकार के मनके","केवल लोककथा","मृद्भांड, आवास-प्रतिरूप, कृषि-पशुपालन और पुरातात्त्विक संदर्भ","केवल मध्यकालीन शिलालेख"],"a":2,"e":"पुरातात्त्विक संस्कृति की पहचान अनेक प्रकार के साक्ष्यों के संयुक्त अध्ययन से होती है।"},{"q":"नवदाटोली का पुरातात्त्विक महत्त्व किससे जुड़ा है?","o":["केवल गुप्तकालीन विश्वविद्यालय","केवल मराठा किला","केवल आधुनिक औद्योगिक नगर","नर्मदा घाटी में मालवा ताम्रपाषाणिक बस्ती के अध्ययन से"],"a":3,"e":"नवदाटोली नर्मदा घाटी का प्रमुख ताम्रपाषाणिक स्थल है और मालवा संस्कृति के अध्ययन में उपयोगी है।"},{"q":"एरण के अभिलेखों का ऐतिहासिक महत्त्व किस कारण विशेष है?","o":["वे गुप्तकालीन राजनीतिक इतिहास और कुछ विशिष्ट अभिलेखीय साक्ष्यों के लिए महत्त्वपूर्ण हैं","वे केवल आधुनिक जनगणना हैं","वे केवल समुद्री मार्गों का विवरण हैं","उनमें कोई ऐतिहासिक जानकारी नहीं"],"a":0,"e":"एरण के अभिलेख गुप्तकालीन इतिहास, शासकीय उपस्थिति और सामाजिक-धार्मिक गतिविधियों के अध्ययन में महत्त्वपूर्ण हैं।"},{"q":"सती-स्तंभ या स्मारक अभिलेखों को सामाजिक इतिहास के स्रोत के रूप में उपयोग करते समय क्या आवश्यक है?","o":["उन्हें हर समुदाय की सामान्य प्रथा का पूर्ण प्रमाण मानना","स्थानीय संदर्भ, तिथि, स्मारक की भाषा और अन्य स्रोतों से तुलना","केवल वर्तमान परंपरा के आधार पर अर्थ निकालना","उन्हें बिना अध्ययन के नष्ट कर देना"],"a":1,"e":"स्मारक अभिलेख विशिष्ट घटनाओं और स्मृति-प्रथाओं का साक्ष्य हैं; उनसे पूरे समाज के बारे में सामान्यीकरण सावधानी से करना चाहिए।"},{"q":"मध्य प्रदेश के सिक्कों के अध्ययन में मुद्रा-भार और धातु-संरचना क्यों महत्त्वपूर्ण हैं?","o":["वे केवल आधुनिक संग्रहालय की सजावट हैं","उनसे किसी प्रकार का निष्कर्ष नहीं निकलता","आर्थिक नेटवर्क, प्रचलन, राजनीतिक अधिकार और कालक्रम पर संकेत मिल सकते हैं","वे केवल धार्मिक कथाएँ बताते हैं"],"a":2,"e":"सिक्कों का भार, धातु और वितरण अर्थव्यवस्था तथा राजनीतिक अधिकार के अध्ययन में सहायक हैं।"},{"q":"किसी पुरातात्त्विक स्थल पर सिक्के और मिट्टी के बर्तन अलग-अलग कालों के हों तो सबसे उचित निष्कर्ष क्या है?","o":["पूरा स्थल एक ही काल का है","सबसे नया सिक्का हर वस्तु की तारीख तय करता है","सभी वस्तुएँ नकली हैं","स्तरीकरण और संदर्भ की जाँच किए बिना सभी वस्तुओं को एक ही काल में नहीं रखना चाहिए"],"a":3,"e":"मिश्रित सामग्री पुनः उपयोग, बाद की गतिविधि या संदर्भ के बिगड़ने का संकेत हो सकती है; स्तरीकरण महत्त्वपूर्ण है।"},{"q":"मध्यकालीन अभिलेख में ‘महामंडलेश्वर’ जैसी उपाधि का अर्थ निकालते समय कौन-सी सावधानी जरूरी है?","o":["उपाधि का प्रयोग समय और क्षेत्र के अनुसार बदल सकता है; इसे स्थायी समान पद न मानें","हर जगह इसका अर्थ आधुनिक राज्यपाल है","यह केवल धार्मिक संन्यासी की उपाधि है","इसका सत्ता से कोई संबंध नहीं"],"a":0,"e":"ऐसी उपाधियों का अर्थ काल, क्षेत्र और राजनीतिक संदर्भ के अनुसार बदल सकता है।"},{"q":"मध्य प्रदेश के मध्यकालीन इतिहास में स्थानीय सामंतों की भूमिका का अध्ययन किससे अधिक स्पष्ट होगा?","o":["केवल आधुनिक पर्यटन पुस्तिका से","भूमि-दान, सैन्य सहायता, उपाधियों और अधीनता-संबंधों वाले अभिलेखों से","केवल लोकगीतों से, अन्य स्रोतों के बिना","केवल जलवायु आँकड़ों से"],"a":1,"e":"स्थानीय सामंतों की स्थिति अभिलेखों, भूमि-अधिकारों और सैन्य-राजनीतिक संबंधों से समझी जा सकती है।"},{"q":"बाघ गुफाओं के भित्तिचित्रों की तुलना अजंता से करते समय कौन-सा तरीका उपयुक्त है?","o":["दोनों को एक ही कार्यशाला का प्रमाण मानना","बाघ को मध्य प्रदेश के बाहर रखना","शैली, विषय, तकनीक और संरक्षण-अवस्था में समानता-अंतर की तुलना करना","सभी चित्रों को आधुनिक प्रतिलिपि मानना"],"a":2,"e":"बाघ और अजंता की तुलना से चित्रकला की शैलीगत विविधता और क्षेत्रीय परंपराओं को समझा जा सकता है।"},{"q":"बाघ गुफाओं के चित्रों के संरक्षण में सबसे बड़ी व्यावहारिक चुनौती किससे जुड़ सकती है?","o":["समुद्री लवणता","ध्रुवीय बर्फ","ज्वालामुखी विस्फोट","नमी, परतों का क्षरण और चित्रित सतह की संवेदनशीलता"],"a":3,"e":"भित्तिचित्रों का संरक्षण नमी, सतह के क्षरण और पर्यावरणीय बदलावों से प्रभावित होता है।"},{"q":"मध्य प्रदेश के लोकनाट्य और लोकसंगीत को इतिहास के स्रोत के रूप में उपयोग करने में कौन-सा दृष्टिकोण सही है?","o":["प्रदर्शन-परंपरा, प्रसंग, बदलाव और अन्य स्रोतों के साथ उनका अध्ययन","हर गीत को घटना का शाब्दिक प्रत्यक्षदर्शी विवरण मानना","मौखिक परंपरा को इतिहास से बाहर रखना","गीत के वर्तमान रूप को अपरिवर्तित प्राचीन रूप मानना"],"a":0,"e":"लोक-प्रदर्शन सामूहिक स्मृति और सांस्कृतिक इतिहास के स्रोत हैं, लेकिन समय के साथ उनमें बदलाव भी आते हैं।"},{"q":"मध्य प्रदेश की गोंड चित्रकला की समकालीन लोकप्रियता का अध्ययन किस बात को उजागर कर सकता है?","o":["कला पर बाजार का कोई प्रभाव नहीं","परंपरा, कलाकार की व्यक्तिगत शैली, बाजार और सांस्कृतिक प्रतिनिधित्व के बदलते संबंध","सभी कलाकार एक ही चित्र बनाते हैं","चित्रकला केवल राजदरबार तक सीमित थी"],"a":1,"e":"समकालीन आदिवासी कला में परंपरा और नवाचार के साथ बाजार तथा प्रतिनिधित्व के प्रश्न भी महत्त्वपूर्ण हैं।"},{"q":"मालवी, बुंदेली, बघेली और निमाड़ी जैसी भाषाई परंपराओं के ऐतिहासिक अध्ययन में कौन-सा साक्ष्य-संयोजन उपयोगी है?","o":["केवल आधुनिक राजनीतिक सीमाएँ","केवल शासकों की वंशावली","भाषाई विशेषताएँ, लोकसाहित्य, पांडुलिपियाँ और ऐतिहासिक संपर्क क्षेत्र","केवल पुरातात्त्विक सिक्के"],"a":2,"e":"भाषाई इतिहास में बोली-विशेषताएँ, मौखिक/लिखित साहित्य और संपर्क-क्षेत्रों का संयुक्त अध्ययन उपयोगी है।"},{"q":"मध्य प्रदेश के धार्मिक स्थलों पर विभिन्न कालों में बने निर्माणों का सह-अस्तित्व किस अवधारणा को समझने में मदद करता है?","o":["हर काल में एक ही धर्म था","सभी निर्माण एक साथ बने","ऐतिहासिक बदलाव नहीं हुआ","स्थल की बहुस्तरीयता, पुनः उपयोग और बदलती संरक्षक परंपराएँ"],"a":3,"e":"कई स्थलों में अलग-अलग कालों के निर्माण और उपयोग एक ही स्थान के बहुस्तरीय इतिहास को दिखाते हैं।"},{"q":"किसी मध्यकालीन ग्रंथ में किसी शासक की प्रशंसा को ऐतिहासिक तथ्य के रूप में पढ़ते समय क्या करना चाहिए?","o":["प्रशस्ति के उद्देश्य, अतिशयोक्ति और स्वतंत्र साक्ष्यों की जाँच","सभी दावों को अक्षरशः सत्य मानना","ग्रंथ को पूरी तरह अनुपयोगी मानना","केवल आधुनिक कथा से तुलना करना"],"a":0,"e":"प्रशस्तियाँ राजनीतिक वैधता और आदर्शीकृत छवि गढ़ सकती हैं; फिर भी अन्य स्रोतों के साथ उपयोगी होती हैं।"},{"q":"परमारकालीन जल-संरचनाओं और तालाबों के अध्ययन से कौन-सा व्यापक निष्कर्ष निकालने में मदद मिल सकती है?","o":["राजनीति का जल से कोई संबंध नहीं","राजकीय निर्माण, जल-प्रबंधन, कृषि और धार्मिक दान के अंतर्संबंध","सभी तालाब प्राकृतिक झीलें थे","जल-संरचनाओं से अर्थव्यवस्था नहीं समझी जा सकती"],"a":1,"e":"जल-संरचनाएँ राज्य की संसाधन-संगठन क्षमता, कृषि और धार्मिक/सामुदायिक गतिविधियों से जुड़ी थीं।"},{"q":"मध्य प्रदेश में ऐतिहासिक मार्गों के पुनर्निर्माण के लिए कौन-सा संयोजन सबसे उपयोगी है?","o":["केवल आधुनिक राजमार्ग मानचित्र","केवल एक लोककथा","पुरातात्त्विक स्थल, अभिलेख, भू-आकृति और ऐतिहासिक यात्रा-विवरण","केवल वर्तमान जिला सीमाएँ"],"a":2,"e":"मार्गों का पुनर्निर्माण अनेक स्वतंत्र साक्ष्यों और भूगोल के तुलनात्मक अध्ययन से बेहतर होता है।"},{"q":"ऐतिहासिक स्थल पर ‘मूल’ और ‘पुनर्निर्मित’ हिस्सों के बीच भेद करना क्यों आवश्यक है?","o":["क्योंकि पुनर्निर्माण हमेशा गलत होता है","क्योंकि मूल हिस्सा हमेशा नया होता है","क्योंकि संरक्षण का कोई दस्तावेज नहीं होता","प्रामाणिकता, संरक्षण-निर्णय और ऐतिहासिक व्याख्या को सही ढंग से समझने के लिए"],"a":3,"e":"मूल सामग्री और आधुनिक पुनर्निर्माण का भेद स्थल की प्रामाणिकता तथा संरक्षण इतिहास समझने के लिए आवश्यक है।"},{"q":"मध्यकालीन मध्य भारत में व्यापारिक नगरों के अध्ययन में शिल्प-उत्पादन के प्रमाण क्यों महत्त्वपूर्ण हैं?","o":["वे स्थानीय उत्पादन, श्रम-विभाजन और क्षेत्रीय बाजारों के संकेत देते हैं","वे केवल धार्मिक विश्वास बताते हैं","उनका व्यापार से संबंध नहीं","वे केवल आधुनिक उद्योगों के प्रमाण हैं"],"a":0,"e":"शिल्प-उत्पादन के अवशेष और उल्लेख स्थानीय अर्थव्यवस्था तथा व्यापारिक नेटवर्क के अध्ययन में मदद करते हैं।"},{"q":"किसी ऐतिहासिक घटना के लिए दो अभिलेखों में अलग-अलग विवरण हों तो उचित पद्धति क्या है?","o":["एक को बिना कारण सही चुनना","तिथि, लेखक, उद्देश्य, भौगोलिक संदर्भ और स्वतंत्र साक्ष्यों का परीक्षण","दोनों को तुरंत नकली घोषित करना","केवल लोकप्रिय वेबसाइट का अनुसरण करना"],"a":1,"e":"विरोधी स्रोतों का समाधान उनके संदर्भ और स्वतंत्र पुष्टि की तुलना से किया जाता है।"},{"q":"मध्य प्रदेश के विरासत स्थलों पर पर्यटन के प्रभाव का इतिहास-आधारित मूल्यांकन किस संतुलन पर ध्यान देगा?","o":["केवल टिकट आय","केवल सोशल मीडिया लोकप्रियता","आर्थिक लाभ, स्थानीय समुदाय, संरक्षण दबाव और व्याख्या की गुणवत्ता","केवल पार्किंग सुविधा"],"a":2,"e":"विरासत पर्यटन में आय के साथ संरक्षण, समुदायों के हित और स्थल की व्याख्या भी महत्त्वपूर्ण हैं।"},{"q":"‘सांस्कृतिक निरंतरता’ की अवधारणा का उपयोग करते समय इतिहासकार को किससे बचना चाहिए?","o":["स्थानीय परंपराओं को दर्ज करने से","विभिन्न कालों की तुलना करने से","स्रोतों की आलोचना करने से","बिना पर्याप्त साक्ष्य के यह मान लेना कि कोई परंपरा सदियों से बिल्कुल अपरिवर्तित रही"],"a":3,"e":"सांस्कृतिक रूपों में निरंतरता के साथ परिवर्तन भी होते हैं; अपरिवर्तित परंपरा का दावा साक्ष्य से सिद्ध करना पड़ता है।"},{"q":"मध्य प्रदेश के ऐतिहासिक संग्रहालयों में वस्तु के साथ उसकी उत्खनन-परत और प्राप्ति-स्थान दर्ज करना क्यों जरूरी है?","o":["वस्तु का संदर्भ खोने पर उसकी तारीख, उपयोग और सांस्कृतिक अर्थ का अनुमान कमजोर हो जाता है","क्योंकि हर वस्तु केवल सजावट है","क्योंकि स्थान का पुरातत्त्व से संबंध नहीं","क्योंकि सभी वस्तुएँ बाजार से खरीदी जाती हैं"],"a":0,"e":"पुरातात्त्विक वस्तु का संदर्भ और प्राप्ति-स्थान उसके अर्थ, कालक्रम और उपयोग की व्याख्या के लिए केंद्रीय हैं।"},{"q":"मध्यकालीन मध्य भारत के इतिहास में फारसी इतिहास-ग्रंथों और स्थानीय अभिलेखों को साथ पढ़ने का प्रमुख लाभ क्या है?","o":["दोनों हमेशा एक ही बात कहते हैं","दरबारी राजनीतिक विवरण को स्थानीय दान, प्रशासन और स्थल-संबंधी साक्ष्यों से मिलाकर जाँचा जा सकता है","स्थानीय अभिलेख केवल आधुनिक हैं","फारसी ग्रंथों में इतिहास नहीं मिलता"],"a":1,"e":"विभिन्न प्रकार के स्रोतों का तुलनात्मक उपयोग राजनीतिक आख्यानों को स्थानीय और अभिलेखीय प्रमाणों से परखने में मदद करता है।"}];
-let submitted=false;
-let remaining=3600;
-let timerId=null;
 
-function renderQuiz(){
- const root=document.getElementById("quiz");
- root.innerHTML="";
- questions.forEach((q,i)=>{
-  const card=document.createElement("section");
-  card.className="question";
-  card.id="qcard"+i;
-  let html=`<div class="qtitle">Q${i+1}. ${q.q}</div>`;
-  q.o.forEach((option,j)=>{
-   html+=`<label class="option" id="opt${i}_${j}">
-    <input type="radio" name="q${i}" value="${j}">
-    <b>${String.fromCharCode(65+j)}.</b> ${option}
-   </label>`;
-  });
-  html+=`<div class="explanation" id="exp${i}">
-   <b>सही उत्तर / Correct Answer:</b> ${String.fromCharCode(65+q.a)}. ${q.o[q.a]}
-   <br><b>व्याख्या / Explanation:</b> ${q.e}
-  </div>`;
-  card.innerHTML=html;
-  root.appendChild(card);
- });
-}
+    <header class="top-header">
+        <div class="portal-brand">
+            <div class="portal-title">MPPSC PRELIMS 2027 PORTAL</div>
+            <div class="portal-subtitle">Unit-1: भारत का इतिहास एवं भारतीय ज्ञान परंपरा | Mock Test - 17 (50 High-Probability MCQs)</div>
+        </div>
+        <div class="header-controls">
+            <div class="timer-box" id="timerDisplay">समय: 60:00</div>
+            <button class="btn btn-back" onclick="window.history.back()">← Back</button>
+            <button class="btn btn-reset" onclick="resetTest()">Reset Test</button>
+            <button class="btn btn-print" onclick="window.print()">Print / PDF</button>
+            <button class="btn btn-submit" id="submitBtn" onclick="submitTest()">Submit Test</button>
+        </div>
+    </header>
 
-function submitTest(auto=false){
- if(submitted)return;
- submitted=true;
- clearInterval(timerId);
- let correct=0,attempted=0;
- questions.forEach((q,i)=>{
-  const selected=document.querySelector(`input[name="q${i}"]:checked`);
-  if(selected)attempted++;
-  if(selected && Number(selected.value)===q.a)correct++;
-  q.o.forEach((_,j)=>{
-   const label=document.getElementById(`opt${i}_${j}`);
-   const input=label.querySelector("input");
-   input.disabled=true;
-   if(j===q.a)label.classList.add("correct");
-   if(selected && Number(selected.value)===j && j!==q.a)label.classList.add("wrong");
-  });
-  document.getElementById("exp"+i).style.display="block";
- });
- const wrong=attempted-correct;
- const unanswered=questions.length-attempted;
- const result=document.getElementById("result");
- result.style.display="block";
- result.innerHTML=`
-  <h2>${auto?"समय समाप्त / Time Up":"टेस्ट परिणाम / Test Result"}</h2>
-  <div class="score">${correct} / ${questions.length}</div>
-  <p><b>सही उत्तर / Correct:</b> ${correct}</p>
-  <p><b>गलत उत्तर / Wrong:</b> ${wrong}</p>
-  <p><b>अनुत्तरित / Unanswered:</b> ${unanswered}</p>
-  <p><b>प्रतिशत / Percentage:</b> ${(correct/questions.length*100).toFixed(2)}%</p>
-  <p>हरे रंग में सही उत्तर और लाल रंग में गलत चुना गया उत्तर दिखाया गया है। सभी व्याख्याएँ प्रश्नों के नीचे हैं।</p>`;
- document.getElementById("submitTop").disabled=true;
- document.getElementById("submitBottom").disabled=true;
- result.scrollIntoView({behavior:"smooth",block:"start"});
-}
-function startTimer(){
- timerId=setInterval(()=>{
-  if(submitted)return;
-  remaining--;
-  const m=Math.floor(remaining/60),s=remaining%60;
-  document.getElementById("time").textContent=String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
-  if(remaining<=0)submitTest(true);
- },1000);
-}
-function goBack(){
- if(history.length>1)history.back();
- else location.href="../../../index.html";
-}
-renderQuiz();
-startTimer();
-</script>
+    <div class="marking-bar">
+        <span>कुल प्रश्न: 50 | अधिकतम अंक: 100 | समय अवधि: 60 मिनट</span>
+        <span>अंकन योजना: सही उत्तर +2.00 अंक | गलत उत्तर -0.66 अंक (1/3 Negative Marking)</span>
+    </div>
+
+    <div class="scorecard-panel" id="scorecardPanel">
+        <h2 style="color:#14532d; font-size:1.3rem;">परीक्षा परिणाम एवं स्कोरकार्ड (MPPSC Prelims 2027 - Unit 1 Test 17)</h2>
+        <div class="scorecard-grid">
+            <div class="stat-card">
+                <div>कुल प्राप्तांक (Net Score)</div>
+                <div class="stat-val" id="netScore" style="color:#1e3a8a;">0.00 / 100</div>
+            </div>
+            <div class="stat-card">
+                <div>सही उत्तर (+2.00)</div>
+                <div class="stat-val" id="correctCount" style="color:#16a34a;">0</div>
+            </div>
+            <div class="stat-card">
+                <div>गलत उत्तर (-0.66)</div>
+                <div class="stat-val" id="wrongCount" style="color:#dc2626;">0</div>
+            </div>
+            <div class="stat-card">
+                <div>अनुत्तरित (Unattempted)</div>
+                <div class="stat-val" id="unattemptedCount" style="color:#64748b;">50</div>
+            </div>
+            <div class="stat-card">
+                <div>सटीकता (Accuracy)</div>
+                <div class="stat-val" id="accuracyVal" style="color:#d97706;">0%</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="main-container">
+        <div class="questions-column" id="questionsContainer"></div>
+
+        <aside class="palette-column">
+            <div class="palette-title">
+                <span>Question Palette</span>
+                <span id="attemptedCounter">0 / 50</span>
+            </div>
+            <div class="palette-grid" id="paletteGrid"></div>
+            <div class="legend-box">
+                <div class="legend-item"><span class="dot" style="background:#2563eb;"></span> उत्तर दिया गया (Answered)</div>
+                <div class="legend-item"><span class="dot" style="background:#f8fafc; border:1px solid #cbd5e1;"></span> अनुत्तरित (Not Answered)</div>
+                <div class="legend-item"><span class="dot" style="background:#16a34a;"></span> सही उत्तर (Submit के बाद)</div>
+                <div class="legend-item"><span class="dot" style="background:#dc2626;"></span> गलत उत्तर (Submit के बाद)</div>
+            </div>
+            <button class="btn btn-submit" style="width:100%; margin-top:14px;" onclick="submitTest()">Submit Final Test</button>
+        </aside>
+    </div>
+
+    <script>
+        const quizData = [{"q": "भारतीय ज्ञान परंपरा के अंतर्गत 'ब्राह्मण ग्रंथों' और उनके संबंधित वेदों के युग्मों में से कौन-सा सही सुमेलित नहीं है?", "opts": ["ऐतरेय एवं कौषीतकि – ऋग्वेद", "शतपथ एवं तैत्तिरीय – यजुर्वेद", "ताण्ड्य (पंचविंश) एवं जैमिनीय – सामवेद", "गोपथ ब्राह्मण – सामवेद"], "ans": 3, "exp": "'गोपथ ब्राह्मण' एकमात्र ब्राह्मण ग्रंथ है जो 'अथर्ववेद' से संबंधित है, न कि सामवेद से। शेष तीनों युग्म पूर्णतः सही सुमेलित हैं; 'शतपथ ब्राह्मण' सभी ब्राह्मण ग्रंथों में सबसे प्राचीन एवं विशाल है।"}, {"q": "प्राचीन भारतीय न्याय एवं वैशेषिक परंपरा के अनुसार सृष्टि के पंचमहाभूतों (पृथ्वी, जल, तेज, वायु, आकाश) में से किस महाभूत को 'परमाणु-रहित, नित्य और विभु' माना गया है?", "opts": ["पृथ्वी", "जल", "वायु", "आकाश"], "ans": 3, "exp": "वैशेषिक दर्शन के अनुसार पृथ्वी, जल, तेज और वायु परमाणु से निर्मित हैं (अतः अनित्य और मूर्त हैं), जबकि 'आकाश' का कोई परमाणु नहीं होता—यह एक, नित्य और सर्वव्यापी (विभु) द्रव्य है, जिसका गुण 'शब्द' है।"}, {"q": "सिंधु घाटी सभ्यता के किस पुरास्थल से 'कब्रिस्तान R-37' (Cemetery R-37) तथा 'अन्नागारों (Granaries) की दो कतारों' के साक्ष्य प्राप्त हुए हैं?", "opts": ["हड़प्पा", "मोहनजोदड़ो", "राखीगढ़ी", "लोथल"], "ans": 0, "exp": "पाकिस्तान के पंजाब प्रांत में रावी नदी के बाएँ तट पर स्थित 'हड़प्पा' (उत्खननकर्ता: दयाराम साहनी, 1921) के दुर्ग के उत्तर में 6-6 की दो पंक्तियों में 12 अन्नागार तथा दक्षिण में सामान्य निवासियों का कब्रिस्तान 'R-37' मिला है।"}, {"q": "वैदिक काल में प्रचलित 'गायत्री मंत्र' किस देवता को समर्पित है और यह ऋग्वेद के किस मंडल में संकलित है?", "opts": ["इंद्र देवता; प्रथम मंडल", "सवितृ (सूर्य) देवता; तृतीय मंडल", "अग्नि देवता; सप्तम मंडल", "वरुण देवता; नवम मंडल"], "ans": 1, "exp": "विश्वामित्र द्वारा रचित प्रसिद्ध गायत्री मंत्र ('ॐ भूर्भुवः स्वः...') प्रकाश एवं प्रेरणा के देवता 'सवितृ' (सूर्य) को समर्पित है और यह ऋग्वेद के तृतीय मंडल में संकलित है।"}, {"q": "जैन दर्शन के अनुसार जीव को मोक्ष प्राप्त होने से पूर्व क्रमिक रूप से प्राप्त होने वाले 'पाँच ज्ञान' (मति, श्रुत, अवधि, मनःपर्याय, केवल) में 'मनःपर्याय ज्ञान' से क्या आशय है?", "opts": ["इंद्रियों और मन के माध्यम से होने वाला सामान्य ज्ञान", "अन्य व्यक्तियों के मन की बातों को जान लेने वाला अलौकिक ज्ञान", "शास्त्रों के अध्ययन से प्राप्त ज्ञान", "देश-काल की सीमा से परे दूरस्थ वस्तुओं का ज्ञान"], "ans": 1, "exp": "जैन ज्ञानमीमांसा में पाँच ज्ञान हैं: 1. मति (इंद्रियजन्य), 2. श्रुत (शास्त्रजन्य), 3. अवधि (दूरस्थ रूपी पदार्थों का अतींद्रिय ज्ञान), 4. मनःपर्याय (दूसरे के मन की स्थिति जानने वाला ज्ञान) तथा 5. केवल (सर्वज्ञता/पूर्ण ज्ञान)।"}, {"q": "बौद्ध धर्म के किस ग्रंथ को 'प्रारंभिक बौद्ध धर्म का विश्वकोश' (Encyclopedia of Early Buddhism) कहा जाता है, जिसकी रचना आचार्य बुद्धघोष ने 5वीं शताब्दी ईस्वी में पाली भाषा में की थी?", "opts": ["विसुद्धिमग्ग (विशुद्धिमार्ग)", "अभिधम्मकोश", "ललितविस्तर", "महावस्तु"], "ans": 0, "exp": "आचार्य बुद्धघोष द्वारा रचित 'विसुद्धिमग्ग' (विशुद्धिमार्ग) थेरवाद बौद्ध धर्म का सबसे प्रामाणिक सार-ग्रंथ है, जिसमें शील, समाधि और प्रज्ञा के माध्यम से निर्वाण प्राप्ति का मार्ग समझाया गया है।"}, {"q": "मगध साम्राज्य के किस शासक ने 'पाटलिपुत्र' (गंगा और सोन नदियों के संगम पर) को सर्वप्रथम अपनी स्थायी राजधानी बनाया था?", "opts": ["बिम्बिसार", "अजातशत्रु", "उदायिन (उदयभद्र)", "शिशुनाग"], "ans": 2, "exp": "अजातशत्रु ने गंगा-सोन संगम पर 'पाटलिग्राम' में एक सैन्य दुर्ग बनवाया था, किंतु उसके पुत्र और उत्तराधिकारी 'उदायिन' ने राजगृह (गिरिव्रज) के स्थान पर पाटलिपुत्र (कुसुमपुर) नगर की स्थापना कर उसे मगध की राजधानी बनाया।"}, {"q": "मौर्य प्रशासन में 'पण्याध्यक्ष' (Panyadhyaksha) और 'पौतवाध्यक्ष' (Pautavadhyaksha) नामक अधिकारियों के प्रमुख कर्तव्य क्रमशः क्या थे?", "opts": ["वाणिज्य-व्यापार एवं राजकीय वस्तुओं की बिक्री का नियंत्रक; माप-तौल के बाटों का निरीक्षक", "वन विभाग प्रमुख; नौसेना अध्यक्ष", "कारागार अधीक्षक; खान नियंत्रक", "गुप्तचर प्रमुख; कृषि अधीक्षक"], "ans": 0, "exp": "कौटिल्य के अर्थशास्त्र के 27 अध्यक्षों में 'पण्याध्यक्ष' वाणिज्य और बाजार में वस्तुओं के मूल्य व विक्रय का नियंत्रक था, जबकि 'पौतवाध्यक्ष' तराजू और माप-तौल के मानकों की शुद्धता सुनिश्चित करता था।"}, {"q": "सम्राट अशोक के किस अभिलेख में उसने स्वयं को 'मगध का राजा' (पियदस्सी लाजा मागधे) संबोधित किया है तथा बौद्ध संघ, बुद्ध और धम्म (त्रिरत्न) के प्रति अपनी आस्था प्रकट की है?", "opts": ["भाब्रू (बैराट) लघु शिलालेख", "मास्की शिलालेख", "गुर्जरा शिलालेख", "कंधार द्विभाषी अभिलेख"], "ans": 0, "exp": "राजस्थान के जयपुर (विराटनगर) के निकट स्थित भाब्रू (बैराट) शिलालेख में अशोक स्वयं को 'मागध राजा' कहता है, बुद्ध-धम्म-संघ के प्रति निष्ठा व्यक्त करता है और भिक्षुओं को 7 बौद्ध ग्रंथों के पाठ का सुझाव देता है।"}, {"q": "प्राचीन भारत में 'अष्टांग आयुर्वेद' के अंतर्गत चिकित्सा शास्त्र की आठ शाखाओं में 'अगदतंत्र' (Agadatantra) का संबंध किस चिकित्सा से है?", "opts": ["विष विज्ञान (Toxicology — सर्पदंश, विषाक्त भोजन आदि की चिकित्सा)", "बाल रोग चिकित्सा (कौमारभृत्य)", "नेत्र एवं शिरो रोग चिकित्सा (शालाक्य तंत्र)", "रसायन एवं वाजीकरण चिकित्सा"], "ans": 0, "exp": "अष्टांग आयुर्वेद की आठ शाखाएँ हैं: 1. कायचिकित्सा, 2. शल्यतंत्र, 3. शालाक्यतंत्र (गले से ऊपर के रोग), 4. कौमारभृत्य (बाल रोग), 5. अगदतंत्र (विष चिकित्सा/Toxicology), 6. भूतविद्या, 7. रसायन तथा 8. वाजीकरण।"}, {"q": "गुप्त शासक चंद्रगुप्त प्रथम ने किस वर्ष 'गुप्त संवत्' (Gupta Era) की शुरुआत की, जो उनके राज्यारोहण का प्रतीक था?", "opts": ["78 ईस्वी", "319–320 ईस्वी", "57 ईसा पूर्व", "606 ईस्वी"], "ans": 1, "exp": "लिच्छवि राजकुमारी कुमारदेवी से विवाह कर 'महाराजाधिराज' की उपाधि धारण करने वाले चंद्रगुप्त प्रथम ने 319–320 ईस्वी में 'गुप्त संवत्' प्रारंभ किया। (57 ई.पू. विक्रम संवत्, 78 ई. शक संवत्, 606 ई. हर्ष संवत्)।"}, {"q": "गुप्त काल की प्रशासनिक इकाइयों का ऊपर से नीचे (अवरोही) सही क्रम क्या है?", "opts": ["भुक्ति (प्रांत) → विषय (जिला) → वीथी → ग्राम", "विषय → भुक्ति → मंडल → ग्राम", "मंडलम → वलनाडु → भुक्ति → ग्राम", "आहार → भुक्ति → विषय → ग्राम"], "ans": 0, "exp": "गुप्त साम्राज्य प्रांतों में बंटा था जिन्हें 'भुक्ति' या 'देश' कहा जाता था (प्रमुख: उपरिक)। भुक्ति का विभाजन 'विषय' (जिला, प्रमुख: विषयपति) में, विषय का 'वीथी' में तथा सबसे छोटी इकाई 'ग्राम' (प्रमुख: ग्रामिक) थी।"}, {"q": "दक्षिण भारत के चोल शासकों के संदर्भ में किस शासक ने संपूर्ण श्रीलंका (सिंहल द्वीप) पर विजय प्राप्त कर उसे चोल साम्राज्य का एक प्रांत ('मुम्मुडिचोलमंडलम') बनाया और राजा महिंद पंचम को बंदी बनाया?", "opts": ["राजराज प्रथम", "राजेंद्र प्रथम", "परान्तक प्रथम", "कुलोतुंग प्रथम"], "ans": 1, "exp": "राजराज प्रथम ने उत्तरी श्रीलंका को जीता था, जबकि उनके पुत्र 'राजेंद्र प्रथम' ने 1017 ई. में संपूर्ण श्रीलंका पर विजय प्राप्त की, सिंहल नरेश महिंद पंचम को बंदी बनाकर चोल देश ले आए और पोलोन्नरुवा को 'जननाथमंगलम' नाम दिया।"}, {"q": "चालुक्य (कल्याणी) शासक विक्रमादित्य षष्ठ के दरबारी कवि 'बिल्हण' ने किस ऐतिहासिक संस्कृत ग्रंथ की रचना की, जबकि विधिशास्त्री 'विज्ञानेश्वर' ने हिंदू उत्तराधिकार कानून पर प्रसिद्ध टीका 'मिताक्षरा' लिखी?", "opts": ["विक्रमांकदेवचरित", "पृथ्वीराजविजय", "हम्मीरमहाकाव्य", "नवसाहसांकचरित"], "ans": 0, "exp": "कश्मीरी कवि बिल्हण ने चालुक्य नरेश विक्रमादित्य षष्ठ के जीवन पर 'विक्रमांकदेवचरित' की रचना की। इसी दरबार के महान विधिवेत्ता विज्ञानेश्वर ने याज्ञवल्क्य स्मृति पर 'मिताक्षरा' टीका लिखी, जो भारत में पैतृक संपत्ति उत्तराधिकार का आधार बनी।"}, {"q": "दिल्ली सल्तनत में 'कुतुबुद्दीन ऐबक' की मृत्यु 1210 ई. में लाहौर में किस खेल को खेलते समय घोड़े से गिरने के कारण हुई थी?", "opts": ["चौगान (पोलो)", "शतरंज", "तीरंदाजी", "मल्लयुद्ध"], "ans": 0, "exp": "'लाखबख्श' और 'कुरानख्वाँ' के नाम से प्रसिद्ध गुलाम वंश के संस्थापक कुतुबुद्दीन ऐबक की मृत्यु नवंबर 1210 ई. में लाहौर में चौगान (आधुनिक पोलो) खेलते समय घोड़े से गिरकर हुई। उनका मकबरा लाहौर में स्थित है।"}, {"q": "सुल्तान अलाउद्दीन खिलजी ने 'अलाई दरवाजा' (कुव्वत-उल-इस्लाम मस्जिद का दक्षिणी प्रवेश द्वार) का निर्माण दिल्ली में करवाया। इस्लामी स्थापत्य कला में इसका क्या विशेष महत्व है?", "opts": ["इसमें सर्वप्रथम पूर्ण वैज्ञानिक विधि से निर्मित 'सच्चे गुंबद' (True Dome) और घोड़े की नाल के आकार के मेहराब का प्रयोग हुआ", "यह पूर्णतः लकड़ी से निर्मित दरवाजा है", "इसमें संगमरमर का बिल्कुल प्रयोग नहीं हुआ है", "इसे बाबर ने बनवाया था"], "ans": 0, "exp": "1311 ई. में अलाउद्दीन खिलजी द्वारा लाल बलुआ पत्थर और श्वेत संगमरमर से निर्मित 'अलाई दरवाजा' में पहली बार पूर्ण रूप से वैज्ञानिक 'सच्चे गुंबद' और 'हॉर्स-शू आर्च' (घोड़े की नाल जैसे मेहराब) का प्रयोग किया गया।"}, {"q": "सल्तनत काल में 'तारीख-ए-फिरोजशाही' और 'फतवा-ए-जहाँदारी' नामक प्रसिद्ध ऐतिहासिक एवं राजनीतिक ग्रंथों की रचना किस इतिहासकार ने की थी?", "opts": ["जियाउद्दीन बरनी", "अमीर खुसरो", "इसामी", "याह्या बिन अहमद सरहिंदी"], "ans": 0, "exp": "जियाउद्दीन बरनी ने बलबन से लेकर फिरोजशाह तुगलक के शासन के शुरुआती छह वर्षों तक का इतिहास 'तारीख-ए-फिरोजशाही' में लिखा, तथा सल्तनतकालीन राज्य-शासन के आदर्शों पर 'फतवा-ए-जहाँदारी' की रचना की।"}, {"q": "विजयनगर साम्राज्य की मुद्रा प्रणाली में सर्वाधिक प्रसिद्ध स्वर्ण सिक्का कौन-सा था, जिसका वजन लगभग 52 ग्रेन था और जिसे विदेशी यात्रियों ने 'पगोडा' (Pagoda) कहा है?", "opts": ["वराह (Varaha)", "टंका", "जीतल", "मोहर"], "ans": 0, "exp": "विजयनगर साम्राज्य का प्रमुख स्वर्ण सिक्का 'वराह' था (जिस पर भगवान विष्णु के वराह अवतार का अंकन होता था), जिसे यूरोपीय यात्रियों ने 'हूण' या 'पगोडा' कहा। छोटे स्वर्ण सिक्के 'प्रताप' व 'फणम' तथा चाँदी का सिक्का 'तार' कहलाता था।"}, {"q": "सूफी संत 'शेख निजामुद्दीन औलिया' (महबूब-ए-इलाही) के संदर्भ में निम्नलिखित में से कौन-सा कथन सत्य नहीं है?", "opts": ["वे चिश्ती सिलसिले के प्रमुख संत थे और बाबा फरीद (फरीदुद्दीन गंज-ए-शकर) के शिष्य थे", "उन्होंने दिल्ली के सात सुल्तानों का शासन देखा किंतु किसी के दरबार में नहीं गए", "गयासुद्दीन तुगलक के साथ उनके संबंध अत्यंत मधुर थे", "अमीर खुसरो उनके सबसे प्रिय शिष्य थे"], "ans": 2, "exp": "सुल्तान गयासुद्दीन तुगलक और शेख निजामुद्दीन औलिया के संबंध अत्यंत तनावपूर्ण थे। जब बंगाल से लौटते समय तुगलक ने औलिया को दिल्ली छोड़ने की धमकी दी, तो औलिया ने प्रसिद्ध वाक्य कहा—'हुनूज दिल्ली दूर अस्त' (अभी दिल्ली दूर है)।"}, {"q": "मुगल सम्राट अकबर के शासनकाल में 'मनसबदारी व्यवस्था' किस देश की दशमलव सैन्य प्रणाली से प्रेरित थी?", "opts": ["मंगोलिया (चंगेज खान की दशमलव प्रणाली)", "फ्रांस", "पुर्तगाल", "मिस्र"], "ans": 0, "exp": "अकबर द्वारा 1573–74 ई. में प्रारंभ की गई मनसबदारी प्रणाली मध्य एशिया और मंगोल नेता चंगेज खान की दशमलव प्रणाली (10, 100, 1000, 10000 के सैन्य विभाजन) पर आधारित थी।"}, {"q": "मुगल बादशाह शाहजहाँ के चार पुत्रों के मध्य हुए उत्तराधिकार युद्धों का सही कालानुक्रम क्या है?", "opts": ["बहादुरापुर → धरमत → सामूगढ़ → खजुआ → देवराई", "धरमत → सामूगढ़ → बहादुरापुर → देवराई", "सामूगढ़ → धरमत → देवराई → बहादुरापुर", "देवराई → सामूगढ़ → धरमत → खजुआ"], "ans": 0, "exp": "शाहजहाँ के बीमार पड़ने पर लड़े गए उत्तराधिकार युद्धों का सही क्रम है: 1. बहादुरपुर का युद्ध (फरवरी 1658: शाही सेना ने शाहशुजा को हराया), 2. धरमत का युद्ध (अप्रैल 1658: औरंगजेब-मुराद ने जसवंत सिंह को हराया), 3. सामूगढ़ का युद्ध (मई 1658: औरंगजेब ने दारा शिकोह को हराया), 4. खजुआ का युद्ध (जनवरी 1659) तथा 5. देवराई का युद्ध (अप्रैल 1659)।"}, {"q": "मुगल काल में 'दारा शिकोह' (शाहजहाँ के ज्येष्ठ पुत्र) ने 52 उपनिषदों का फारसी भाषा में अनुवाद किस शीर्षक से करवाया था, जिसे उन्होंने 'महान रहस्य' कहा?", "opts": ["सिर्र-ए-अकबर (Sirr-i-Akbar)", "मज्म-उल-बहरीन", "सफीनत-उल-औलिया", "हसनत-उल-आरिफीन"], "ans": 0, "exp": "उदारवादी एवं सूफी विचारधारा वाले दारा शिकोह ने काशी के पंडितों की सहायता से 52 उपनिषदों का फारसी अनुवाद 'सिर्र-ए-अकबर' नाम से किया तथा हिंदू-इस्लामी दर्शन के समन्वय पर 'मज्म-उल-बहरीन' (दो समुद्रों का मिलन) नामक मौलिक ग्रंथ लिखा।"}, {"q": "मराठा साम्राज्य में 'साल्हेर का युद्ध' (1672 ई.) क्यों ऐतिहासिक रूप से महत्वपूर्ण माना जाता है?", "opts": ["यह पहली बार था जब छत्रपति शिवाजी की मराठा सेना ने खुले मैदान (आमने-सामने के युद्ध) में विशाल मुगल सेना को निर्णायक रूप से पराजित किया", "इसमें शिवाजी ने सूरत को पहली बार लूटा", "इसमें संभाजी को बंदी बनाया गया", "इसमें पेशवा बाजीराव ने निजाम को हराया"], "ans": 0, "exp": "1672 ई. के साल्हेर के युद्ध में मराठा सेनापति प्रतापराव गुजर और मोरोपंत पिंगले ने पहली बार गुरिल्ला युद्ध के बजाय खुले मैदान में मुगल सेना को करारी शिकस्त दी, जिससे दक्कन में मराठा शक्ति की धाक जम गई।"}, {"q": "1764 ई. के बक्सर युद्ध के बाद 16 अगस्त 1765 को हुई 'इलाहाबाद की द्वितीय संधि' रॉबर्ट क्लाइव और किस शासक के मध्य संपन्न हुई थी?", "opts": ["अवध के नवाब शुजाउद्दौला", "बंगाल के नवाब मीर कासिम", "मुगल सम्राट शाह आलम द्वितीय", "हैदराबाद के निजाम"], "ans": 0, "exp": "16 अगस्त 1765 को इलाहाबाद की द्वितीय संधि रॉबर्ट क्लाइव और अवध के नवाब शुजाउद्दौला के बीच हुई, जिसके तहत नवाब ने 50 लाख रुपये युद्ध हर्जाना दिया, कड़ा और इलाहाबाद के जिले मुगल सम्राट को सौंपे तथा अवध में कंपनी को कर-मुक्त व्यापार की अनुमति दी।"}, {"q": "1781 ई. में वारेन हेस्टिंग्स द्वारा 'कलकत्ता मदरसा' तथा 1791 ई. में जोनाथन डंकन द्वारा 'बनारस संस्कृत कॉलेज' की स्थापना का मुख्य उद्देश्य क्या था?", "opts": ["भारतीय कानूनों और परंपराओं को समझने हेतु कंपनी के ब्रिटिश न्यायाधीशों की सहायता के लिए हिंदू एवं मुस्लिम शास्त्रों के जानकार तैयार करना", "भारत में अंग्रेजी माध्यम से विज्ञान पढ़ाना", "ईसाई धर्म का प्रचार करना", "सैन्य अधिकारियों को तोपखाना सिखाना"], "ans": 0, "exp": "प्राच्यवादी (Orientalist) नीति के अंतर्गत वारेन हेस्टिंग्स ने मुस्लिम कानून के अध्ययन हेतु 1781 में कलकत्ता मदरसा और ब्रिटिश रेजिडेंट जोनाथन डंकन ने हिंदू विधि एवं दर्शन हेतु 1791 में बनारस में संस्कृत कॉलेज की स्थापना की।"}, {"q": "1824 ई. में बंगाल के 'बैरकपुर छावनी विद्रोह' (Barrackpore Mutiny) का तात्कालिक कारण क्या था, जो 1857 से पूर्व का एक प्रमुख सैन्य विद्रोह था?", "opts": ["47वीं नेटिव इन्फैंट्री के भारतीय सिपाहियों को प्रथम आंग्ल-बर्मा युद्ध में भाग लेने के लिए समुद्र पार (बर्मा) जाने का आदेश देना, जिसे वे धर्म-भ्रष्ट होना मानते थे", "चर्बी वाले कारतूसों का प्रयोग", "पेंशन बंद करना", "सैनिकों की वर्दी बदलना"], "ans": 0, "exp": "नवंबर 1824 में लॉर्ड एमहर्स्ट के कार्यकाल में बैरकपुर की 47वीं रेजिमेंट के हिंदू सिपाहियों ने समुद्र पार बर्मा जाने से मना कर दिया क्योंकि तत्कालीन मान्यताओं में 'काला पानी' (समुद्र यात्रा) पार करना जाति से बहिष्कृत होने का कारण माना जाता था।"}, {"q": "1857 के विद्रोह की असफलता के पश्चात ब्रिटिश सेना के पुनर्गठन के लिए गठित 'पील आयोग' (Peel Commission) की मुख्य सिफारिश क्या थी?", "opts": ["सेना में यूरोपीय सैनिकों का अनुपात बढ़ाना (बंगाल में 1:2 तथा मद्रास-बम्बई में 1:3) और तोपखाना पूर्णतः यूरोपीय सैनिकों के हाथ में रखना", "भारतीय सैनिकों को सेना प्रमुख बनाना", "अवध और बिहार के सैनिकों की भर्ती दोगुनी करना", "सेना को भंग कर देना"], "ans": 0, "exp": "1857 की क्रांति के बाद जोनाथन पील की अध्यक्षता में गठित 'पील आयोग' ने 'फूट डालो और राज करो' की नीति के तहत रेजिमेंटों का गठन जाति, धर्म और क्षेत्र के आधार पर करने तथा तोपखाने पर केवल ब्रिटिश नियंत्रण रखने की सिफारिश की।"}, {"q": "1889 ई. में पंजाब के गुरदासपुर (कादियाँ) में 'अहमदिया आंदोलन' (Ahmadiyya Movement) की स्थापना किसने की थी, जिन्होंने स्वयं को 'मसीह-उल-मौउद' और कृष्ण का अवतार भी घोषित किया?", "opts": ["मिर्जा गुलाम अहमद", "सर सैयद अहमद खान", "मुहम्मद कासिम नानौतवी", "शिबली नोमानी"], "ans": 0, "exp": "मिर्जा गुलाम अहमद ने 1889 ई. में उदारवादी सिद्धांतों पर आधारित अहमदिया आंदोलन शुरू किया, जिसने जिहाद (सशस्त्र धर्मयुद्ध) का विरोध किया और मानव मात्र के प्रति सार्वभौमिक प्रेम व पाश्चात्य शिक्षा का समर्थन किया।"}, {"q": "1902 ई. में स्वामी श्रद्धानंद (मुंशीराम) ने हरिद्वार के निकट कांगड़ी में किस प्रसिद्ध गुरुकुल की स्थापना की थी, जो आर्य समाज के पारंपरिक वैदिक शिक्षा पक्ष का केंद्र बना?", "opts": ["गुरुकुल कांगड़ी विश्वविद्यालय", "दयानंद एंग्लो-वैदिक (DAV) कॉलेज", "शांतिनिकेतन", "काशी विद्यापीठ"], "ans": 0, "exp": "आर्य समाज में शिक्षा के माध्यम को लेकर दो गुट बन गए थे—लाला हंसराज और लाला लाजपत राय ने आधुनिक अंग्रेजी शिक्षा के साथ 'DAV कॉलेज' (लाहौर, 1886) की स्थापना की, जबकि स्वामी श्रद्धानंद ने प्राचीन गुरुकुल पद्धति और संस्कृत-हिंदी माध्यम के लिए 1902 में 'गुरुकुल कांगड़ी' की स्थापना की।"}, {"q": "1905 के बंगाल विभाजन के विरोध में किसने 'बंगाल केमिकल्स स्वदेशी स्टोर्स' (Bengal Chemicals) की स्थापना कर स्वदेशी उद्यमिता को बढ़ावा दिया?", "opts": ["आचार्य प्रफुल्ल चंद्र राय", "जगदीश चंद्र बोस", "सी.वी. रमन", "जमशेदजी टाटा"], "ans": 0, "exp": "प्रसिद्ध रसायनशास्त्री आचार्य प्रफुल्ल चंद्र राय (P.C. Ray) ने स्वदेशी आंदोलन के दौरान आत्मनिर्भरता के प्रतीक के रूप में 'बंगाल केमिकल एंड फार्मास्युटिकल वर्क्स' की स्थापना की, जो भारत की पहली स्वदेशी औषधि कंपनी बनी।"}, {"q": "1908 ई. में 'केसरी' समाचार पत्र में क्रांतिकारी गतिविधियों का समर्थन करने के आरोप में बाल गंगाधर तिलक को 6 वर्ष के कारावास की सजा सुनाकर किस जेल में भेजा गया था, जहाँ उन्होंने 'गीता रहस्य' की रचना की?", "opts": ["मांडले जेल (बर्मा)", "सेलुलर जेल (अंडमान)", "यरवदा जेल (पुणे)", "अलीपुर जेल (कलकत्ता)"], "ans": 0, "exp": "1908 से 1914 ई. तक 6 वर्षों के निर्वासन के दौरान तिलक को बर्मा (म्यांमार) की 'मांडले जेल' में रखा गया, जहाँ उन्होंने कर्मयोग की व्याख्या करते हुए मराठी भाषा में 'श्रीमद्भगवद्गीता रहस्य' और 'आर्कटिक होम इन द वेदाज' नामक ग्रंथ लिखे।"}, {"q": "1915 ई. में प्रथम विश्व युद्ध के दौरान काबुल (अफगानिस्तान) में 'भारत की प्रथम अस्थायी सरकार' (Provisional Government of India) का गठन किसने किया था, जिसके राष्ट्रपति राजा महेंद्र प्रताप और प्रधानमंत्री मौलाना बरकतुल्लाह बने?", "opts": ["राजा महेंद्र प्रताप और मौलाना बरकतुल्लाह", "सुभाष चंद्र बोस और रासबिहारी बोस", "लाला हरदयाल और भाई परमानंद", "श्यामजी कृष्ण वर्मा और मैडम कामा"], "ans": 0, "exp": "दिसंबर 1915 में जर्मनी और तुर्की के सहयोग से राजा महेंद्र प्रताप (हाथरस के क्रांतिकारी राजा) ने काबुल में भारत की पहली निर्वासित अस्थायी सरकार बनाई, जिसमें वे स्वयं राष्ट्रपति और भोपाल के क्रांतिकारी मौलाना बरकतुल्लाह प्रधानमंत्री बने।"}, {"q": "1919 के जलियाँवाला बाग हत्याकांड की जांच के लिए ब्रिटिश सरकार द्वारा गठित 'हंटर कमेटी' (Disorders Inquiry Committee) में कितने भारतीय सदस्य शामिल थे?", "opts": ["तीन भारतीय सदस्य (सर चिमनलाल सीतलवाड़, साहबजादा सुल्तान अहमद और जगत नारायण)", "एक भी भारतीय सदस्य नहीं था", "पाँच भारतीय सदस्य", "केवल महात्मा गांधी और मोतीलाल नेहरू"], "ans": 0, "exp": "अक्टूबर 1919 में लॉर्ड विलियम हंटर की अध्यक्षता में गठित 8 सदस्यीय आयोग में 5 अंग्रेज और 3 भारतीय सदस्य (चिमनलाल सीतलवाड़, सुल्तान अहमद और जगत नारायण) थे। इसके समानांतर कांग्रेस ने मदन मोहन मालवीय की अध्यक्षता में 'तहकीकात कमेटी' बनाई थी।"}, {"q": "1925 ई. में राष्ट्रीय स्वयंसेवक संघ (RSS) की स्थापना डॉ. केशव बलिराम हेडगेवार द्वारा किस स्थान पर की गई थी?", "opts": ["पुणे", "नागपुर", "बम्बई", "वाराणसी"], "ans": 1, "exp": "27 सितंबर 1925 को विजयादशमी के दिन डॉ. केशव बलिराम हेडगेवार ने महाराष्ट्र के नागपुर में राष्ट्रीय स्वयंसेवक संघ (RSS) की स्थापना की थी।"}, {"q": "1928 ई. में 'बारदोली सत्याग्रह' के समानांतर ही भारत में पहली बार 'अखिल भारतीय युवा कांग्रेस' (All India Youth Congress) का प्रथम अधिवेशन कलकत्ता में किसकी अध्यक्षता में आयोजित हुआ था?", "opts": ["पंडित मोतीलाल नेहरू", "सुभाष चंद्र बोस", "पंडित जवाहरलाल नेहरू", "भगत सिंह"], "ans": 0, "exp": "दिसंबर 1928 में कलकत्ता में प्रथम अखिल भारतीय युवा कांग्रेस का आयोजन हुआ जिसकी अध्यक्षता मोतीलाल नेहरू ने की (जबकि जवाहरलाल नेहरू और सुभाष चंद्र बोस ने 'इंडिपेंडेंस फॉर इंडिया लीग' की स्थापना की थी)।"}, {"q": "1930 ई. में सविनय अवज्ञा आंदोलन के दौरान पूर्वोत्तर भारत (मणिपुर और नागालैंड) में ब्रिटिश शासन के विरुद्ध 'हेराका आंदोलन' का नेतृत्व किस 13 वर्षीय नागा वीरांगना ने किया, जिन्हें जवाहरलाल नेहरू ने 'रानी' की उपाधि दी?", "opts": ["रानी गाइदिनल्यू", "कनकलता बरुआ", "भोगाश्वरी फुकननी", "बीना दास"], "ans": 0, "exp": "नागा आध्यात्मिक एवं राजनीतिक नेता जादोनांग की फांसी के बाद उनकी युवा चचेरी बहन 'गाइदिनल्यू' ने मणिपुर में अंग्रेजों के विरुद्ध विद्रोह का नेतृत्व किया। 1932 में उन्हें गिरफ्तार कर आजीवन कारावास दिया गया और 1937 में शिलांग जेल में भेंट के बाद नेहरू ने उन्हें 'नागाओं की रानी' की उपाधि दी।"}, {"q": "1932 ई. में महात्मा गांधी द्वारा जेल से प्रारंभ किए गए साप्ताहिक समाचार पत्र का नाम क्या था, जिसका पहला अंक 11 फरवरी 1933 को पुणे से प्रकाशित हुआ?", "opts": ["यंग इंडिया", "नवजीवन", "हरिजन", "इंडियन ओपिनियन"], "ans": 2, "exp": "अस्पृश्यता उन्मूलन और दलितों के सामाजिक उत्थान के अभियान को गति देने के लिए गांधीजी ने फरवरी 1933 में अंग्रेजी में 'हरिजन', गुजराती में 'हरिजन बंधु' और हिंदी में 'हरिजन सेवक' साप्ताहिक पत्रों का प्रकाशन शुरू किया।"}, {"q": "1937 के चुनावों के बाद गठित कांग्रेसी मंत्रिमंडलों के कार्यों की प्रशंसा करते हुए किस प्रसिद्ध ब्रिटिश वायसराय ने कहा था कि 'कांग्रेसी मंत्रियों ने प्रशासनिक दक्षता और ईमानदारी का उत्कृष्ट परिचय दिया है'?", "opts": ["लॉर्ड लिनलिथगो", "लॉर्ड वेवेल", "लॉर्ड विलिंगडन", "लॉर्ड इरविन"], "ans": 0, "exp": "1937–1939 के बीच 28 महीनों के कांग्रेसी शासन (जिसमें शिक्षा, नागरिक स्वतंत्रता, प्रेस की आजादी और किसान कल्याण के कार्य हुए) की तत्कालीन वायसराय लॉर्ड लिनलिथगो ने भी सराहना की थी।"}, {"q": "1942 के भारत छोड़ो आंदोलन के दौरान बंगाल के मिदनापुर जिले के तामलुक में किस 73 वर्षीय वृद्ध महिला क्रांतिकारी ने पुलिस की गोलियों का सामना करते हुए राष्ट्रीय ध्वज को गिरने नहीं दिया और शहीद हो गईं, जिन्हें 'गांधी बुरी' कहा जाता है?", "opts": ["मातंगिनी हाजरा", "प्रीतिलता वाद्देदार", "सुचेता कृपलानी", "सरला देवी चौधरानी"], "ans": 0, "exp": "29 सितंबर 1942 को तामलुक थाना घेराव के दौरान 73 वर्षीय मातंगिनी हाजरा को तीन गोलियाँ लगीं, फिर भी उन्होंने 'वंदे मातरम्' का उद्घोष करते हुए तिरंगा ऊँचा रखा और प्राण न्योछावर कर दिए।"}, {"q": "1946 ई. में संविधान सभा की 'उद्देश्य प्रस्ताव' (Objectives Resolution) किसने और किस तिथि को प्रस्तुत किया था, जो बाद में भारतीय संविधान की प्रस्तावना (Preamble) का आधार बना?", "opts": ["पं. जवाहरलाल नेहरू; 13 दिसंबर 1946", "डॉ. बी.आर. अम्बेडकर; 9 दिसंबर 1946", "डॉ. राजेंद्र प्रसाद; 22 जनवरी 1947", "सरदार वल्लभभाई पटेल; 15 अगस्त 1947"], "ans": 0, "exp": "13 दिसंबर 1946 को पंडित जवाहरलाल नेहरू ने संविधान सभा में ऐतिहासिक 'उद्देश्य प्रस्ताव' पेश किया, जिसे सर्वसम्मति से 22 जनवरी 1947 को पारित किया गया।"}, {"q": "भारतीय ज्ञान परंपरा के अंतर्गत 'सप्तपदी' और 'सोलह संस्कारों' में से 'अन्त्येष्टि' (मृत्यु के उपरांत किया जाने वाला संस्कार) किस क्रम का अंतिम संस्कार है?", "opts": ["12वाँ संस्कार", "14वाँ संस्कार", "15वाँ संस्कार", "16वाँ संस्कार"], "ans": 3, "exp": "भारतीय गृह्यसूत्रों में गर्भाधान (प्रथम संस्कार) से लेकर अन्त्येष्टि (16वाँ एवं अंतिम संस्कार) तक कुल 16 संस्कारों का विधान है, जो मनुष्य के संपूर्ण जीवन को सुसंस्कृत बनाने के लिए निर्धारित किए गए थे।"}, {"q": "प्राचीन भारत में 'अष्टांगिक मार्ग' के अतिरिक्त बौद्ध दर्शन के 'चार आर्य सत्यों' (Four Noble Truths) का सही क्रम क्या है?", "opts": ["दुःख → दुःख समुदाय → दुःख निरोध → दुःख निरोध गामिनी प्रतिपदा", "दुःख निरोध → दुःख → अष्टांगिक मार्ग → निर्वाण", "अविद्या → संस्कार → दुःख → मोक्ष", "शील → समाधि → प्रज्ञा → दुःख"], "ans": 0, "exp": "सारनाथ के प्रथम उपदेश (धर्मचक्रप्रवर्तन) में बुद्ध ने चार आर्य सत्य बताए: 1. दुःख (संसार दुःखमय है), 2. दुःख समुदाय (दुःख का कारण तृष्णा/अविद्या है), 3. दुःख निरोध (तृष्णा पर विजय से दुःख का अंत संभव है) तथा 4. दुःख निरोध गामिनी प्रतिपदा (अष्टांगिक मार्ग)।"}, {"q": "सिंधु घाटी सभ्यता में किस स्थान से 'वक्राकार ईंटों' (Curved Bricks) के प्रयोग के साक्ष्य के साथ-साथ 'सौंदर्य प्रसाधन (काजल, कंघा, लिपस्टिक)' की सामग्री मिली है?", "opts": ["चन्हूदड़ो", "रोपड़", "रंगपुर", "आलमगीरपुर"], "ans": 0, "exp": "चन्हूदड़ो (उत्खननकर्ता: एन.जी. मजूमदार 1931 एवं अर्नेस्ट मैके 1935) से वक्राकार ईंटों, मनके बनाने की भट्ठी, लिपस्टिक, काजल और बैलगाड़ी के खिलौने मिले हैं।"}, {"q": "गुप्तकालीन साहित्य में 'पंचतंत्र' (विश्व की सर्वाधिक भाषाओं में अनूदित भारतीय कथा ग्रंथ) की रचना किस विद्वान ने की थी?", "opts": ["विष्णु शर्मा", "नारायण पंडित", "दण्डी", "सुबंधु"], "ans": 0, "exp": "गुप्त काल में आचार्य विष्णु शर्मा ने नीतिशास्त्र और व्यावहारिक ज्ञान की शिक्षा देने हेतु पशु-पक्षियों की कहानियों पर आधारित 'पंचतंत्र' की रचना की। बाद में 'हितोपदेश' की रचना नारायण पंडित ने की।"}, {"q": "दिल्ली सल्तनत में 'चालीसा दल' (तुर्कान-ए-चहलगानी) का गठन इल्तुतमिश ने किया था, किंतु इसका पूर्णतः दमन और विनाश किस सुल्तान ने किया?", "opts": ["रज़िया सुल्तान", "गयासुद्दीन बलबन", "अलाउद्दीन खिलजी", "मुहम्मद बिन तुगलक"], "ans": 1, "exp": "स्वयं तुर्कान-ए-चहलगानी का सदस्य रह चुके गयासुद्दीन बलबन ने सुल्तान बनने के बाद राजत्व की शक्ति को निरंकुश बनाने हेतु 'लौह एवं रक्त' की नीति अपनाई और चालीसा दल के सभी प्रभावशाली अमीरों का दमन कर इस संगठन को समाप्त कर दिया।"}, {"q": "मुगल काल में 'मंसूर' और 'बिशनदास' किस सम्राट के दरबार के विश्वप्रसिद्ध चित्रकार थे, जिनमें बिशनदास को छविचित्र (Portrait) बनाने के लिए फारस (ईरान) के शाह के दरबार में भेजा गया था?", "opts": ["अकबर", "जहाँगीर", "शाहजहाँ", "हुमायूँ"], "ans": 1, "exp": "जहाँगीर ने अपने सर्वश्रेष्ठ छविचित्रकार (Portrait Painter) बिशनदास को अपने राजदूत खान आलम के साथ ईरान के शाह अब्बास प्रथम के दरबार में भेजा था, जहाँ से वे शाह और उनके अमीरों के सजीव चित्र बनाकर लाए थे।"}, {"q": "1772 ई. में वारेन हेस्टिंग्स द्वारा की गई 'पंचवर्षीय बंदोबस्त' (इजारेदारी प्रथा) की असफलता के बाद किस वर्ष पुनः 'एकवर्षीय (सालाना) बंदोबस्त' लागू किया गया था?", "opts": ["1775 ई.", "1777 ई.", "1784 ई.", "1793 ई."], "ans": 1, "exp": "वारेन हेस्टिंग्स ने 1772 ई. में भू-राजस्व वसूली के लिए 5 वर्षों के लिए सबसे ऊँची बोली लगाने वाले ठेकेदारों (इजारेदारों) को भूमि देने की प्रथा शुरू की, किंतु किसानों के भारी शोषण और बकाया बढ़ने के कारण 1777 ई. में इसे बदलकर वार्षिक (एकवर्षीय) बंदोबस्त कर दिया गया।"}, {"q": "1857 के विद्रोह के समय किस ब्रिटिश अधिकारी ने कहा था कि 'यदि सिंधिया भी विद्रोह में सम्मिलित हो जाएँ, तो मुझे कल ही बिस्तर गोल करना होगा'?", "opts": ["लॉर्ड कैनिंग", "सर ह्यूरोज", "सर जॉन लॉरेंस", "कॉलिन कैम्पबेल"], "ans": 0, "exp": "ग्वालियर के शासक जयाजीराव सिंधिया, हैदराबाद के निजाम, भोपाल की बेगम सिकंदर जहाँ और नेपाल के राणा जंगबहादुर द्वारा अंग्रेजों का साथ दिए जाने के संदर्भ में गवर्नर-जनरल लॉर्ड कैनिंग ने यह ऐतिहासिक स्वीकारोक्ति की थी।"}, {"q": "1916 ई. के 'लखनऊ समझौते' (Lucknow Pact) में कांग्रेस ने मुस्लिम लीग की किस प्रमुख मांग को स्वीकार कर लिया था, जिसे बाद में एक ऐतिहासिक भूल माना गया?", "opts": ["मुसलमानों के लिए 'पृथक निर्वाचक मंडल' (Separate Electorate) की मांग", "पाकिस्तान के निर्माण की मांग", "हिंदी को राष्ट्रभाषा न बनाने की मांग", "अंग्रेजी सेना में आरक्षण की मांग"], "ans": 0, "exp": "1916 के लखनऊ पैक्ट में ब्रिटिश सरकार पर संयुक्त दबाव बनाने के उद्देश्य से कांग्रेस ने 1909 के मॉर्ले-मिंटो सुधारों के तहत मुसलमानों को दिए गए पृथक निर्वाचक मंडल को औपचारिक रूप से स्वीकार कर लिया था।"}, {"q": "1947 ई. में स्वतंत्रता प्राप्ति के पश्चात 'देसी रियासतों के एकीकरण' के लिए गठित 'रियासती विभाग' (States Department) का प्रमुख मंत्री किसे बनाया गया था, जिनके सचिव वी.पी. मेनन थे?", "opts": ["सरदार वल्लभभाई पटेल", "पं. जवाहरलाल नेहरू", "डॉ. राजेंद्र प्रसाद", "सी. राजगोपालाचारी"], "ans": 0, "exp": "जुलाई 1947 में गठित रियासती विभाग का कार्यभार सरदार वल्लभभाई पटेल को सौंपा गया और वी.पी. मेनन इसके सचिव बने। दोनों की सूझबूझ से 15 अगस्त 1947 तक जूनागढ़, हैदराबाद और जम्मू-कश्मीर को छोड़कर लगभग सभी 562 रियासतों का भारत में विलय पूर्ण हो गया।"}];
+        let userAnswers = new Array(quizData.length).fill(null);
+        let isSubmitted = false;
+        let timeRemaining = 60 * 60;
+        let timerInterval;
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                if (timeRemaining <= 0) {
+                    clearInterval(timerInterval);
+                    if (!isSubmitted) submitTest();
+                    return;
+                }
+                timeRemaining--;
+                const mins = Math.floor(timeRemaining / 60);
+                const secs = timeRemaining % 60;
+                document.getElementById('timerDisplay').textContent =
+                    `समय: ${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+            }, 1000);
+        }
+
+        function renderQuiz() {
+            const qContainer = document.getElementById('questionsContainer');
+            const pGrid = document.getElementById('paletteGrid');
+            qContainer.innerHTML = '';
+            pGrid.innerHTML = '';
+
+            const optLetters = ['A', 'B', 'C', 'D'];
+
+            quizData.forEach((item, index) => {
+                const palBtn = document.createElement('button');
+                palBtn.className = 'pal-btn';
+                palBtn.id = `pal-${index}`;
+                palBtn.textContent = index + 1;
+                palBtn.onclick = () => {
+                    document.getElementById(`q-card-${index}`).scrollIntoView({ behavior: 'smooth' });
+                };
+                pGrid.appendChild(palBtn);
+
+                const card = document.createElement('div');
+                card.className = 'q-card';
+                card.id = `q-card-${index}`;
+
+                let optionsHtml = '';
+                item.opts.forEach((opt, optIdx) => {
+                    optionsHtml += `
+                        <label class="opt-label" id="opt-label-${index}-${optIdx}">
+                            <input type="radio" name="q_${index}" value="${optIdx}" onchange="selectOption(${index}, ${optIdx})">
+                            <span><strong>(${optLetters[optIdx]})</strong> ${opt}</span>
+                        </label>
+                    `;
+                });
+
+                card.innerHTML = `
+                    <div class="q-header">
+                        <span class="q-badge">प्रश्न ${index + 1}</span>
+                        <span class="q-marks">+2.00 / -0.66 अंक</span>
+                    </div>
+                    <div class="q-text">${item.q}</div>
+                    <div class="options-list">${optionsHtml}</div>
+                    <div class="explanation-box" id="exp-${index}">
+                        <span class="explanation-title">सही उत्तर: (${optLetters[item.ans]}) | विस्तृत व्याख्या:</span>
+                        ${item.exp}
+                    </div>
+                `;
+                qContainer.appendChild(card);
+            });
+        }
+
+        function selectOption(qIndex, optIndex) {
+            if (isSubmitted) return;
+            userAnswers[qIndex] = optIndex;
+            const palBtn = document.getElementById(`pal-${qIndex}`);
+            palBtn.classList.add('attempted');
+            const attemptedTotal = userAnswers.filter(v => v !== null).length;
+            document.getElementById('attemptedCounter').textContent = `${attemptedTotal} / ${quizData.length}`;
+        }
+
+        function submitTest() {
+            if (isSubmitted) return;
+            isSubmitted = true;
+            clearInterval(timerInterval);
+
+            let correct = 0;
+            let wrong = 0;
+            let unattempted = 0;
+
+            quizData.forEach((item, index) => {
+                const selected = userAnswers[index];
+                const palBtn = document.getElementById(`pal-${index}`);
+                const expBox = document.getElementById(`exp-${index}`);
+                expBox.style.display = 'block';
+
+                const inputs = document.querySelectorAll(`input[name="q_${index}"]`);
+                inputs.forEach(inp => inp.disabled = true);
+
+                const correctLabel = document.getElementById(`opt-label-${index}-${item.ans}`);
+                correctLabel.classList.add('opt-correct');
+
+                if (selected === null) {
+                    unattempted++;
+                } else if (selected === item.ans) {
+                    correct++;
+                    palBtn.classList.add('correct-pal');
+                } else {
+                    wrong++;
+                    const wrongLabel = document.getElementById(`opt-label-${index}-${selected}`);
+                    wrongLabel.classList.add('opt-wrong');
+                    palBtn.classList.add('wrong-pal');
+                }
+            });
+
+            const rawScore = (correct * 2.0) - (wrong * 0.66);
+            const finalScore = rawScore.toFixed(2);
+            const attempted = correct + wrong;
+            const accuracy = attempted > 0 ? ((correct / attempted) * 100).toFixed(1) : '0.0';
+
+            document.getElementById('netScore').textContent = `${finalScore} / 100`;
+            document.getElementById('correctCount').textContent = correct;
+            document.getElementById('wrongCount').textContent = wrong;
+            document.getElementById('unattemptedCount').textContent = unattempted;
+            document.getElementById('accuracyVal').textContent = `${accuracy}%`;
+
+            const panel = document.getElementById('scorecardPanel');
+            panel.style.display = 'block';
+            panel.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function resetTest() {
+            isSubmitted = false;
+            userAnswers = new Array(quizData.length).fill(null);
+            timeRemaining = 60 * 60;
+            document.getElementById('timerDisplay').textContent = 'समय: 60:00';
+            document.getElementById('scorecardPanel').style.display = 'none';
+            document.getElementById('attemptedCounter').textContent = `0 / ${quizData.length}`;
+            renderQuiz();
+            startTimer();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        renderQuiz();
+        startTimer();
+    </script>
 </body>
 </html>
