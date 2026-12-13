@@ -1,1 +1,460 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MPPSC Prelims 2027 - Unit-8 (Test-5)</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        html, body {
+            width: 100%;
+            min-height: 100vh;
+            background-color: #f0f2f5;
+            color: #1f2937;
+            overflow-x: hidden;
+        }
+        .header {
+            width: 100%;
+            background: linear-gradient(135deg, #0f294a 0%, #1e3a8a 100%);
+            color: #ffffff;
+            padding: 14px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .header-title h1 {
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+        .header-title p {
+            font-size: 0.82rem;
+            color: #cbd5e1;
+            margin-top: 2px;
+        }
+        .header-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .timer-box {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 7px 14px;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            border: 1px solid rgba(255,255,255,0.25);
+        }
+        .btn {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.88rem;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+        .btn:hover { opacity: 0.9; }
+        .btn-submit { background-color: #10b981; color: white; }
+        .btn-reset { background-color: #64748b; color: white; }
+        .btn-print { background-color: #f59e0b; color: #111827; }
 
+        /* Full Width Container - Zero side empty space */
+        .main-wrapper {
+            width: 100%;
+            max-width: 100%;
+            margin: 0;
+            padding: 16px;
+            display: flex;
+            gap: 18px;
+            align-items: flex-start;
+        }
+        .questions-column {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .sidebar-column {
+            width: 310px;
+            flex-shrink: 0;
+            background: #ffffff;
+            border-radius: 10px;
+            padding: 16px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+            position: sticky;
+            top: 76px;
+            border: 1px solid #e2e8f0;
+        }
+        .question-card {
+            width: 100%;
+            background: #ffffff;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+            border: 1px solid #e2e8f0;
+        }
+        .q-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            font-size: 0.85rem;
+        }
+        .q-num {
+            color: #1d4ed8;
+            font-weight: 700;
+        }
+        .q-tag {
+            background: #eff6ff;
+            color: #1e40af;
+            padding: 3px 9px;
+            border-radius: 12px;
+            font-size: 0.78rem;
+            font-weight: 600;
+        }
+        .q-text {
+            font-size: 1.05rem;
+            font-weight: 600;
+            line-height: 1.55;
+            margin-bottom: 14px;
+            color: #0f172a;
+        }
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .option-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 11px 14px;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.15s;
+            font-size: 0.98rem;
+        }
+        .option-label:hover {
+            background-color: #f8fafc;
+            border-color: #94a3b8;
+        }
+        .option-label.selected {
+            background-color: #eff6ff;
+            border-color: #2563eb;
+            font-weight: 600;
+        }
+        .option-label.correct {
+            background-color: #dcfce7 !important;
+            border-color: #16a34a !important;
+            color: #14532d;
+            font-weight: 700;
+        }
+        .option-label.wrong {
+            background-color: #fee2e2 !important;
+            border-color: #dc2626 !important;
+            color: #7f1d1d;
+        }
+        .explanation-box {
+            display: none;
+            margin-top: 14px;
+            padding: 12px 15px;
+            background-color: #f0fdf4;
+            border-left: 4px solid #16a34a;
+            border-radius: 6px;
+            font-size: 0.93rem;
+            line-height: 1.5;
+            color: #1e293b;
+        }
+        .palette-title {
+            font-size: 0.98rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #e2e8f0;
+            color: #0f172a;
+        }
+        .palette-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 7px;
+            margin-bottom: 14px;
+        }
+        .p-btn {
+            padding: 8px 0;
+            border: 1px solid #cbd5e1;
+            background: #f8fafc;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            text-align: center;
+        }
+        .p-btn.answered {
+            background-color: #2563eb;
+            color: white;
+            border-color: #1d4ed8;
+        }
+        .p-btn.p-correct {
+            background-color: #16a34a !important;
+            color: white !important;
+            border-color: #15803d !important;
+        }
+        .p-btn.p-wrong {
+            background-color: #dc2626 !important;
+            color: white !important;
+            border-color: #b91c1c !important;
+        }
+        .legend {
+            font-size: 0.8rem;
+            color: #475569;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 10px;
+        }
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 3px;
+            display: inline-block;
+        }
+        .score-banner {
+            display: none;
+            width: 100%;
+            background: #ffffff;
+            border: 2px solid #2563eb;
+            border-radius: 10px;
+            padding: 18px;
+            margin-bottom: 6px;
+            box-shadow: 0 4px 12px rgba(37,99,235,0.1);
+        }
+        .score-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-top: 12px;
+            text-align: center;
+        }
+        .score-stat {
+            padding: 10px;
+            border-radius: 8px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+        }
+        .score-stat h3 { font-size: 1.3rem; }
+        .score-stat p { font-size: 0.82rem; color: #64748b; }
+
+        @media (max-width: 900px) {
+            .main-wrapper {
+                flex-direction: column;
+                padding: 10px;
+            }
+            .sidebar-column {
+                width: 100%;
+                position: static;
+            }
+        }
+        @media print {
+            .header-controls, .sidebar-column { display: none !important; }
+            .explanation-box { display: block !important; }
+            .main-wrapper { padding: 0; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <div class="header-title">
+        <h1>MPPSC Prelims 2027 Portal — Unit-8 (Test-5)</h1>
+        <p>अंतर्राष्ट्रीय, राष्ट्रीय एवं मध्यप्रदेश की समसामयिक घटनाएँ | 50 अति-संभावित प्रश्न (Full Screen Width)</p>
+    </div>
+    <div class="header-controls">
+        <div class="timer-box">⏱ <span id="timer">60:00</span></div>
+        <button class="btn btn-submit" onclick="submitTest()">Submit Test</button>
+        <button class="btn btn-reset" onclick="resetTest()">Reset</button>
+        <button class="btn btn-print" onclick="window.print()">Print / PDF</button>
+    </div>
+</div>
+
+<div class="main-wrapper">
+    <div class="questions-column">
+        <div id="scoreBanner" class="score-banner">
+            <h2 style="color:#1e3a8a; font-size:1.2rem;">📊 परीक्षा परिणाम (Test-5 Scorecard)</h2>
+            <div class="score-grid">
+                <div class="score-stat"><h3 id="totalScore" style="color:#2563eb;">0 / 100</h3><p>कुल अंक (2 अंक/प्रश्न)</p></div>
+                <div class="score-stat"><h3 id="correctCount" style="color:#16a34a;">0</h3><p>सही उत्तर</p></div>
+                <div class="score-stat"><h3 id="wrongCount" style="color:#dc2626;">0</h3><p>गलत उत्तर</p></div>
+                <div class="score-stat"><h3 id="unattemptedCount" style="color:#64748b;">0</h3><p>अनुत्तरित</p></div>
+            </div>
+        </div>
+        <div id="questionsContainer" style="display:flex; flex-direction:column; gap:16px;"></div>
+    </div>
+
+    <div class="sidebar-column">
+        <div class="palette-title">प्रश्न नेविगेशन (Question Palette)</div>
+        <div class="palette-grid" id="paletteGrid"></div>
+        <div class="legend">
+            <div class="legend-item"><span class="dot" style="background:#f8fafc; border:1px solid #cbd5e1;"></span> अनुत्तरित (Not Visited)</div>
+            <div class="legend-item"><span class="dot" style="background:#2563eb;"></span> उत्तर दिया गया (Answered)</div>
+            <div class="legend-item"><span class="dot" style="background:#16a34a;"></span> सही (Submit के बाद)</div>
+            <div class="legend-item"><span class="dot" style="background:#dc2626;"></span> गलत (Submit के बाद)</div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const questions = [{"q": "मध्यप्रदेश के किस जिले के भैंसोला गाँव में देश के सात पीएम मित्र (PM MITRA) मेगा टेक्सटाइल पार्कों में से एक की स्थापना की जा रही है?", "options": ["इंदौर", "धार", "उज्जैन", "रतलाम"], "ans": 1, "exp": "केंद्र सरकार की पीएम मित्र (PM Mega Integrated Textile Region and Apparel) योजना के तहत मध्यप्रदेश के धार जिले के बदनावर तहसील स्थित भैंसोला ग्राम में मेगा टेक्सटाइल पार्क स्थापित किया जा रहा है।"}, {"q": "कूनो राष्ट्रीय उद्यान के बाद मध्यप्रदेश में चीतों के दूसरे प्राकृतिक आवास के रूप में किस अभयारण्य को विकसित किया गया है?", "options": ["नौरादेही अभयारण्य", "गांधी सागर अभयारण्य", "रातापानी अभयारण्य", "कूनो-पालपुर विस्तार"], "ans": 1, "exp": "मंदसौर और नीमच जिलों में फैले गांधी सागर वन्यजीव अभयारण्य को भारत में चीतों के दूसरे घर (Second Home for Cheetahs) के रूप में तैयार किया गया है।"}, {"q": "सागर जिले के किस स्थान पर ₹100 करोड़ की लागत से भव्य संत शिरोमणि रविदास मंदिर एवं संग्रहालय का निर्माण किया जा रहा है?", "options": ["बीना", "बड़तूमा", "रहली", "खुरई"], "ans": 1, "exp": "सागर जिले के बड़तूमा में संत शिरोमणि गुरुदेव श्री रविदास जी के भव्य मंदिर, कला संग्रहालय और समरसता केंद्र का निर्माण किया जा रहा है।"}, {"q": "हाल ही में GI टैग प्राप्त करने वाली 'हस्तनिर्मित कालीन' (Handmade Carpet) का संबंध मध्यप्रदेश के किस जिले से है?", "options": ["ग्वालियर", "सीधी", "महेश्वर", "मंडला"], "ans": 0, "exp": "ग्वालियर की पारंपरिक हस्तनिर्मित कालीन (Gwalior Handmade Carpet) को इसकी विशिष्ट बुनाई और कलात्मकता के लिए भौगोलिक संकेतक (GI Tag) प्रदान किया गया है।"}, {"q": "देश का पहला 'दिव्यांग खेल प्रशिक्षण केंद्र' (अटल बिहारी वाजपेयी दिव्यांग खेल प्रशिक्षण केंद्र) मध्यप्रदेश के किस शहर में स्थापित किया गया है?", "options": ["भोपाल", "इंदौर", "ग्वालियर", "जबलपुर"], "ans": 2, "exp": "ग्वालियर में भारत के पहले उच्च तकनीक युक्त 'अटल बिहारी वाजपेयी दिव्यांग खेल प्रशिक्षण केंद्र' की स्थापना की गई है।"}, {"q": "मध्यप्रदेश की सुप्रसिद्ध 'महेश्वरी साड़ी' को वैश्विक स्तर पर बढ़ावा देने वाले महेश्वर नगर किस नदी के तट पर स्थित है?", "options": ["नर्मदा", "क्षिप्रा", "ताप्ती", "चंबल"], "ans": 0, "exp": "खरगोन जिले में स्थित महेश्वर नर्मदा नदी के उत्तरी तट पर बसा है, जिसे देवी अहिल्याबाई होल्कर ने अपनी राजधानी बनाया और महेश्वरी हथकरघा उद्योग को संरक्षण दिया।"}, {"q": "पचमढ़ी बायोस्फीयर रिजर्व को यूनेस्को (UNESCO) के 'मैन एंड बायोस्फीयर' (MAB) कार्यक्रम में किस वर्ष शामिल किया गया था?", "options": ["1999", "2005", "2009", "2012"], "ans": 2, "exp": "पचमढ़ी बायोस्फीयर रिजर्व की स्थापना भारत सरकार द्वारा 1999 में की गई थी, जबकि इसे वर्ष 2009 में यूनेस्को के विश्व नेटवर्क में शामिल किया गया।"}, {"q": "पीएम-जनमन (PM-JANMAN) अभियान के अंतर्गत मध्यप्रदेश की किन तीन विशेष रूप से कमजोर जनजातीय समूहों (PVTGs) को लाभान्वित किया जा रहा है?", "options": ["भील, गोंड, कोरकू", "बैगा, भारिया, सहरिया", "कोल, पनिका, उरांव", "सौर, पारधी, बंजारा"], "ans": 1, "exp": "प्रधानमंत्री जनजाति आदिवासी न्याय महाअभियान (PM-JANMAN) के तहत मध्यप्रदेश की तीन PVTG जनजातियों—बैगा, भारिया और सहरिया के समग्र विकास का लक्ष्य रखा गया है।"}, {"q": "वीरांगना रानी दुर्गावती की 500वीं जयंती के अवसर पर मध्यप्रदेश के किस शहर में भव्य 'रानी दुर्गावती स्मारक एवं उद्यान' का भूमिपूजन किया गया है?", "options": ["मंडला", "दमोह", "जबलपुर", "शहडोल"], "ans": 2, "exp": "जबलपुर के मदन महल पहाड़ी क्षेत्र में लगभग ₹100 करोड़ की लागत से 'वीरांगना रानी दुर्गावती स्मारक एवं उद्यान' का निर्माण किया जा रहा है।"}, {"q": "राष्ट्रीय हरित हाइड्रोजन मिशन (National Green Hydrogen Mission) के अंतर्गत भारत का लक्ष्य वर्ष 2030 तक प्रतिवर्ष कम से कम कितनी हरित हाइड्रोजन उत्पादन क्षमता विकसित करना है?", "options": ["2 मिलियन मीट्रिक टन", "5 मिलियन मीट्रिक टन", "10 मिलियन मीट्रिक टन", "15 मिलियन मीट्रिक टन"], "ans": 1, "exp": "राष्ट्रीय हरित हाइड्रोजन मिशन का लक्ष्य 2030 तक देश में प्रतिवर्ष कम से कम 5 मिलियन मीट्रिक टन (MMT) हरित हाइड्रोजन उत्पादन क्षमता विकसित करना है।"}, {"q": "केंद्र सरकार के 'वाइब्रेंट विलेजेज प्रोग्राम' (Vibrant Villages Programme) का मुख्य उद्देश्य क्या है?", "options": ["रेगिस्तानी क्षेत्रों में जल संचयन", "उत्तरी सीमावर्ती गाँवों का समग्र विकास", "तटीय क्षेत्रों में मैंग्रोव संरक्षण", "आदिवासी क्षेत्रों में सौर ऊर्जा वितरण"], "ans": 1, "exp": "वाइब्रेंट विलेजेज प्रोग्राम का उद्देश्य भारत की उत्तरी सीमा (लद्दाख, हिमाचल प्रदेश, उत्तराखंड, सिक्किम और अरुणाचल प्रदेश) से सटे सीमावर्ती गाँवों में बुनियादी ढाँचे और आजीविका का विकास करना है।"}, {"q": "भारतीय नौसेना द्वारा लाल सागर और अदन की खाड़ी में व्यापारिक जहाजों की सुरक्षा के लिए चलाया गया अभियान कौन-सा है?", "options": ["ऑपरेशन कावेरी", "ऑपरेशन संकल्प", "ऑपरेशन अजय", "ऑपरेशन गंगा"], "ans": 1, "exp": "भारतीय नौसेना ने अदन की खाड़ी, लाल सागर और अरब सागर में समुद्री डकैती व ड्रोन हमलों से व्यापारिक जहाजों की सुरक्षा हेतु 'ऑपरेशन संकल्प' (Operation Sankalp) संचालित किया है।"}, {"q": "मध्यप्रदेश के किस जिले में देश का पहला 'गौ-अभयारण्य' (कामधेनु गौ-अभयारण्य) स्थित है?", "options": ["आगर-मालवा", "शाजापुर", "रीवा", "देवास"], "ans": 0, "exp": "आगर-मालवा जिले की सुसनेर तहसील के सालरिया ग्राम में देश का पहला कामधेनु गौ-अभयारण्य स्थापित किया गया है।"}, {"q": "भारत के किस राज्य में 'पक्के पागा हॉर्नबिल महोत्सव' (Pakke Paga Hornbill Festival) को राज्य महोत्सव का दर्जा दिया गया है?", "options": ["मिजोरम", "मणिपुर", "अरुणाचल प्रदेश", "नागालैंड"], "ans": 2, "exp": "अरुणाचल प्रदेश सरकार ने पक्के टाइगर रिजर्व में हॉर्नबिल पक्षियों के संरक्षण में न्यीशी (Nyishi) जनजाति की भूमिका को सम्मानित करने हेतु 'पक्के पागा हॉर्नबिल महोत्सव' को राज्य महोत्सव घोषित किया है।"}, {"q": "मध्यप्रदेश में विरासत से विकास के अंतर्गत किस जिले में 'तात्या टोपे स्मारक एवं संग्रहालय' स्थापित है, जहाँ उन्हें 18 अप्रैल 1859 को फाँसी दी गई थी?", "options": ["मंदसौर", "गुना", "ग्वालियर", "शिवपुरी"], "ans": 3, "exp": "1857 की क्रांति के महानायक तात्या टोपे को 18 अप्रैल 1859 को शिवपुरी में फाँसी दी गई थी, जहाँ उनकी स्मृति में स्मारक एवं संग्रहालय निर्मित है।"}, {"q": "मध्यप्रदेश सरकार द्वारा प्रारंभ की गई 'मुख्यमंत्री लाड़ली बहना योजना' के तहत पात्र महिलाओं को प्रारंभ में कितनी मासिक आर्थिक सहायता दी गई थी, जिसे बढ़ाकर ₹1,250 किया गया?", "options": ["₹500", "₹750", "₹1,000", "₹1,500"], "ans": 2, "exp": "मार्च 2023 में शुरू हुई मुख्यमंत्री लाड़ली बहना योजना में प्रारंभिक राशि ₹1,000 प्रतिमाह थी, जिसे बाद में बढ़ाकर ₹1,250 प्रतिमाह कर दिया गया।"}, {"q": "भारत का पहला 'सोलर रूफ साइकिलिंग ट्रैक' (Healthway) किस शहर में बनाया गया है?", "options": ["इंदौर", "हैदराबाद", "पुणे", "चंडीगढ़"], "ans": 1, "exp": "हैदराबाद में आउटर रिंग रोड पर भारत का पहला 23 किलोमीटर लंबा सोलर रूफ साइकिलिंग ट्रैक 'हेल्थवे' (Healthway) बनाया गया है।"}, {"q": "मध्यप्रदेश के किस टाइगर रिजर्व में भारत की पहली 'हॉट एयर बैलून वाइल्डलाइफ सफारी' शुरू की गई थी?", "options": ["कान्हा टाइगर रिजर्व", "बांधवगढ़ टाइगर रिजर्व", "पेंच टाइगर रिजर्व", "सतपुड़ा टाइगर रिजर्व"], "ans": 1, "exp": "उमरिया जिले में स्थित बांधवगढ़ टाइगर रिजर्व में भारत की पहली हॉट एयर बैलून वाइल्डलाइफ सफारी की शुरुआत की गई थी।"}, {"q": "अंतर्राष्ट्रीय सौर गठबंधन (ISA) का मुख्यालय भारत के किस शहर में स्थित है?", "options": ["नई दिल्ली", "गुरुग्राम", "बेंगलुरु", "गांधीनगर"], "ans": 1, "exp": "अंतर्राष्ट्रीय सौर गठबंधन (International Solar Alliance) का सचिवालय हरियाणा के गुरुग्राम में स्थित है।"}, {"q": "मध्यप्रदेश के किस जिले के 'बाग प्रिंट' (Bagh Print) को अंतर्राष्ट्रीय स्तर पर हस्तशिल्प के क्षेत्र में विशिष्ट पहचान मिली है?", "options": ["धार", "झाबुआ", "अलीराजपुर", "बड़वानी"], "ans": 0, "exp": "धार जिले की बाघ नदी के किनारे बसे बाघ गाँव की पारंपरिक प्राकृतिक रंगों वाली ब्लॉक प्रिंटिंग 'बाग प्रिंट' के नाम से विश्व प्रसिद्ध है।"}, {"q": "भारतीय अंतरिक्ष अनुसंधान संगठन (ISRO) द्वारा लॉन्च किया गया 'XPoSat' (एक्स-रे पोलारिमीटर सैटेलाइट) किस अध्ययन के लिए समर्पित है?", "options": ["सूर्य के कोरोना का अध्ययन", "ब्लैक होल और न्यूट्रॉन तारों के एक्स-रे ध्रुवीकरण का अध्ययन", "चंद्रमा के दक्षिणी ध्रुव की मिट्टी का परीक्षण", "शुक्र ग्रह के वायुमंडल का विश्लेषण"], "ans": 1, "exp": "XPoSat (X-ray Polarimeter Satellite) ब्रह्मांडीय एक्स-रे स्रोतों, विशेषकर ब्लैक होल और न्यूट्रॉन तारों के ध्रुवीकरण का अध्ययन करने वाला भारत का पहला समर्पित उपग्रह है।"}, {"q": "मध्यप्रदेश के किस स्थान पर देश का पहला 'इंफैंट्री म्यूजियम' (पैदल सेना संग्रहालय) आम जनता के लिए खोला गया है?", "options": ["महू (इंदौर)", "सागर", "पचमढ़ी", "जबलपुर"], "ans": 0, "exp": "इंदौर जिले के महू (डॉ. अंबेडकर नगर) में देश का पहला और विश्व का दूसरा अत्याधुनिक इंफैंट्री म्यूजियम स्थापित किया गया है।"}, {"q": "स्वच्छ सर्वेक्षण पुरस्कारों में लगातार शीर्ष स्थान प्राप्त करने वाला इंदौर शहर किस नदी के किनारे स्थित है?", "options": ["नर्मदा", "खान एवं सरस्वती", "क्षिप्रा", "बेतवा"], "ans": 1, "exp": "इंदौर शहर खान (कान्ह) और सरस्वती नदियों के संगम पर स्थित है।"}, {"q": "हाल ही में चर्चा में रहा 'विश्वकर्मा पेंशन योजना' या 'पीएम विश्वकर्मा योजना' कितने पारंपरिक शिल्प और व्यवसायों को कवर करती है?", "options": ["12 व्यवसाय", "15 व्यवसाय", "18 व्यवसाय", "21 व्यवसाय"], "ans": 2, "exp": "पीएम विश्वकर्मा योजना के अंतर्गत 18 पारंपरिक व्यवसायों से जुड़े कारीगरों और शिल्पकारों को कौशल प्रशिक्षण, टूलकिट प्रोत्साहन और रियायती ऋण दिया जाता है।"}, {"q": "मध्यप्रदेश की किस जनजाति की पारंपरिक चित्रकला 'पिथौरा भित्ति चित्र' (Pithora Wall Painting) को पदमश्री पुरस्कार से सम्मानित किया जा चुका है?", "options": ["भील", "बैगा", "सहरिया", "भारिया"], "ans": 0, "exp": "भील जनजाति के प्रसिद्ध कलाकार भूरी बाई और पेमा फाल्या ने पिथौरा चित्रकला को अंतर्राष्ट्रीय पहचान दिलाई है; भूरी बाई को पद्मश्री से सम्मानित किया गया है।"}, {"q": "भारत का सबसे लंबा समुद्री पुल 'अटल बिहारी वाजपेयी सेवरी-न्हावा शेवा अटल सेतु' किस राज्य में स्थित है?", "options": ["गुजरात", "महाराष्ट्र", "गोवा", "तमिलनाडु"], "ans": 1, "exp": "लगभग 21.8 किलोमीटर लंबा अटल सेतु (MTHL) महाराष्ट्र में मुंबई के सेवरी को नवी मुंबई के न्हावा शेवा से जोड़ता है।"}, {"q": "मध्यप्रदेश के किस राष्ट्रीय उद्यान में 'कान्हा-पेंच कॉरिडोर' के माध्यम से बाघों का प्राकृतिक आवागमन सुगम बनाया गया है?", "options": ["मंडला और सिवनी क्षेत्र", "पन्ना और सतना क्षेत्र", "सीधी और शहडोल क्षेत्र", "होशंगाबाद और बैतूल क्षेत्र"], "ans": 0, "exp": "कान्हा टाइगर रिजर्व (मंडला/बालाघाट) और पेंच टाइगर रिजर्व (सिवनी/छिंदवाड़ा) के बीच विकसित वन्यजीव गलियारा बाघों के संरक्षण में महत्वपूर्ण भूमिका निभाता है।"}, {"q": "संयुक्त राष्ट्र द्वारा किस वर्ष को 'अंतर्राष्ट्रीय ऊँट वर्ष' (International Year of Camelids) घोषित किया गया था?", "options": ["2023", "2024", "2025", "2026"], "ans": 1, "exp": "संयुक्त राष्ट्र महासभा ने खाद्य सुरक्षा और आजीविका में ऊँटों के महत्व को रेखांकित करने हेतु वर्ष 2024 को अंतर्राष्ट्रीय ऊँट वर्ष घोषित किया था।"}, {"q": "मध्यप्रदेश के किस जिले में 'तुलसी शोध संस्थान' एवं 'मंदाकिनी नदी' के तट पर भव्य दिव्य वनवासी राम लोक का निर्माण प्रस्तावित है?", "options": ["ओरछा (निवाड़ी)", "चित्रकूट (सतना)", "अमरकंटक (अनूपपुर)", "ओंकारेश्वर (खंडवा)"], "ans": 1, "exp": "सतना जिले के चित्रकूट में मंदाकिनी नदी के तट पर 'श्रीराम वनगमन पथ' के अंतर्गत दिव्य वनवासी राम लोक विकसित किया जा रहा है।"}, {"q": "भारत की पहली सेमी-हाई-स्पीड क्षेत्रीय रेल सेवा (RRTS) को क्या नाम दिया गया है?", "options": ["वंदे मेट्रो", "नमो भारत", "अमृत भारत", "गतिमान एक्सप्रेस"], "ans": 1, "exp": "दिल्ली-गाजियाबाद-मेरठ कॉरिडोर पर संचालित भारत की पहली रीजनल रैपिड ट्रांजिट सिस्टम (RRTS) ट्रेन को 'नमो भारत' नाम दिया गया है।"}, {"q": "मध्यप्रदेश के किस शहर में देश का पहला 'यूनिटी मॉल' (Unity Mall) निर्माणाधीन है?", "options": ["भोपाल", "इंदौर", "उज्जैन", "जबलपुर"], "ans": 2, "exp": "केंद्र सरकार की 'एक जिला-एक उत्पाद' (ODOP) और हस्तशिल्प उत्पादों को बढ़ावा देने के लिए उज्जैन में देश का पहला यूनिटी मॉल स्वीकृत किया गया है।"}, {"q": "जी-20 (G-20) के 18वें शिखर सम्मेलन (नई दिल्ली) में किस क्षेत्रीय संगठन को स्थायी सदस्य के रूप में शामिल किया गया?", "options": ["आसियान (ASEAN)", "अफ्रीकी संघ (African Union)", "खाड़ी सहयोग परिषद (GCC)", "सार्क (SAARC)"], "ans": 1, "exp": "सितंबर 2023 में भारत की अध्यक्षता में आयोजित नई दिल्ली जी-20 शिखर सम्मेलन में 55 देशों वाले 'अफ्रीकी संघ' (African Union) को स्थायी सदस्य बनाया गया।"}, {"q": "मध्यप्रदेश के किस जिले के 'चिन्नौर चावल' (Chinnor Rice) को कृषि श्रेणी में राज्य का पहला GI टैग प्राप्त हुआ था?", "options": ["बालाघाट", "मंडला", "सिवनी", "डिंडोरी"], "ans": 0, "exp": "बालाघाट जिले के सुगंधित 'चिन्नौर चावल' को मध्यप्रदेश का पहला कृषि GI टैग प्रदान किया गया है।"}, {"q": "भारतीय रिजर्व बैंक (RBI) द्वारा अनक्लेम्ड डिपॉजिट (लावारिस जमा राशि) का पता लगाने के लिए कौन-सा केंद्रीकृत वेब पोर्टल लॉन्च किया गया है?", "options": ["उद्गम (UDGAM)", "प्रवाह (PRAVAAH)", "दक्ष (DAKSH)", "मनी (MANI)"], "ans": 0, "exp": "RBI ने नागरिकों को विभिन्न बैंकों में पड़ी अपनी लावारिस जमा राशि (Unclaimed Deposits) को एक ही स्थान पर खोजने के लिए UDGAM (Unclaimed Deposits - Gateway to Access inforMation) पोर्टल लॉन्च किया है।"}, {"q": "मध्यप्रदेश के निम्नलिखित में से किस स्थान पर 'महाराजा छत्रसाल कन्वेंशन सेंटर' स्थित है?", "options": ["छतरपुर (खजुराहो)", "पन्ना", "टीकमगढ़", "दमोह"], "ans": 0, "exp": "छतरपुर जिले के विश्व प्रसिद्ध पर्यटन स्थल खजुराहो में 'महाराजा छत्रसाल कन्वेंशन सेंटर' स्थित है, जहाँ जी-20 संस्कृति कार्यसमूह की बैठक आयोजित हुई थी।"}, {"q": "विश्व स्वास्थ्य संगठन (WHO) द्वारा पारंपरिक चिकित्सा के लिए 'ग्लोबल सेंटर फॉर ट्रेडिशनल मेडिसिन' की स्थापना भारत के किस शहर में की गई है?", "options": ["जयपुर", "जामनगर", "हरिद्वार", "वाराणसी"], "ans": 1, "exp": "गुजरात के जामनगर में WHO का पहला और एकमात्र वैश्विक पारंपरिक चिकित्सा केंद्र (Global Centre for Traditional Medicine) स्थापित किया गया है।"}, {"q": "मध्यप्रदेश के किस जिले में 'रानी अवंतीबाई लोधी सागर परियोजना' (बरगी बांध) स्थित है?", "options": ["मंडला", "जबलपुर", "नरसिंहपुर", "सिवनी"], "ans": 1, "exp": "जबलपुर जिले में नर्मदा नदी पर निर्मित बरगी बांध परियोजना का नाम वीरांगना रानी अवंतीबाई लोधी सागर परियोजना रखा गया है।"}, {"q": "यूनेस्को (UNESCO) द्वारा भारत के किस शहर को 'संगीत का शहर' (City of Music) घोषित किया गया है?", "options": ["वाराणसी", "ग्वालियर", "लखनऊ", "मैहर"], "ans": 1, "exp": "यूनेस्को क्रिएटिव सिटीज नेटवर्क (UCCN) में तानसेन की नगरी ग्वालियर को 'संगीत का शहर' (City of Music) तथा कोझिकोड को 'साहित्य का शहर' घोषित किया गया है।"}, {"q": "भारत का पहला 'डार्क स्काई रिजर्व' (Dark Sky Reserve) कहाँ स्थापित किया गया है?", "options": ["हानले (लद्दाख)", "माउंट आबू (राजस्थान)", "पचमढ़ी (मध्यप्रदेश)", "नैनीताल (उत्तराखंड)"], "ans": 0, "exp": "लद्दाख के हानले (Hanle) में चांगथांग वन्यजीव अभयारण्य के हिस्से के रूप में भारत का पहला डार्क स्काई रिजर्व स्थापित किया गया है।"}, {"q": "मध्यप्रदेश के किस जिले के 'सुंदरजा आम' (Sundarja Mango) को जीआई टैग प्रदान किया गया है?", "options": ["रीवा", "सतना", "सीधी", "शहडोल"], "ans": 0, "exp": "रीवा जिले के गोविंदगढ़ क्षेत्र में उत्पादित रेशा-रहित व मीठे 'सुंदरजा आम' को भौगोलिक संकेतक (GI Tag) मिला है।"}, {"q": "नारी शक्ति वंदन अधिनियम (106वाँ संविधान संशोधन अधिनियम) के तहत लोकसभा और राज्य विधानसभाओं में महिलाओं के लिए कितने प्रतिशत सीटें आरक्षित की गई हैं?", "options": ["25%", "30%", "33%", "50%"], "ans": 2, "exp": "106वें संविधान संशोधन अधिनियम, 2023 के माध्यम से लोकसभा, राज्य विधानसभाओं और दिल्ली विधानसभा में महिलाओं के लिए एक-तिहाई (33%) आरक्षण का प्रावधान किया गया है।"}, {"q": "मध्यप्रदेश में 'विश्व की पहली वैदिक घड़ी' (विक्रमादित्य वैदिक घड़ी) की स्थापना किस शहर में की गई है?", "options": ["उज्जैन", "इंदौर", "भोपाल", "ओंकारेश्वर"], "ans": 0, "exp": "कालगणना की नगरी उज्जैन के जंतर-मंतर (जीवाजी वेधशाला) परिसर में विश्व की पहली विक्रमादित्य वैदिक घड़ी स्थापित की गई है।"}, {"q": "भारत के किस राज्य में दुनिया का सबसे लंबा रेलवे प्लेटफॉर्म (श्री सिद्धारूढ़ स्वामीजी हुब्बल्ली स्टेशन) स्थित है?", "options": ["उत्तर प्रदेश", "कर्नाटक", "पश्चिम बंगाल", "महाराष्ट्र"], "ans": 1, "exp": "कर्नाटक के हुब्बल्ली (Hubballi) स्थित श्री सिद्धारूढ़ स्वामीजी रेलवे स्टेशन पर 1,507 मीटर लंबा विश्व का सबसे लंबा रेलवे प्लेटफॉर्म है।"}, {"q": "मध्यप्रदेश के किस जिले में 'मोरैना की गजक' को जीआई टैग प्राप्त हुआ है, जो किस नदी की घाटी में स्थित है?", "options": ["बेतवा", "चंबल", "सोन", "ताप्ती"], "ans": 1, "exp": "चंबल संभाग के मुरैना जिले की प्रसिद्ध तिल और गुड़ से बनी गजक को GI टैग प्राप्त हुआ है।"}, {"q": "भारतीय तटरक्षक बल और अंतरिक्ष एजेंसी ISRO द्वारा विकसित स्वदेशी 'नाभमित्र' (Nabhmitra) उपकरण किसके लिए उपयोगी है?", "options": ["पर्वतारोहियों के लिए", "मछुआरों की सुरक्षा और संचार के लिए", "सीमा पर तैनात सैनिकों के लिए", "वन्यजीव ट्रैकिंग के लिए"], "ans": 1, "exp": "ISRO द्वारा विकसित 'नाभमित्र' उपग्रह-आधारित दो-तरफा संचार उपकरण है, जो समुद्र में जाने वाले मछुआरों को मौसम की चेतावनी और आपातकालीन संदेश भेजने में मदद करता है।"}, {"q": "मध्यप्रदेश के किस शहर में 'प्रवासी भारतीय दिवस सम्मेलन' के 17वें संस्करण का आयोजन किया गया था?", "options": ["भोपाल", "इंदौर", "ग्वालियर", "उज्जैन"], "ans": 1, "exp": "जनवरी 2023 में 17वें प्रवासी भारतीय दिवस सम्मेलन का आयोजन मध्यप्रदेश की आर्थिक राजधानी इंदौर में किया गया था।"}, {"q": "भारत का पहला पूर्णतः डिजिटल बैंकिंग वाला राज्य कौन-सा बना है?", "options": ["गोवा", "केरल", "कर्नाटक", "तमिलनाडु"], "ans": 1, "exp": "केरल अपने सभी पात्र खातों में डिजिटल बैंकिंग सेवाएँ लागू करने वाला देश का पहला राज्य बना है।"}, {"q": "मध्यप्रदेश में 'बुरहानपुर' जिला किस उपलब्धि के कारण देशभर में चर्चा में रहा है?", "options": ["देश का पहला हर घर जल प्रमाणित जिला", "देश का पहला जैविक जिला", "देश का पहला पूर्ण साक्षर जिला", "देश का पहला कार्बन न्यूट्रल जिला"], "ans": 0, "exp": "बुरहानपुर देश का पहला 'हर घर जल' प्रमाणित जिला बना, जहाँ सभी ग्रामीण परिवारों को नल से स्वच्छ पेयजल उपलब्ध कराया गया।"}, {"q": "हाल ही में भारत और किस देश के मध्य 'डेजर्ट साइक्लोन' (Desert Cyclone) संयुक्त सैन्य अभ्यास आयोजित किया गया?", "options": ["सऊदी अरब", "संयुक्त अरब अमीरात (UAE)", "मिस्र", "ओमान"], "ans": 1, "exp": "भारत और संयुक्त अरब अमीरात (UAE) की थल सेनाओं के बीच राजस्थान में संयुक्त सैन्य अभ्यास 'डेजर्ट साइक्लोन' आयोजित किया गया।"}, {"q": "मध्यप्रदेश के किस स्थान पर 'ओंकारेश्वर फ्लोटिंग सोलर प्रोजेक्ट' (विश्व की सबसे बड़ी तैरती सौर ऊर्जा परियोजनाओं में से एक) स्थित है?", "options": ["खंडवा", "खरगोन", "बड़वानी", "देवास"], "ans": 0, "exp": "खंडवा जिले में नर्मदा नदी पर बने ओंकारेश्वर बांध के जलाशय में 600 मेगावाट क्षमता की फ्लोटिंग सोलर ऊर्जा परियोजना स्थापित की गई है।"}];
+    let userAnswers = new Array(questions.length).fill(null);
+    let isSubmitted = false;
+    let timeLeft = 60 * 60;
+    let timerInterval;
+
+    function renderQuiz() {
+        const qContainer = document.getElementById('questionsContainer');
+        const pGrid = document.getElementById('paletteGrid');
+        qContainer.innerHTML = '';
+        pGrid.innerHTML = '';
+
+        const labels = ['A', 'B', 'C', 'D'];
+
+        questions.forEach((item, idx) => {
+            // Palette button
+            const pBtn = document.createElement('button');
+            pBtn.className = 'p-btn';
+            pBtn.id = `p-btn-${idx}`;
+            pBtn.innerText = idx + 1;
+            pBtn.onclick = () => {
+                document.getElementById(`q-card-${idx}`).scrollIntoView({ behavior: 'smooth', block: 'center' });
+            };
+            pGrid.appendChild(pBtn);
+
+            // Question card
+            const card = document.createElement('div');
+            card.className = 'question-card';
+            card.id = `q-card-${idx}`;
+
+            let optionsHtml = '';
+            item.options.forEach((opt, optIdx) => {
+                optionsHtml += `
+                    <label class="option-label" id="opt-${idx}-${optIdx}" onclick="selectOption(${idx}, ${optIdx})">
+                        <input type="radio" name="q${idx}" value="${optIdx}" style="accent-color:#2563eb;">
+                        <span><strong>(${labels[optIdx]})</strong> ${opt}</span>
+                    </label>
+                `;
+            });
+
+            card.innerHTML = `
+                <div class="q-meta">
+                    <span class="q-num">प्रश्न ${idx + 1} / ${questions.length}</span>
+                    <span class="q-tag">MPPSC 2027 संभावित</span>
+                </div>
+                <div class="q-text">${item.q}</div>
+                <div class="options-list">${optionsHtml}</div>
+                <div class="explanation-box" id="exp-${idx}">
+                    <strong>✅ सही उत्तर: (${labels[item.ans]}) ${item.options[item.ans]}</strong><br>
+                    <strong>व्याख्या:</strong> ${item.exp}
+                </div>
+            `;
+            qContainer.appendChild(card);
+        });
+    }
+
+    function selectOption(qIdx, optIdx) {
+        if (isSubmitted) return;
+        userAnswers[qIdx] = optIdx;
+
+        for (let i = 0; i < 4; i++) {
+            const lbl = document.getElementById(`opt-${qIdx}-${i}`);
+            lbl.classList.remove('selected');
+            lbl.querySelector('input').checked = (i === optIdx);
+        }
+        document.getElementById(`opt-${qIdx}-${optIdx}`).classList.add('selected');
+        document.getElementById(`p-btn-${qIdx}`).classList.add('answered');
+    }
+
+    function submitTest() {
+        if (isSubmitted) return;
+        isSubmitted = true;
+        clearInterval(timerInterval);
+
+        let correct = 0;
+        let wrong = 0;
+        let unattempted = 0;
+
+        questions.forEach((item, idx) => {
+            const chosen = userAnswers[idx];
+            const pBtn = document.getElementById(`p-btn-${idx}`);
+            document.getElementById(`exp-${idx}`).style.display = 'block';
+
+            const correctLbl = document.getElementById(`opt-${idx}-${item.ans}`);
+            correctLbl.classList.add('correct');
+
+            if (chosen === null) {
+                unattempted++;
+            } else if (chosen === item.ans) {
+                correct++;
+                pBtn.classList.add('p-correct');
+            } else {
+                wrong++;
+                document.getElementById(`opt-${idx}-${chosen}`).classList.add('wrong');
+                pBtn.classList.add('p-wrong');
+            }
+        });
+
+        document.getElementById('totalScore').innerText = `${correct * 2} / ${questions.length * 2}`;
+        document.getElementById('correctCount').innerText = correct;
+        document.getElementById('wrongCount').innerText = wrong;
+        document.getElementById('unattemptedCount').innerText = unattempted;
+        document.getElementById('scoreBanner').style.display = 'block';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function resetTest() {
+        isSubmitted = false;
+        userAnswers = new Array(questions.length).fill(null);
+        document.getElementById('scoreBanner').style.display = 'none';
+        clearInterval(timerInterval);
+        timeLeft = 60 * 60;
+        startTimer();
+        renderQuiz();
+    }
+
+    function startTimer() {
+        timerInterval = setInterval(() => {
+            if (timeLeft <= 0) {
+                clearInterval(timerInterval);
+                submitTest();
+                return;
+            }
+            timeLeft--;
+            const mins = String(Math.floor(timeLeft / 60)).padStart(2, '0');
+            const secs = String(timeLeft % 60).padStart(2, '0');
+            document.getElementById('timer').innerText = `${mins}:${secs}`;
+        }, 1000);
+    }
+
+    renderQuiz();
+    startTimer();
+</script>
+</body>
+</html>
