@@ -1,264 +1,609 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>P05T01 - MPPSC Paid Prelims</title>
-
-<style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,"Noto Sans Devanagari",sans-serif;background:#f4f7fb;color:#222}
-header{background:#1261a0;color:white;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:12px}
-.logo{width:48px;height:48px;border-radius:50%;background:white;color:#1261a0;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:12px}
-.brand h2{margin:0;font-size:19px}
-.back{color:white;text-decoration:none;font-weight:bold;font-size:14px}
-.container{max-width:900px;margin:25px auto;padding:0 15px}
-.hero{background:white;padding:22px;border-radius:14px;text-align:center;box-shadow:0 3px 12px rgba(0,0,0,.08);margin-bottom:20px}
-.hero h1{margin:0 0 8px;color:#1261a0}
-.hero p{margin:6px;color:#555}
-.code{display:inline-block;margin-top:10px;padding:7px 15px;border-radius:20px;background:#e8f2ff;color:#1261a0;font-weight:bold}
-.question{background:white;margin-bottom:18px;padding:20px;border-radius:12px;box-shadow:0 3px 10px rgba(0,0,0,.07)}
-.question h3{margin-top:0;color:#1261a0;line-height:1.6}
-.eng{color:#444;font-size:15px;margin-bottom:15px;line-height:1.5}
-.option{display:block;padding:10px 12px;margin:8px 0;border:1px solid #ddd;border-radius:7px;cursor:pointer;line-height:1.5}
-.option:hover{background:#f0f7ff}
-.explanation{display:none;margin-top:15px;padding:15px;background:#f0f8ff;border-left:4px solid #1261a0;border-radius:7px;line-height:1.6}
-.correct{color:#16833b;font-weight:bold}
-.submit{width:100%;padding:14px;border:0;border-radius:8px;background:#1261a0;color:white;font-size:17px;font-weight:bold;cursor:pointer}
-.result{margin-top:20px;padding:18px;background:white;border-radius:12px;text-align:center;font-size:18px;font-weight:bold;display:none}
-@media(max-width:600px){.brand h2{font-size:16px}}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MPPSC Prelims 2027 - Unit 5 Mock Test 1</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #f1f5f9;
+            color: #1e293b;
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        .top-header {
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+            color: #ffffff;
+            padding: 14px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            width: 100%;
+        }
+        .brand-section {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .brand-badge {
+            background-color: #f59e0b;
+            color: #0f172a;
+            font-weight: 800;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 14px;
+            letter-spacing: 0.5px;
+        }
+        .exam-title h1 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 2px;
+        }
+        .exam-title p {
+            font-size: 12px;
+            color: #cbd5e1;
+        }
+        .header-controls {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .marking-badge {
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #fef08a;
+        }
+        .timer-box {
+            background-color: #dc2626;
+            color: #ffffff;
+            padding: 7px 14px;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 2px 6px rgba(220, 38, 38, 0.4);
+        }
+        .btn {
+            padding: 8px 14px;
+            border: none;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .btn-reset {
+            background-color: #475569;
+            color: #ffffff;
+        }
+        .btn-reset:hover {
+            background-color: #334155;
+        }
+        .btn-print {
+            background-color: #0284c7;
+            color: #ffffff;
+        }
+        .btn-print:hover {
+            background-color: #0369a1;
+        }
+        .btn-submit {
+            background-color: #16a34a;
+            color: #ffffff;
+            font-size: 14px;
+            padding: 8px 18px;
+        }
+        .btn-submit:hover {
+            background-color: #15803d;
+        }
+        .main-wrapper {
+            display: flex;
+            width: 100%;
+            flex: 1;
+            padding: 18px 20px;
+            gap: 20px;
+            align-items: flex-start;
+        }
+        .questions-area {
+            flex: 1;
+            min-width: 0;
+        }
+        .score-banner {
+            display: none;
+            background: #ffffff;
+            border-left: 6px solid #16a34a;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+        .score-banner h2 {
+            font-size: 20px;
+            color: #0f172a;
+            margin-bottom: 14px;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 12px;
+        }
+        .stat-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 12px;
+            text-align: center;
+        }
+        .stat-card .val {
+            font-size: 22px;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+        .stat-card .lbl {
+            font-size: 12px;
+            color: #64748b;
+            font-weight: 600;
+        }
+        .q-card {
+            background: #ffffff;
+            border-radius: 10px;
+            padding: 20px 24px;
+            margin-bottom: 18px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e2e8f0;
+            scroll-margin-top: 85px;
+        }
+        .q-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            border-bottom: 1px solid #f1f5f9;
+            padding-bottom: 8px;
+        }
+        .q-num {
+            background-color: #eff6ff;
+            color: #1d4ed8;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+        }
+        .q-marks {
+            font-size: 12px;
+            color: #64748b;
+            font-weight: 600;
+        }
+        .q-text {
+            font-size: 16px;
+            font-weight: 600;
+            color: #0f172a;
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .option-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.18s ease;
+            background-color: #ffffff;
+        }
+        .option-item:hover {
+            background-color: #f8fafc;
+            border-color: #3b82f6;
+        }
+        .option-item.selected {
+            background-color: #eff6ff;
+            border-color: #2563eb;
+            font-weight: 600;
+        }
+        .option-item.correct {
+            background-color: #dcfce7 !important;
+            border-color: #16a34a !important;
+            color: #14532d;
+            font-weight: 700;
+        }
+        .option-item.wrong {
+            background-color: #fee2e2 !important;
+            border-color: #dc2626 !important;
+            color: #7f1d1d;
+            font-weight: 700;
+        }
+        .opt-badge {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background-color: #e2e8f0;
+            color: #334155;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 13px;
+            flex-shrink: 0;
+        }
+        .option-item.selected .opt-badge {
+            background-color: #2563eb;
+            color: #ffffff;
+        }
+        .option-item.correct .opt-badge {
+            background-color: #16a34a;
+            color: #ffffff;
+        }
+        .option-item.wrong .opt-badge {
+            background-color: #dc2626;
+            color: #ffffff;
+        }
+        .explanation-box {
+            display: none;
+            margin-top: 16px;
+            padding: 14px 16px;
+            background-color: #fffbeb;
+            border-left: 4px solid #f59e0b;
+            border-radius: 6px;
+            font-size: 14px;
+            line-height: 1.6;
+            color: #334155;
+        }
+        .explanation-box strong {
+            color: #b45309;
+        }
+        .sidebar-palette {
+            width: 310px;
+            flex-shrink: 0;
+            background: #ffffff;
+            border-radius: 10px;
+            padding: 18px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+            border: 1px solid #e2e8f0;
+            position: sticky;
+            top: 82px;
+        }
+        .palette-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+        }
+        .legend-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 14px;
+            font-size: 12px;
+            color: #475569;
+        }
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 4px;
+            display: inline-block;
+        }
+        .palette-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+            max-height: 62vh;
+            overflow-y: auto;
+            padding-right: 2px;
+        }
+        .p-btn {
+            height: 36px;
+            border: 1px solid #cbd5e1;
+            background-color: #f8fafc;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 13px;
+            color: #334155;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .p-btn:hover {
+            border-color: #2563eb;
+        }
+        .p-btn.attempted {
+            background-color: #2563eb;
+            color: #ffffff;
+            border-color: #1d4ed8;
+        }
+        .p-btn.p-correct {
+            background-color: #16a34a;
+            color: #ffffff;
+            border-color: #15803d;
+        }
+        .p-btn.p-wrong {
+            background-color: #dc2626;
+            color: #ffffff;
+            border-color: #b91c1c;
+        }
+        @media (max-width: 900px) {
+            .main-wrapper {
+                flex-direction: column;
+            }
+            .sidebar-palette {
+                width: 100%;
+                position: static;
+            }
+        }
+        @media print {
+            .top-header, .sidebar-palette, .btn {
+                display: none !important;
+            }
+            .main-wrapper {
+                padding: 0;
+            }
+            .q-card {
+                break-inside: avoid;
+                box-shadow: none;
+                border: 1px solid #ccc;
+            }
+            .explanation-box {
+                display: block !important;
+            }
+        }
+    </style>
 </head>
-
 <body>
 
-<header>
-<div class="brand">
-<div class="logo">MPPSC</div>
-<h2>MPPSC MCQ Hub V14</h2>
-</div>
-
-<a class="back" href="../index.html">← Back to Unit 5</a>
+<header class="top-header">
+    <div class="brand-section">
+        <div class="brand-badge">MPPSC PORTAL</div>
+        <div class="exam-title">
+            <h1>MPPSC Prelims 2027 (New Syllabus) — Unit-5 : Test-1</h1>
+            <p>भारत एवं मध्य प्रदेश की संवैधानिक व्यवस्था | कुल प्रश्न: 50 | पूर्णांक: 100</p>
+        </div>
+    </div>
+    <div class="header-controls">
+        <div class="marking-badge">सही: +2.00 | गलत: -0.66 (1/3 Negative)</div>
+        <div class="timer-box">⏱ <span id="timer">60:00</span></div>
+        <button class="btn btn-reset" onclick="resetTest()">↻ Reset</button>
+        <button class="btn btn-print" onclick="window.print()">🖨 Print / PDF</button>
+        <button class="btn btn-submit" id="submitBtn" onclick="submitTest()">✔ Submit Test</button>
+    </div>
 </header>
 
-<div class="container">
+<div class="main-wrapper">
+    <div class="questions-area">
+        <div class="score-banner" id="scoreBanner">
+            <h2>📊 परीक्षा परिणाम एवं विश्लेषण (Unit-5 Test-1 Scorecard)</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="val" id="totalScore" style="color: #1d4ed8;">0.00</div>
+                    <div class="lbl">कुल प्राप्तांक (100 में से)</div>
+                </div>
+                <div class="stat-card">
+                    <div class="val" id="correctCount" style="color: #16a34a;">0</div>
+                    <div class="lbl">सही उत्तर (+2.00)</div>
+                </div>
+                <div class="stat-card">
+                    <div class="val" id="wrongCount" style="color: #dc2626;">0</div>
+                    <div class="lbl">गलत उत्तर (-0.66)</div>
+                </div>
+                <div class="stat-card">
+                    <div class="val" id="unattemptedCount" style="color: #64748b;">50</div>
+                    <div class="lbl">अनुत्तरित (0.00)</div>
+                </div>
+                <div class="stat-card">
+                    <div class="val" id="accuracyPct" style="color: #d97706;">0%</div>
+                    <div class="lbl">सटीकता (Accuracy)</div>
+                </div>
+            </div>
+        </div>
 
-<section class="hero">
-<h1>Paid Course MPPSC 2027</h1>
-<p><strong>Unit 5 — भारत एवं म.प्र. की संवैधानिक व्यवस्था</strong></p>
-<p><strong>Test 01 / परीक्षण 01</strong></p>
-<div class="code">P05T01</div>
-</section>
+        <div id="questionsContainer"></div>
+    </div>
 
-
-<!-- QUESTION 1 -->
-
-<div class="question">
-
-<h3>Q1. भारतीय संविधान में अंतर्राज्यीय नदी जल विवादों के संबंध में कौन-सा अनुच्छेद है?</h3>
-
-<div class="eng">
-<b>Q1. Which Article of the Indian Constitution deals with inter-State river water disputes?</b>
+    <aside class="sidebar-palette">
+        <div class="palette-title">
+            <span>Question Palette (1–50)</span>
+            <span id="attemptedSummary" style="color:#2563eb;">0/50</span>
+        </div>
+        <div class="legend-grid">
+            <div class="legend-item"><span class="dot" style="background:#f8fafc;border:1px solid #cbd5e1;"></span> शेष (Not Visited)</div>
+            <div class="legend-item"><span class="dot" style="background:#2563eb;"></span> उत्तरित (Answered)</div>
+            <div class="legend-item"><span class="dot" style="background:#16a34a;"></span> सही (Correct)</div>
+            <div class="legend-item"><span class="dot" style="background:#dc2626;"></span> गलत (Wrong)</div>
+        </div>
+        <div class="palette-grid" id="paletteGrid"></div>
+    </aside>
 </div>
-
-<label class="option"><input type="radio" name="q1" value="A"> A. अनुच्छेद 261 / Article 261</label>
-<label class="option"><input type="radio" name="q1" value="B"> B. अनुच्छेद 262 / Article 262</label>
-<label class="option"><input type="radio" name="q1" value="C"> C. अनुच्छेद 263 / Article 263</label>
-<label class="option"><input type="radio" name="q1" value="D"> D. अनुच्छेद 264 / Article 264</label>
-
-<div class="explanation" id="e1">
-<b class="correct">सही उत्तर / Correct Answer: B. अनुच्छेद 262 / Article 262</b>
-<br><br>
-
-<b>हिंदी व्याख्या:</b><br>
-अनुच्छेद 262 अंतर्राज्यीय नदियों या नदी घाटियों के जल से संबंधित विवादों के निपटारे का प्रावधान करता है।
-
-<br><br>
-
-<b>English Explanation:</b><br>
-Article 262 provides for the adjudication of disputes relating to the waters of inter-State rivers or river valleys.
-</div>
-
-</div>
-
-
-<!-- QUESTION 2 -->
-
-<div class="question">
-
-<h3>Q2. राज्य के मुख्यमंत्री की नियुक्ति कौन करता है?</h3>
-
-<div class="eng">
-<b>Q2. Who appoints the Chief Minister of a State?</b>
-</div>
-
-<label class="option"><input type="radio" name="q2" value="A"> A. राष्ट्रपति / President</label>
-<label class="option"><input type="radio" name="q2" value="B"> B. राज्यपाल / Governor</label>
-<label class="option"><input type="radio" name="q2" value="C"> C. विधानसभा अध्यक्ष / Speaker</label>
-<label class="option"><input type="radio" name="q2" value="D"> D. उच्च न्यायालय के मुख्य न्यायाधीश / Chief Justice of High Court</label>
-
-<div class="explanation" id="e2">
-<b class="correct">सही उत्तर / Correct Answer: B. राज्यपाल / Governor</b>
-<br><br>
-
-<b>हिंदी व्याख्या:</b><br>
-भारतीय संविधान के अनुसार राज्य के मुख्यमंत्री की नियुक्ति राज्यपाल करता है। सामान्यतः विधानसभा में बहुमत प्राप्त दल या गठबंधन के नेता को मुख्यमंत्री नियुक्त किया जाता है।
-
-<br><br>
-
-<b>English Explanation:</b><br>
-The Governor appoints the Chief Minister of a State. Normally, the leader of the party or coalition commanding a majority in the Legislative Assembly is appointed as Chief Minister.
-</div>
-
-</div>
-
-
-<!-- QUESTION 3 -->
-
-<div class="question">
-
-<h3>Q3. पंचायती राज संस्थाओं से संबंधित विषय किस अनुसूची में दिए गए हैं?</h3>
-
-<div class="eng">
-<b>Q3. Subjects related to Panchayati Raj institutions are listed in which Schedule of the Constitution?</b>
-</div>
-
-<label class="option"><input type="radio" name="q3" value="A"> A. 9वीं अनुसूची / Ninth Schedule</label>
-<label class="option"><input type="radio" name="q3" value="B"> B. 10वीं अनुसूची / Tenth Schedule</label>
-<label class="option"><input type="radio" name="q3" value="C"> C. 11वीं अनुसूची / Eleventh Schedule</label>
-<label class="option"><input type="radio" name="q3" value="D"> D. 12वीं अनुसूची / Twelfth Schedule</label>
-
-<div class="explanation" id="e3">
-<b class="correct">सही उत्तर / Correct Answer: C. 11वीं अनुसूची / Eleventh Schedule</b>
-<br><br>
-
-<b>हिंदी व्याख्या:</b><br>
-11वीं अनुसूची में पंचायती राज संस्थाओं से संबंधित 29 विषय दिए गए हैं। इसे 73वें संविधान संशोधन अधिनियम, 1992 द्वारा जोड़ा गया था।
-
-<br><br>
-
-<b>English Explanation:</b><br>
-The Eleventh Schedule contains 29 subjects related to Panchayati Raj institutions. It was added through the 73rd Constitutional Amendment Act, 1992.
-</div>
-
-</div>
-
-
-<!-- QUESTION 4 -->
-
-<div class="question">
-
-<h3>Q4. भारतीय संविधान का संरक्षक किसे माना जाता है?</h3>
-
-<div class="eng">
-<b>Q4. Who is regarded as the guardian of the Constitution of India?</b>
-</div>
-
-<label class="option"><input type="radio" name="q4" value="A"> A. संसद / Parliament</label>
-<label class="option"><input type="radio" name="q4" value="B"> B. राष्ट्रपति / President</label>
-<label class="option"><input type="radio" name="q4" value="C"> C. सर्वोच्च न्यायालय / Supreme Court</label>
-<label class="option"><input type="radio" name="q4" value="D"> D. निर्वाचन आयोग / Election Commission</label>
-
-<div class="explanation" id="e4">
-<b class="correct">सही उत्तर / Correct Answer: C. सर्वोच्च न्यायालय / Supreme Court</b>
-<br><br>
-
-<b>हिंदी व्याख्या:</b><br>
-सर्वोच्च न्यायालय को संविधान का संरक्षक माना जाता है। न्यायिक पुनरावलोकन के माध्यम से वह कानूनों और सरकारी कार्यों की संवैधानिकता की जांच कर सकता है।
-
-<br><br>
-
-<b>English Explanation:</b><br>
-The Supreme Court is regarded as the guardian of the Constitution. Through judicial review, it can examine the constitutional validity of laws and governmental actions.
-</div>
-
-</div>
-
-
-<!-- QUESTION 5 -->
-
-<div class="question">
-
-<h3>Q5. भारत के राष्ट्रपति का निर्वाचन किसके द्वारा किया जाता है?</h3>
-
-<div class="eng">
-<b>Q5. Who elects the President of India?</b>
-</div>
-
-<label class="option"><input type="radio" name="q5" value="A"> A. केवल लोकसभा / Lok Sabha only</label>
-<label class="option"><input type="radio" name="q5" value="B"> B. केवल राज्यसभा / Rajya Sabha only</label>
-<label class="option"><input type="radio" name="q5" value="C"> C. निर्वाचक मंडल / Electoral College</label>
-<label class="option"><input type="radio" name="q5" value="D"> D. जनता द्वारा प्रत्यक्ष मतदान / Direct election by the people</label>
-
-<div class="explanation" id="e5">
-<b class="correct">सही उत्तर / Correct Answer: C. निर्वाचक मंडल / Electoral College</b>
-<br><br>
-
-<b>हिंदी व्याख्या:</b><br>
-राष्ट्रपति का चुनाव एक निर्वाचक मंडल द्वारा किया जाता है, जिसमें संसद के दोनों सदनों के निर्वाचित सदस्य तथा राज्यों और कुछ केंद्रशासित प्रदेशों की विधानसभाओं के निर्वाचित सदस्य शामिल होते हैं।
-
-<br><br>
-
-<b>English Explanation:</b><br>
-The President is elected by an Electoral College consisting of elected members of both Houses of Parliament and elected members of the Legislative Assemblies of the States and certain Union Territories.
-</div>
-
-</div>
-
-
-<button class="submit" onclick="checkAnswers()">
-Submit Test / टेस्ट जमा करें
-</button>
-
-<div class="result" id="result"></div>
-
-</div>
-
 
 <script>
+    const quizData = [{"q": "भारतीय संविधान सभा में 'उद्देश्य प्रस्ताव' (Objectives Resolution) पंडित जवाहरलाल नेहरू द्वारा कब प्रस्तुत किया गया था?", "opts": ["9 दिसंबर, 1946", "11 दिसंबर, 1946", "22 जनवरी, 1947", "13 दिसंबर, 1946"], "ans": 3, "exp": "पंडित जवाहरलाल नेहरू ने 13 दिसंबर, 1946 को संविधान सभा की पाँचवीं बैठक में ऐतिहासिक 'उद्देश्य प्रस्ताव' प्रस्तुत किया था, जिसे सर्वसम्मति से 22 जनवरी, 1947 को स्वीकार किया गया। यही प्रस्ताव आगे चलकर भारतीय संविधान की प्रस्तावना का आधार बना।"}, {"q": "भारतीय संविधान के किस अनुच्छेद के अंतर्गत राष्ट्रपति को 'अध्यादेश' (Ordinance) जारी करने की शक्ति प्राप्त है?", "opts": ["अनुच्छेद 143", "अनुच्छेद 213", "अनुच्छेद 123", "अनुच्छेद 356"], "ans": 2, "exp": "अनुच्छेद 123 के तहत भारत के राष्ट्रपति को संसद के विश्रांतिकाल (जब दोनों या कोई एक सदन सत्र में न हो) के दौरान अध्यादेश जारी करने की विधायी शक्ति प्राप्त है। वहीं, राज्यों के राज्यपाल को अनुच्छेद 213 के अंतर्गत यह शक्ति प्राप्त है।"}, {"q": "मध्य प्रदेश के प्रथम राज्यपाल (Governor) कौन थे?", "opts": ["डॉ. बी. पट्टाभि सीतारमैया", "श्री हरि विनायक पाटस्कर", "श्री के. सी. रेड्डी", "श्री सत्यनारायण सिन्हा"], "ans": 0, "exp": "1 नवंबर, 1956 को मध्य प्रदेश के गठन के पश्चात डॉ. भोगराजू पट्टाभि सीतारमैया राज्य के प्रथम राज्यपाल बने थे। उनका कार्यकाल 1 नवंबर, 1956 से 13 जून, 1957 तक रहा।"}, {"q": "73वें संविधान संशोधन अधिनियम, 1992 के तहत पंचायती राज संस्थाओं को संविधान के किस भाग और अनुसूची में स्थान दिया गया?", "opts": ["भाग-IX (A) एवं 12वीं अनुसूची", "भाग-IX एवं 11वीं अनुसूची", "भाग-X एवं 11वीं अनुसूची", "भाग-XI एवं 12वीं अनुसूची"], "ans": 1, "exp": "73वें संविधान संशोधन अधिनियम, 1992 (जो 24 अप्रैल, 1993 से लागू हुआ) द्वारा संविधान में 'भाग-IX' (अनुच्छेद 243 से 243-O तक) और '11वीं अनुसूची' जोड़ी गई, जिसमें पंचायतों के कार्यक्षेत्र से संबंधित 29 विषय शामिल हैं।"}, {"q": "सर्वोच्च न्यायालय के न्यायाधीशों की नियुक्ति के लिए 'कॉलेजियम प्रणाली' (Collegium System) की शुरुआत किस वर्ष के प्रसिद्ध वाद से हुई?", "opts": ["केशवानंद भारती वाद (1973)", "मिनर्वा मिल्स वाद (1980)", "एस. पी. गुप्ता वाद (1981)", "द्वितीय न्यायाधीश मामला (1993)"], "ans": 3, "exp": "सुप्रीम कोर्ट एडवोकेट्स-ऑन-रिकॉर्ड एसोसिएशन बनाम भारत संघ (1993) जिसे 'द्वितीय न्यायाधीश मामला' कहा जाता है, में सर्वोच्च न्यायालय ने अनुच्छेद 124 के तहत 'परामर्श' का अर्थ 'सहमति' निर्धारित करते हुए कॉलेजियम प्रणाली को जन्म दिया।"}, {"q": "भारतीय संविधान में 'राज्य के नीति निर्देशक सिद्धांत' (DPSP) किस देश के संविधान से प्रेरित हैं?", "opts": ["कनाडा", "ऑस्ट्रेलिया", "आयरलैंड", "संयुक्त राज्य अमेरिका"], "ans": 2, "exp": "संविधान के भाग-IV (अनुच्छेद 36 से 51) में वर्णित राज्य के नीति निर्देशक तत्व आयरलैंड के संविधान (1937) से लिए गए हैं, जबकि आयरलैंड ने इन्हें स्पेन के संविधान से ग्रहण किया था।"}, {"q": "मध्य प्रदेश राज्य निर्वाचन आयोग (Madhya Pradesh State Election Commission) का गठन कब किया गया था?", "opts": ["1 फरवरी, 1994", "15 अगस्त, 1994", "26 जनवरी, 1995", "24 अप्रैल, 1993"], "ans": 0, "exp": "73वें और 74वें संविधान संशोधन के अनुपालन में मध्य प्रदेश राज्य निर्वाचन आयोग का गठन 1 फरवरी, 1994 को किया गया। श्री एन. बी. लोहानी इसके प्रथम राज्य निर्वाचन आयुक्त थे।"}, {"q": "किस संविधान संशोधन द्वारा भारत में मतदान करने की न्यूनतम आयु 21 वर्ष से घटाकर 18 वर्ष कर दी गई?", "opts": ["42वां संविधान संशोधन", "61वां संविधान संशोधन", "44वां संविधान संशोधन", "52वां संविधान संशोधन"], "ans": 1, "exp": "61वें संविधान संशोधन अधिनियम, 1988 (जो 28 मार्च, 1989 से प्रभावी हुआ) द्वारा संविधान के अनुच्छेद 326 में संशोधन करके लोकसभा एवं राज्य विधानसभा चुनावों में वयस्क मताधिकार की आयु 21 वर्ष से घटाकर 18 वर्ष कर दी गई।"}, {"q": "भारतीय संसद के दोनों सदनों की 'संयुक्त बैठक' (Joint Sitting) की अध्यक्षता कौन करता है?", "opts": ["भारत के राष्ट्रपति", "राज्यसभा के सभापति (उपराष्ट्रपति)", "प्रधानमंत्री", "लोकसभा अध्यक्ष"], "ans": 3, "exp": "अनुच्छेद 108 के तहत साधारण विधेयक पर गतिरोध की स्थिति में राष्ट्रपति संयुक्त बैठक आहूत करते हैं, लेकिन अनुच्छेद 118(4) के अनुसार इस संयुक्त बैठक की अध्यक्षता लोकसभा अध्यक्ष (Speaker) द्वारा की जाती है।"}, {"q": "मध्य प्रदेश उच्च न्यायालय (Madhya Pradesh High Court) की मुख्य पीठ जबलपुर में स्थित है, इसकी दो खंडपीठें (Benches) कहां स्थित हैं?", "opts": ["भोपाल और उज्जैन", "ग्वालियर और भोपाल", "इंदौर और ग्वालियर", "इंदौर और उज्जैन"], "ans": 2, "exp": "मध्य प्रदेश उच्च न्यायालय की स्थापना 1956 में जबलपुर में की गई थी। प्रशासनिक सुविधा के लिए 28 नवंबर, 1968 को राष्ट्रपति की अधिसूचना द्वारा इसकी दो स्थायी खंडपीठें इंदौर और ग्वालियर में स्थापित की गईं।"}, {"q": "भारतीय संविधान के अनुच्छेद 32 के अंतर्गत सर्वोच्च न्यायालय कितने प्रकार की 'रिट' (Writs) जारी कर सकता है?", "opts": ["5 प्रकार की", "4 प्रकार की", "6 प्रकार की", "3 प्रकार की"], "ans": 0, "exp": "मौलिक अधिकारों के प्रवर्तन हेतु अनुच्छेद 32 के तहत सर्वोच्च न्यायालय और अनुच्छेद 226 के तहत उच्च न्यायालय 5 प्रकार की रिट जारी कर सकते हैं: बंदी प्रत्यक्षीकरण, परमादेश, प्रतिषेध, उत्प्रेषण और अधिकार पृच्छा।"}, {"q": "भारत के नियंत्रक एवं महालेखा परीक्षक (CAG) की नियुक्ति किस अनुच्छेद के अंतर्गत की जाती है?", "opts": ["अनुच्छेद 76", "अनुच्छेद 148", "अनुच्छेद 280", "अनुच्छेद 324"], "ans": 1, "exp": "संविधान के भाग-V के अंतर्गत अनुच्छेद 148 में भारत के नियंत्रक एवं महालेखा परीक्षक (CAG) के स्वतंत्र पद का प्रावधान है, जिनकी नियुक्ति राष्ट्रपति द्वारा की जाती है। उनका कार्यकाल 6 वर्ष या 65 वर्ष की आयु (जो भी पहले हो) तक होता है।"}, {"q": "मध्य प्रदेश पंचायती राज एवं ग्राम स्वराज अधिनियम, 1993 के अंतर्गत 'ग्राम सभा' की वर्ष में कम से कम कितनी बैठकें आयोजित करना अनिवार्य है?", "opts": ["दो बैठकें", "तीन बैठकें", "छह बैठकें", "चार बैठकें"], "ans": 3, "exp": "मध्य प्रदेश पंचायती राज अधिनियम की धारा 6 के अनुसार ग्राम सभा की वर्ष में कम से कम चार बैठकें (जनवरी, अप्रैल, जुलाई और अक्टूबर माह में) आयोजित करना अनिवार्य है।"}, {"q": "भारतीय संविधान में 'मौलिक कर्तव्यों' (Fundamental Duties) को किस समिति की सिफारिश पर शामिल किया गया था?", "opts": ["सरकारिया समिति", "वर्मा समिति", "सरदार स्वर्ण सिंह समिति", "बलवंत राय मेहता समिति"], "ans": 2, "exp": "42वें संविधान संशोधन अधिनियम, 1976 द्वारा सरदार स्वर्ण सिंह समिति की अनुशंसा पर संविधान में भाग-IV (A) और अनुच्छेद 51-A जोड़कर 10 मौलिक कर्तव्यों को शामिल किया गया। 86वें संशोधन (2002) द्वारा 11वां मौलिक कर्तव्य जोड़ा गया।"}, {"q": "मध्य प्रदेश के एकमात्र मुख्यमंत्री कौन रहे हैं, जो भारत के किसी राज्य के राज्यपाल भी बने तथा जिनकी मृत्यु पद पर रहते हुए नहीं हुई, बल्कि सबसे कम कार्यकाल (13 दिन) के लिए मुख्यमंत्री रहे?", "opts": ["राजा नरेशचंद्र सिंह", "भगवंतराव मंडलोई", "कैलाश नाथ काटजू", "गोविंद नारायण सिंह"], "ans": 0, "exp": "सारंगढ़ रियासत के राजा नरेशचंद्र सिंह मध्य प्रदेश के प्रथम आदिवासी मुख्यमंत्री थे, जिनका कार्यकाल सबसे कम (13 मार्च, 1969 से 25 मार्च, 1969 तक — केवल 13 दिन) रहा था।"}, {"q": "राष्ट्रीय मानवाधिकार आयोग (NHRC) के अध्यक्ष एवं सदस्यों का कार्यकाल कितना होता है?", "opts": ["5 वर्ष या 70 वर्ष की आयु तक", "3 वर्ष या 70 वर्ष की आयु तक", "6 वर्ष या 65 वर्ष की आयु तक", "5 वर्ष या 65 वर्ष की आयु तक"], "ans": 1, "exp": "मानवाधिकार संरक्षण (संशोधन) अधिनियम, 2019 के अनुसार राष्ट्रीय मानवाधिकार आयोग (NHRC) के अध्यक्ष एवं सदस्यों का कार्यकाल 5 वर्ष से घटाकर 3 वर्ष या 70 वर्ष की आयु (जो भी पहले हो) कर दिया गया है।"}, {"q": "भारतीय संविधान की 'प्रस्तावना' (Preamble) में अब तक कितनी बार संशोधन किया गया है?", "opts": ["दो बार", "तीन बार", "कभी नहीं", "केवल एक बार"], "ans": 3, "exp": "भारतीय संविधान की प्रस्तावना में अब तक केवल एक बार 42वें संविधान संशोधन अधिनियम, 1976 द्वारा संशोधन किया गया है, जिसके माध्यम से इसमें तीन नए शब्द—'समाजवादी', 'पंथनिरपेक्ष' और 'अखंडता' जोड़े गए।"}, {"q": "मध्य प्रदेश विधानसभा के प्रथम अध्यक्ष (Speaker) कौन थे?", "opts": ["पं. काशीप्रसाद पांडे", "श्री तेजलाल टेंभरे", "पं. कुंजीलाल दुबे", "श्री गुलशेर अहमद"], "ans": 2, "exp": "पंडित कुंजीलाल दुबे मध्य प्रदेश विधानसभा के प्रथम अध्यक्ष थे, जिन्होंने 1956 से 1967 तक सर्वाधिक लंबे समय तक विधानसभा अध्यक्ष पद को सुशोभित किया। उन्हें 'मध्य प्रदेश का विधि पुरुष' भी कहा जाता है।"}, {"q": "भारत के राष्ट्रपति के निर्वाचन मंडल (Electoral College) में निम्नलिखित में से कौन शामिल नहीं होता है?", "opts": ["विधान परिषदों के निर्वाचित सदस्य", "लोकसभा के निर्वाचित सदस्य", "राज्यसभा के निर्वाचित सदस्य", "दिल्ली और पुडुचेरी विधानसभाओं के निर्वाचित सदस्य"], "ans": 0, "exp": "अनुच्छेद 54 के अनुसार राष्ट्रपति के निर्वाचन मंडल में संसद के दोनों सदनों के निर्वाचित सदस्य, राज्यों की विधानसभाओं के निर्वाचित सदस्य तथा दिल्ली व पुडुचेरी विधानसभाओं के निर्वाचित सदस्य शामिल होते हैं। विधान परिषदों के सदस्य और मनोनीत सदस्य इसमें भाग नहीं लेते।"}, {"q": "मध्य प्रदेश में 'लोक सेवा गारंटी अधिनियम' (Public Services Guarantee Act) लागू करने वाला देश का पहला राज्य कब बना?", "opts": ["15 अगस्त, 2010", "25 सितंबर, 2010", "2 अक्टूबर, 2011", "1 नवंबर, 2010"], "ans": 1, "exp": "सुशासन की दिशा में ऐतिहासिक पहल करते हुए मध्य प्रदेश 'लोक सेवाओं के प्रदान की गारंटी अधिनियम, 2010' को 25 सितंबर, 2010 (पंडित दीनदयाल उपाध्याय की जयंती) से लागू करने वाला देश का पहला राज्य बना।"}, {"q": "संविधान के किस अनुच्छेद के तहत 'अखिल भारतीय सेवाओं' (All India Services) के सृजन की विशेष शक्ति राज्यसभा को प्राप्त है?", "opts": ["अनुच्छेद 249", "अनुच्छेद 315", "अनुच्छेद 320", "अनुच्छेद 312"], "ans": 3, "exp": "अनुच्छेद 312 के अंतर्गत यदि राज्यसभा अपने उपस्थित और मत देने वाले सदस्यों के कम से कम दो-तिहाई बहुमत से संकल्प पारित कर दे कि राष्ट्रीय हित में ऐसा करना आवश्यक है, तो संसद विधि द्वारा नई अखिल भारतीय सेवा का सृजन कर सकती है।"}, {"q": "संघ लोक सेवा आयोग (UPSC) के अध्यक्ष एवं सदस्यों को पद से हटाने का अधिकार किसे प्राप्त है?", "opts": ["संसद को", "सर्वोच्च न्यायालय को", "भारत के राष्ट्रपति को", "प्रधानमंत्री को"], "ans": 2, "exp": "अनुच्छेद 317 के अनुसार संघ लोक सेवा आयोग (UPSC) तथा राज्य लोक सेवा आयोग (SPSC) के अध्यक्ष या सदस्यों को कदाचार के आधार पर सर्वोच्च न्यायालय की जांच के पश्चात केवल भारत के राष्ट्रपति द्वारा ही पद से हटाया जा सकता है।"}, {"q": "मध्य प्रदेश में 73वें संविधान संशोधन अधिनियम के तहत त्रिस्तरीय पंचायत चुनाव कराने वाला देश का पहला राज्य कौन-सा था?", "opts": ["मध्य प्रदेश", "राजस्थान", "कर्नाटक", "आंध्र प्रदेश"], "ans": 0, "exp": "73वें संविधान संशोधन अधिनियम, 1992 के लागू होने के पश्चात नए अधिनियम (म.प्र. पंचायती राज एवं ग्राम स्वराज अधिनियम, 1993) के तहत पंचायत चुनाव कराने वाला मध्य प्रदेश देश का पहला राज्य बना।"}, {"q": "भारतीय संविधान का कौन-सा अनुच्छेद 'अस्पृश्यता के अंत' (Abolition of Untouchability) और उसके किसी भी रूप में आचरण को निषिद्ध करता है?", "opts": ["अनुच्छेद 15", "अनुच्छेद 17", "अनुच्छेद 18", "अनुच्छेद 16"], "ans": 1, "exp": "मौलिक अधिकारों के अंतर्गत समानता के अधिकार में अनुच्छेद 17 अस्पृश्यता का अंत करता है और किसी भी रूप में इसके आचरण को दंडनीय अपराध घोषित करता है।"}, {"q": "मध्य प्रदेश की प्रथम महिला राज्यपाल (First Woman Governor) कौन थीं?", "opts": ["श्रीमती उमा भारती", "श्रीमती जमुना देवी", "श्रीमती आनंदीबेन पटेल", "सुश्री सरला ग्रेवाल"], "ans": 3, "exp": "सुश्री सरला ग्रेवाल मध्य प्रदेश की प्रथम महिला राज्यपाल थीं, जिन्होंने 31 मार्च, 1989 से 5 फरवरी, 1990 तक इस पद पर कार्य किया। वे भारत की दूसरी महिला आईएएस अधिकारी भी थीं।"}, {"q": "भारतीय संविधान के किस अनुच्छेद में 'वार्षिक वित्तीय विवरण' (Annual Financial Statement — बजट) का उल्लेख है?", "opts": ["अनुच्छेद 110", "अनुच्छेद 117", "अनुच्छेद 112", "अनुच्छेद 266"], "ans": 2, "exp": "संविधान में 'बजट' शब्द का उल्लेख नहीं है, बल्कि अनुच्छेद 112 में इसे 'वार्षिक वित्तीय विवरण' कहा गया है। वहीं अनुच्छेद 110 में धन विधेयक की परिभाषा दी गई है।"}, {"q": "राष्ट्रीय अनुसूचित जनजाति आयोग (NCST) का गठन किस संविधान संशोधन अधिनियम द्वारा किया गया?", "opts": ["89वां संविधान संशोधन, 2003", "65वां संविधान संशोधन, 1990", "102वां संविधान संशोधन, 2018", "91वां संविधान संशोधन, 2003"], "ans": 0, "exp": "89वें संविधान संशोधन अधिनियम, 2003 द्वारा संयुक्त राष्ट्रीय अनुसूचित जाति एवं जनजाति आयोग को विभाजित करके अनुच्छेद 338-A के अंतर्गत एक पृथक 'राष्ट्रीय अनुसूचित जनजाति आयोग' (NCST) की स्थापना 19 फरवरी, 2004 को की गई।"}, {"q": "मध्य प्रदेश के प्रथम मुख्य न्यायाधीश (Chief Justice) कौन थे?", "opts": ["न्यायमूर्ति पी. वी. दीक्षित", "न्यायमूर्ति मोहम्मद हिदायतुल्लाह", "न्यायमूर्ति जी. पी. सिंह", "न्यायमूर्ति जे. एस. वर्मा"], "ans": 1, "exp": "न्यायमूर्ति मोहम्मद हिदायतुल्लाह 1 नवंबर, 1956 को मध्य प्रदेश उच्च न्यायालय के प्रथम मुख्य न्यायाधीश नियुक्त हुए। वे आगे चलकर भारत के 11वें मुख्य न्यायाधीश, कार्यवाहक राष्ट्रपति और उपराष्ट्रपति भी बने।"}, {"q": "निम्नलिखित में से किस संविधान संशोधन द्वारा 'संपत्ति के अधिकार' (Right to Property) को मौलिक अधिकारों की सूची से हटाकर अनुच्छेद 300-A के तहत विधिक अधिकार बनाया गया?", "opts": ["42वां संविधान संशोधन, 1976", "24वां संविधान संशोधन, 1971", "25वां संविधान संशोधन, 1971", "44वां संविधान संशोधन, 1978"], "ans": 3, "exp": "44वें संविधान संशोधन अधिनियम, 1978 द्वारा अनुच्छेद 19(1)(च) और अनुच्छेद 31 को निरस्त करके संपत्ति के अधिकार को मौलिक अधिकार से हटाया गया तथा भाग-XII में अनुच्छेद 300-A के अंतर्गत कानूनी (विधिक) अधिकार बनाया गया।"}, {"q": "भारत के महान्यायवादी (Attorney General of India) के संबंध में कौन-सा कथन सही है?", "opts": ["इनकी नियुक्ति अनुच्छेद 165 के तहत होती है", "इनका कार्यकाल 5 वर्ष का निश्चित होता है", "ये संसद की कार्यवाही में भाग ले सकते हैं, परंतु मतदान नहीं कर सकते", "ये सर्वोच्च न्यायालय में भारत सरकार का पक्ष नहीं रख सकते"], "ans": 2, "exp": "अनुच्छेद 76 के तहत राष्ट्रपति द्वारा नियुक्त महान्यायवादी भारत सरकार के सर्वोच्च विधि अधिकारी होते हैं। अनुच्छेद 88 के अनुसार उन्हें संसद के दोनों सदनों की कार्यवाही में बोलने और भाग लेने का अधिकार है, किंतु मतदान का अधिकार नहीं है।"}, {"q": "मध्य प्रदेश में 'नगरीय निकायों' (Urban Local Bodies) के अंतर्गत वर्तमान में कुल कितने नगर निगम (Municipal Corporations) कार्यरत हैं?", "opts": ["16 नगर निगम", "14 नगर निगम", "18 नगर निगम", "15 नगर निगम"], "ans": 0, "exp": "मध्य प्रदेश में 74वें संविधान संशोधन अधिनियम के तहत त्रिस्तरीय नगरीय प्रशासन व्यवस्था लागू है, जिसके अंतर्गत वर्तमान में कुल 16 नगर निगम (जैसे इंदौर, भोपाल, जबलपुर, ग्वालियर, उज्जैन, सागर, रीवा, सतना, सिंगरौली, कटनी, देवास, रतलाम, बुरहानपुर, खंडवा, छिंदवाड़ा, मुरैना) कार्यरत हैं।"}, {"q": "राज्य मंत्रिपरिषद की अधिकतम सदस्य संख्या विधानसभा की कुल सदस्य संख्या के कितने प्रतिशत से अधिक नहीं हो सकती?", "opts": ["10 प्रतिशत", "15 प्रतिशत", "20 प्रतिशत", "12 प्रतिशत"], "ans": 1, "exp": "91वें संविधान संशोधन अधिनियम, 2003 द्वारा अनुच्छेद 164(1A) जोड़ा गया, जिसके अनुसार किसी राज्य में मुख्यमंत्री सहित मंत्रियों की कुल संख्या उस राज्य की विधानसभा की कुल सदस्य संख्या के 15% से अधिक नहीं होगी (और न्यूनतम 12 से कम नहीं होगी)।"}, {"q": "भारत निर्वाचन आयोग (Election Commission of India) की स्थापना कब की गई थी?", "opts": ["26 जनवरी, 1950", "15 अगस्त, 1947", "26 नवंबर, 1949", "25 जनवरी, 1950"], "ans": 3, "exp": "भारतीय संविधान के अनुच्छेद 324 के अंतर्गत 25 जनवरी, 1950 को भारत निर्वाचन आयोग की स्थापना की गई। इसी उपलक्ष्य में प्रतिवर्ष 25 जनवरी को 'राष्ट्रीय मतदाता दिवस' मनाया जाता है।"}, {"q": "मध्य प्रदेश विधानसभा में अनुसूचित जाति (SC) एवं अनुसूचित जनजाति (ST) के लिए क्रमशः कितनी सीटें आरक्षित हैं?", "opts": ["47 और 35", "35 और 45", "35 और 47", "30 और 47"], "ans": 2, "exp": "मध्य प्रदेश विधानसभा की कुल 230 निर्वाचित सीटों में से 82 सीटें आरक्षित हैं, जिनमें अनुसूचित जाति (SC) के लिए 35 सीटें और अनुसूचित जनजाति (ST) के लिए 47 सीटें आरक्षित हैं।"}, {"q": "भारतीय संविधान के किस अनुच्छेद के अंतर्गत सर्वोच्च न्यायालय को 'अभिलेख न्यायालय' (Court of Record) का दर्जा दिया गया है?", "opts": ["अनुच्छेद 129", "अनुच्छेद 131", "अनुच्छेद 137", "अनुच्छेद 141"], "ans": 0, "exp": "अनुच्छेद 129 के अनुसार सर्वोच्च न्यायालय एक अभिलेख न्यायालय होगा और उसे अपने अवमान (Contempt of Court) के लिए दंड देने की शक्ति सहित ऐसे न्यायालय की सभी शक्तियां होंगी। उच्च न्यायालयों के लिए यह प्रावधान अनुच्छेद 215 में है।"}, {"q": "मध्य प्रदेश के प्रथम लोकायुक्त (First Lokayukta) कौन थे?", "opts": ["न्यायमूर्ति पी. पी. नावलेकर", "न्यायमूर्ति पी. वी. दीक्षित", "न्यायमूर्ति एन. के. गुप्ता", "न्यायमूर्ति जी. पी. सिंह"], "ans": 1, "exp": "मध्य प्रदेश लोकायुक्त एवं उप-लोकायुक्त अधिनियम, 1981 के पारित होने के पश्चात न्यायमूर्ति पी. वी. दीक्षित राज्य के प्रथम लोकायुक्त नियुक्त हुए थे।"}, {"q": "भारतीय संविधान की कौन-सी अनुसूची 'दल-बदल विरोधी कानून' (Anti-Defection Law) से संबंधित है?", "opts": ["आठवीं अनुसूची", "नौवीं अनुसूची", "ग्यारहवीं अनुसूची", "दसवीं अनुसूची"], "ans": 3, "exp": "52वें संविधान संशोधन अधिनियम, 1985 द्वारा संविधान में दसवीं अनुसूची जोड़ी गई, जिसमें राजनीतिक दल-बदल के आधार पर संसद और राज्य विधानमंडलों के सदस्यों की निरर्हता से संबंधित प्रावधान हैं।"}, {"q": "नीति आयोग (NITI Aayog) के पदेन अध्यक्ष कौन होते हैं?", "opts": ["भारत के राष्ट्रपति", "केंद्रीय वित्त मंत्री", "भारत के प्रधानमंत्री", "नीति आयोग के उपाध्यक्ष"], "ans": 2, "exp": "1 जनवरी, 2015 को योजना आयोग के स्थान पर गठित नीति आयोग (National Institution for Transforming India) के पदेन अध्यक्ष भारत के प्रधानमंत्री होते हैं।"}, {"q": "मध्य प्रदेश राज्य वित्त आयोग (State Finance Commission) का गठन संविधान के किस अनुच्छेद के अंतर्गत किया जाता है?", "opts": ["अनुच्छेद 243-I एवं 243-Y", "अनुच्छेद 280", "अनुच्छेद 243-K", "अनुच्छेद 243-D"], "ans": 0, "exp": "संविधान के अनुच्छेद 243-I (पंचायतों के लिए) और अनुच्छेद 243-Y (नगरीय निकायों के लिए) के अंतर्गत राज्यपाल द्वारा प्रत्येक 5 वर्ष में राज्य वित्त आयोग का गठन किया जाता है।"}, {"q": "भारतीय संविधान के अनुच्छेद 368 के तहत संविधान संशोधन विधेयक संसद के किस सदन में प्रस्तुत किया जा सकता है?", "opts": ["केवल लोकसभा में", "संसद के किसी भी सदन में (लोकसभा या राज्यसभा)", "केवल राज्यसभा में", "राष्ट्रपति की पूर्व अनुमति से केवल लोकसभा में"], "ans": 1, "exp": "अनुच्छेद 368 के अनुसार संविधान संशोधन विधेयक संसद के किसी भी सदन (लोकसभा अथवा राज्यसभा) में पेश किया जा सकता है, किंतु इसे राज्य विधानमंडल में प्रस्तुत नहीं किया जा सकता। इसके लिए राष्ट्रपति की पूर्व अनुमति आवश्यक नहीं होती।"}, {"q": "राष्ट्रीय महिला आयोग (NCW) की स्थापना किस वर्ष और किस अधिनियम के अंतर्गत की गई थी?", "opts": ["1993 में, मानवाधिकार अधिनियम के तहत", "1995 में, कार्यकारी आदेश द्वारा", "1990 में, संवैधानिक संशोधन द्वारा", "1992 में, राष्ट्रीय महिला आयोग अधिनियम, 1990 के तहत"], "ans": 3, "exp": "राष्ट्रीय महिला आयोग एक सांविधिक निकाय है, जिसकी स्थापना राष्ट्रीय महिला आयोग अधिनियम, 1990 के प्रावधानों के तहत 31 जनवरी, 1992 को की गई। श्रीमती जयंती पटनायक इसकी प्रथम अध्यक्ष थीं।"}, {"q": "मध्य प्रदेश में 'सीएम हेल्पलाइन 181' और 'समाधान ऑनलाइन' जैसी पहलें किस अवधारणा को सुदृढ़ करती हैं?", "opts": ["न्यायिक सक्रियता", "वित्त आयोग की सिफारिशें", "सुशासन एवं पारदर्शी अभिशासन (Good Governance)", "दलीय राजनीति"], "ans": 2, "exp": "सीएम हेल्पलाइन (181), समाधान ऑनलाइन, ई-उपार्जन और लोक सेवा केंद्र जैसी पहलें मध्य प्रदेश में नागरिक-केंद्रित पारदर्शी एवं जवाबदेह सुशासन (Good Governance) प्रणाली को मजबूत करती हैं।"}, {"q": "निम्नलिखित में से कौन-सा मौलिक अधिकार केवल भारतीय नागरिकों को प्राप्त है, विदेशियों को नहीं?", "opts": ["अनुच्छेद 15, 16, 19, 29 और 30", "अनुच्छेद 14", "अनुच्छेद 21", "अनुच्छेद 25"], "ans": 0, "exp": "भारतीय संविधान के अनुच्छेद 15, 16, 19, 29 और 30 के अंतर्गत प्रदत्त मौलिक अधिकार केवल भारत के नागरिकों को ही प्राप्त हैं, जबकि अनुच्छेद 14, 20, 21, 21A, 22, 23, 24, 25–28 नागरिकों और विदेशियों (शत्रु देश के नागरिकों को छोड़कर) दोनों को प्राप्त हैं।"}, {"q": "राज्यपाल की क्षमादान शक्तियों (Pardoning Powers) का उल्लेख संविधान के किस अनुच्छेद में किया गया है?", "opts": ["अनुच्छेद 72", "अनुच्छेद 161", "अनुच्छेद 163", "अनुच्छेद 200"], "ans": 1, "exp": "अनुच्छेद 161 के तहत राज्यपाल को राज्य की कार्यपालिका शक्ति के विस्तार वाले विषयों से संबंधित किसी विधि के विरुद्ध अपराध के लिए सिद्धदोष व्यक्ति के दंड को क्षमा, प्रविलंबन, विराम या परिहार करने की शक्ति प्राप्त है (मृत्युदंड को पूर्णतः क्षमा करने की शक्ति केवल राष्ट्रपति को अनुच्छेद 72 में है)।"}, {"q": "मध्य प्रदेश राज्य मानवाधिकार आयोग (MPSHRC) का मुख्यालय किस भवन में स्थित है?", "opts": ["वल्लभ भवन", "सतपुड़ा भवन", "विंध्याचल भवन", "पर्यावास भवन"], "ans": 3, "exp": "मध्य प्रदेश राज्य मानवाधिकार आयोग का गठन 13 सितंबर, 1995 को किया गया था और इसका मुख्यालय भोपाल स्थित 'पर्यावास भवन' में है।"}, {"q": "केंद्रीय सतर्कता आयोग (CVC) की स्थापना किस समिति की सिफारिश पर की गई थी?", "opts": ["सरकारिया आयोग", "प्रशासनिक सुधार आयोग", "संथानम समिति", "दिनेश गोस्वामी समिति"], "ans": 2, "exp": "भ्रष्टाचार निवारण पर गठित 'संथानम समिति' (1962–64) की सिफारिश पर फरवरी 1964 में केंद्रीय सतर्कता आयोग (CVC) की स्थापना की गई। वर्ष 2003 में संसद द्वारा अधिनियम पारित कर इसे सांविधिक दर्जा दिया गया।"}, {"q": "मध्य प्रदेश में पंचायती राज व्यवस्था के अंतर्गत 'जनपद पंचायत' किस स्तर पर कार्य करती है?", "opts": ["विकासखंड (Block) स्तर पर", "ग्राम स्तर पर", "जिला स्तर पर", "संभाग स्तर पर"], "ans": 0, "exp": "बलवंत राय मेहता समिति की अनुशंसा पर आधारित त्रिस्तरीय पंचायती राज व्यवस्था में ग्राम स्तर पर ग्राम पंचायत, विकासखंड (ब्लॉक) स्तर पर जनपद पंचायत तथा जिला स्तर पर जिला पंचायत कार्य करती है।"}, {"q": "भारतीय संविधान के किस अनुच्छेद के अंतर्गत सर्वोच्च न्यायालय को अपने ही निर्णय या आदेश का 'पुनर्विलोकन' (Review) करने की शक्ति प्राप्त है?", "opts": ["अनुच्छेद 131", "अनुच्छेद 137", "अनुच्छेद 143", "अनुच्छेद 136"], "ans": 1, "exp": "अनुच्छेद 137 के अंतर्गत सर्वोच्च न्यायालय को संसद द्वारा बनाई गई विधि या अनुच्छेद 145 के अधीन बनाए गए नियमों के अधीन रहते हुए अपने द्वारा सुनाए गए निर्णय या दिए गए आदेश का पुनर्विलोकन (Review) करने की शक्ति प्राप्त है।"}, {"q": "राष्ट्रीय हरित अधिकरण (National Green Tribunal - NGT) की स्थापना किस वर्ष की गई थी?", "opts": ["2005 में", "2008 में", "2012 में", "2010 में"], "ans": 3, "exp": "राष्ट्रीय हरित अधिकरण अधिनियम, 2010 के अंतर्गत 18 अक्टूबर, 2010 को एनजीटी (NGT) की स्थापना की गई। इसका मुख्यालय नई दिल्ली में है तथा इसकी एक क्षेत्रीय पीठ भोपाल में भी स्थित है।"}, {"q": "मध्य प्रदेश के ऐसे मुख्यमंत्री कौन थे, जो बाद में भारत के राष्ट्रपति पद पर आसीन हुए?", "opts": ["पंडित रविशंकर शुक्ल", "श्री अर्जुन सिंह", "डॉ. शंकर दयाल शर्मा", "श्री मोतीलाल वोरा"], "ans": 2, "exp": "भोपाल में जन्मे डॉ. शंकर दयाल शर्मा 1952 से 1956 तक तत्कालीन भोपाल राज्य के मुख्यमंत्री रहे थे। वे बाद में भारत के 8वें उपराष्ट्रपति (1987–1992) और 9वें राष्ट्रपति (1992–1997) बने।"}];
+    const optionLabels = ['A', 'B', 'C', 'D'];
+    let userAnswers = new Array(quizData.length).fill(null);
+    let isSubmitted = false;
+    let timeLeft = 60 * 60;
+    let timerInterval = null;
 
-function checkAnswers(){
+    function initTest() {
+        const qContainer = document.getElementById('questionsContainer');
+        const pGrid = document.getElementById('paletteGrid');
+        qContainer.innerHTML = '';
+        pGrid.innerHTML = '';
 
-const answers={
-q1:"B",
-q2:"B",
-q3:"C",
-q4:"C",
-q5:"C"
-};
+        quizData.forEach((item, index) => {
+            const qCard = document.createElement('div');
+            qCard.className = 'q-card';
+            qCard.id = 'q-card-' + index;
 
-let score=0;
+            let optsHtml = '';
+            item.opts.forEach((optText, optIdx) => {
+                optsHtml += `
+                    <div class="option-item" id="opt-${index}-${optIdx}" onclick="selectOption(${index}, ${optIdx})">
+                        <span class="opt-badge">${optionLabels[optIdx]}</span>
+                        <span>${optText}</span>
+                    </div>
+                `;
+            });
 
-for(let q in answers){
+            qCard.innerHTML = `
+                <div class="q-header">
+                    <span class="q-num">प्रश्न ${index + 1} / ${quizData.length}</span>
+                    <span class="q-marks">+2.00 | -0.66</span>
+                </div>
+                <div class="q-text">${item.q}</div>
+                <div class="options-list">${optsHtml}</div>
+                <div class="explanation-box" id="exp-${index}">
+                    <strong>सही उत्तर: (${optionLabels[item.ans]}) ${item.opts[item.ans]}</strong><br>
+                    <strong>विस्तृत व्याख्या:</strong> ${item.exp}
+                </div>
+            `;
+            qContainer.appendChild(qCard);
 
-const selected=document.querySelector(
-'input[name="'+q+'"]:checked'
-);
+            const pBtn = document.createElement('button');
+            pBtn.className = 'p-btn';
+            pBtn.id = 'p-btn-' + index;
+            pBtn.textContent = index + 1;
+            pBtn.onclick = () => {
+                document.getElementById('q-card-' + index).scrollIntoView({ behavior: 'smooth' });
+            };
+            pGrid.appendChild(pBtn);
+        });
 
-if(selected && selected.value===answers[q]){
-score++;
-}
-}
+        startTimer();
+    }
 
-for(let i=1;i<=5;i++){
-document.getElementById("e"+i).style.display="block";
-}
+    function selectOption(qIdx, optIdx) {
+        if (isSubmitted) return;
 
-const result=document.getElementById("result");
+        if (userAnswers[qIdx] === optIdx) {
+            userAnswers[qIdx] = null;
+            document.getElementById(`opt-${qIdx}-${optIdx}`).classList.remove('selected');
+            document.getElementById(`p-btn-${qIdx}`).classList.remove('attempted');
+        } else {
+            if (userAnswers[qIdx] !== null) {
+                document.getElementById(`opt-${qIdx}-${userAnswers[qIdx]}`).classList.remove('selected');
+            }
+            userAnswers[qIdx] = optIdx;
+            document.getElementById(`opt-${qIdx}-${optIdx}`).classList.add('selected');
+            document.getElementById(`p-btn-${qIdx}`).classList.add('attempted');
+        }
 
-result.style.display="block";
+        const attemptedCount = userAnswers.filter(a => a !== null).length;
+        document.getElementById('attemptedSummary').textContent = `${attemptedCount}/${quizData.length}`;
+    }
 
-result.innerHTML=
-"आपका Score / Your Score: "+score+" / 5";
+    function startTimer() {
+        clearInterval(timerInterval);
+        timerInterval = setInterval(() => {
+            if (timeLeft <= 0) {
+                clearInterval(timerInterval);
+                submitTest(true);
+                return;
+            }
+            timeLeft--;
+            const mins = Math.floor(timeLeft / 60);
+            const secs = timeLeft % 60;
+            document.getElementById('timer').textContent =
+                `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+        }, 1000);
+    }
 
-window.scrollTo({
-top:document.body.scrollHeight,
-behavior:"smooth"
-});
+    function submitTest(autoSubmit = false) {
+        if (isSubmitted) return;
+        if (!autoSubmit) {
+            const confirmSub = confirm('क्या आप वाकई टेस्ट सबमिट करना चाहते हैं? इसके बाद आप उत्तर नहीं बदल पाएंगे।');
+            if (!confirmSub) return;
+        }
 
-}
+        isSubmitted = true;
+        clearInterval(timerInterval);
 
+        let correct = 0;
+        let wrong = 0;
+        let unattempted = 0;
+
+        quizData.forEach((item, idx) => {
+            const chosen = userAnswers[idx];
+            const pBtn = document.getElementById('p-btn-' + idx);
+            pBtn.classList.remove('attempted');
+
+            const correctOptEl = document.getElementById(`opt-${idx}-${item.ans}`);
+            correctOptEl.classList.add('correct');
+
+            if (chosen === null) {
+                unattempted++;
+            } else if (chosen === item.ans) {
+                correct++;
+                pBtn.classList.add('p-correct');
+            } else {
+                wrong++;
+                document.getElementById(`opt-${idx}-${chosen}`).classList.add('wrong');
+                pBtn.classList.add('p-wrong');
+            }
+
+            document.getElementById('exp-' + idx).style.display = 'block';
+        });
+
+        const rawScore = (correct * 2.0) - (wrong * (2.0 / 3.0));
+        const finalScore = rawScore.toFixed(2);
+        const attemptedTotal = correct + wrong;
+        const accuracy = attemptedTotal > 0 ? Math.round((correct / attemptedTotal) * 100) : 0;
+
+        document.getElementById('totalScore').textContent = finalScore;
+        document.getElementById('correctCount').textContent = correct;
+        document.getElementById('wrongCount').textContent = wrong;
+        document.getElementById('unattemptedCount').textContent = unattempted;
+        document.getElementById('accuracyPct').textContent = accuracy + '%';
+
+        const banner = document.getElementById('scoreBanner');
+        banner.style.display = 'block';
+        banner.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function resetTest() {
+        const confirmReset = confirm('क्या आप टेस्ट को रीसेट करना चाहते हैं? आपके सभी चयनित उत्तर हट जाएंगे।');
+        if (!confirmReset) return;
+
+        isSubmitted = false;
+        userAnswers = new Array(quizData.length).fill(null);
+        timeLeft = 60 * 60;
+        document.getElementById('timer').textContent = '60:00';
+        document.getElementById('scoreBanner').style.display = 'none';
+        document.getElementById('attemptedSummary').textContent = '0/50';
+        initTest();
+    }
+
+    window.onload = initTest;
 </script>
 
 </body>
